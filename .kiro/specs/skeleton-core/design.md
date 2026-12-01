@@ -68,9 +68,11 @@ interface InterviewHint {
 loadSchema(raw: unknown): LoadedSchema         // throws SchemaError(fieldPath, message)
 interface LoadedSchema {
   schema: object;                              // the original JSON Schema
+  id: string;                                  // schema $id, else "sha256:" + hash of canonical JSON (Session.schemaId)
   validate(record: unknown): ValidationResult; // whole-record validation, all errors collected
   validateField(path: FieldPath, value: unknown): ValidationResult; // one value against its subschema
-  fields(session: Session): FieldInfo[];       // paths in ask order, with required flag and hint
+  hasField(path: FieldPath): boolean;          // path names a field or container (any array index)
+  fields(session: Pick<Session, "arrays">): FieldInfo[]; // leaf paths in ask order, with required flag and hint
 }
 
 type ValidationResult = { ok: true } | { ok: false; issues: ValidationIssue[] };
@@ -78,8 +80,11 @@ type ValidationResult = { ok: true } | { ok: false; issues: ValidationIssue[] };
 interface ValidationIssue {
   keyword: string;       // the failing Ajv keyword, e.g. "minimum", "required", "dependentRequired"
   fields: FieldPath[];   // the fields the error is about; may be empty (see below)
+  at: FieldPath;         // where the rule sits: the field, or the object/array it is declared on
 }
 ```
+
+`fields` lists leaf fields only. Siblings are sorted by `x-interview.order` (fields without `order` come after those with one), then schema order, and array items stay together. An array of objects with no entry in `Session.arrays` counts as one item. `required` is true only when the field and all its ancestors are required. `validateField` checks the value inside a wrapper that mirrors its position, so a `$data` rule with no sibling to compare to is simply not applied; `checkRecord` catches it on the whole record. The array index in issue paths is the real one.
 
 Whole-record validation and cross-field rules (R3.4):
 
@@ -87,7 +92,7 @@ Whole-record validation and cross-field rules (R3.4):
 - `validate` maps each Ajv error to `fields`. Ajv's `instancePath` is already a JSON Pointer in our `FieldPath` format. The mapping is:
   - A rule on a field (`minimum` with `$data`, `format`, `pattern`, and so on): the error's `instancePath` is the field itself, so `fields` is that path.
   - A rule on an object that names fields in its error params: `required` and `dependentRequired` give `missingProperty` (and `property` for `dependentRequired`), `propertyNames` gives `propertyName`, `additionalProperties` gives `additionalProperty`. Each named property becomes `instancePath + "/" + name`, and `fields` holds all of them.
-  - A rule on an object that names nothing (`anyOf`, `oneOf`, `not`, an `if` error): `fields` is empty. Errors from the branches of an `if/then/else` are mapped by the rules above, so a `then` that uses `required` or `dependentRequired` is attributed correctly.
+  - A rule on an object or array that names nothing (`anyOf`, `oneOf`, `not`, `minItems`): `fields` is empty and `at` is the container, which `checkRecord` uses for its fallback. The `if` error itself is dropped, because Ajv reports it only after the errors of the failing `then` or `else` branch. Those branch errors are mapped by the rules above, so a `then` that uses `required` or `dependentRequired` is attributed correctly.
 - `ValidationIssue` carries no messages and no values, since Ajv messages can echo data (product principle on personal data).
 
 The unattributed case needs a rule so that the interview cannot stall: `session.checkRecord` falls back to the direct child fields of the failing object that are `confirmed` (section 3). Schema authors should prefer rules that name fields.
