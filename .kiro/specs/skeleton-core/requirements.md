@@ -10,6 +10,7 @@ The reusable interviewer engine in `skeleton/`. It takes a schema and runs an in
 1. WHEN an app loads a schema THEN the skeleton SHALL accept JSON Schema 2020-12 with an optional `x-interview` object per field (question hint, examples, language, sensitive flag, ask order).
 2. IF a schema is invalid or uses an unknown `x-interview` key THEN loading SHALL fail with a message naming the field.
 3. The skeleton SHALL support nested objects and arrays of objects (e.g. several tours, several ingredients).
+4. `question` and `examples` in `x-interview` SHALL each accept either one value or a map of BCP 47 language tag to value; the planner SHALL pick the entry for the session language and fall back to the first entry.
 
 ### 2. Interview state
 **User story:** As a person being interviewed, I can answer, skip, go back and change answers, so that I stay in control.
@@ -23,6 +24,7 @@ The reusable interviewer engine in `skeleton/`. It takes a schema and runs an in
 1. The planner SHALL ask at most 3 questions per turn, required fields first, respecting `ask order`.
 2. Questions SHALL be in the session language.
 3. WHEN all required fields are `confirmed` or `skipped` THEN the interview SHALL move to the approval step.
+4. WHEN the assembled record breaks a schema rule, including a rule across fields (e.g. max group size below min group size), THEN the fields involved SHALL be asked again before the interview moves to the approval step.
 
 ### 4. Understanding replies
 **User story:** As a person, I can answer naturally, in any order, and the bot picks out what I meant.
@@ -31,6 +33,7 @@ The reusable interviewer engine in `skeleton/`. It takes a schema and runs an in
 3. IF a reply contradicts a confirmed value THEN the field SHALL become `conflict` and the next turn SHALL ask the person which is right.
 4. The extractor SHALL never fill a field from model knowledge; every stored value SHALL keep the reply text (or source) it came from.
 5. IF a reply is vague (e.g. "early morning") THEN the bot SHALL propose a concrete value and ask the person to confirm it.
+6. A value taken from a supplied document SHALL be stored as `proposed` and SHALL count only after the person confirms it.
 
 ### 5. Approval and export
 **User story:** As a person, I see exactly what will be saved and approve it.
