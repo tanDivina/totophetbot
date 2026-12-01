@@ -14,3 +14,5 @@ Principles:
 - Personal data stays in the session; nothing is logged with answer text.
 
 Copy rules: no em dashes in any user-facing text, README or docs. Plain, warm language. No stock icon sets or emoji as UI icons.
+
+Scope for the December 4 submission: the skeleton plus two apps, devpost-writer and tour-onboarding (both text only). Each has a spec in `.kiro/specs/`. finca-report and abuela stay as "next" in the README.
