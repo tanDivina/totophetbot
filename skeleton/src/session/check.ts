@@ -1,0 +1,83 @@
+import type { FieldPath, LoadedSchema, ValidationIssue } from "../schema/types.js";
+import { buildRecord } from "./record.js";
+import type { InvalidReason, Session, Step } from "./types.js";
+
+const parentOf = (path: FieldPath): FieldPath => path.slice(0, path.lastIndexOf("/"));
+
+/** Known fields an issue is about: the named field, else the leaves under it, else the nearest ancestor that has any. */
+function knownFields(session: Session, path: FieldPath): FieldPath[] {
+  const paths = Object.keys(session.fields);
+  let current = path;
+  while (current !== "") {
+    if (Object.hasOwn(session.fields, current)) return [current];
+    // Only confirmed leaves carry a value a rule can be about. An issue on a container that is
+    // absent from the record (for example a missing required array) must not flag empty or
+    // skipped leaves under it, since that would re-ask fields the person skipped or never reached.
+    const leaves = paths.filter(
+      (p) => p.startsWith(`${current}/`) && session.fields[p]?.status === "confirmed",
+    );
+    if (leaves.length > 0) return leaves;
+    current = parentOf(current);
+  }
+  return [];
+}
+
+/**
+ * Fields to ask again for one issue. Skipped fields are never flagged, because skipping is the
+ * person's decision (R2.2); an issue that names only skipped fields is ignored. An issue that names
+ * no field falls back to the confirmed direct children of the object it sits on.
+ */
+function targetsOf(session: Session, issue: ValidationIssue): FieldPath[] {
+  const candidates =
+    issue.fields.length > 0
+      ? issue.fields.flatMap((f) => knownFields(session, f))
+      : Object.keys(session.fields).filter(
+          (p) => parentOf(p) === issue.at && session.fields[p]?.status === "confirmed",
+        );
+  return candidates.filter((p) => session.fields[p]?.status !== "skipped");
+}
+
+/** Every required field is confirmed or skipped, and nothing is proposed or in conflict. */
+function readyForApproval(session: Session, schema: LoadedSchema): boolean {
+  for (const state of Object.values(session.fields)) {
+    if (state.status === "proposed" || state.status === "conflict") return false;
+  }
+  for (const info of schema.fields(session)) {
+    if (!info.required) continue;
+    const status = session.fields[info.path]?.status;
+    if (status !== "confirmed" && status !== "skipped") return false;
+  }
+  return true;
+}
+
+/**
+ * Assemble the record from confirmed fields and check it against the whole schema (R3.4).
+ *
+ * 1. Drops every "rule" flag, then flags again from the current result. "value" flags stay.
+ * 2. Flags the fields each failing rule names. A rule that names none flags the confirmed
+ *    direct children of its object (see `targetsOf`).
+ * 3. This is the only transition that sets `step` to "approval": every required field is confirmed or
+ *    skipped, nothing is proposed or in conflict, and `invalid` is empty. Called on an approved session
+ *    that is still complete, it keeps the approval.
+ */
+export function checkRecord(session: Session, schema: LoadedSchema): Session {
+  const invalid: Record<FieldPath, InvalidReason> = {};
+  for (const [path, reason] of Object.entries(session.invalid)) {
+    if (reason === "value") invalid[path] = reason;
+  }
+
+  const result = schema.validate(buildRecord(session));
+  if (!result.ok) {
+    for (const issue of result.issues) {
+      for (const path of targetsOf(session, issue)) {
+        if (!Object.hasOwn(invalid, path)) invalid[path] = "rule";
+      }
+    }
+  }
+
+  const complete = Object.keys(invalid).length === 0 && readyForApproval(session, schema);
+  const step: Step = complete ? (session.step === "approved" ? "approved" : "approval") : "interviewing";
+
+  const { approval, ...rest } = session;
+  return step === "approved" && approval ? { ...rest, invalid, step, approval } : { ...rest, invalid, step };
+}

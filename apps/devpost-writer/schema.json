@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://totophetbot.dev/schemas/devpost-writer.json",
+  "title": "Devpost submission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "projectName",
+    "tagline",
+    "inspiration",
+    "whatItDoes",
+    "howBuilt",
+    "challenges",
+    "accomplishments",
+    "learned",
+    "whatsNext",
+    "builtWith",
+    "repoUrl",
+    "license",
+    "category"
+  ],
+  "properties": {
+    "projectName": {
+      "title": "Project name",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "x-interview": {
+        "order": 1,
+        "question": "What is your project called?",
+        "examples": ["Tot op het Bot"]
+      }
+    },
+    "tagline": {
+      "title": "Tagline",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-interview": {
+        "order": 2,
+        "question": "Describe the project in one sentence of at most 200 characters.",
+        "examples": ["An open-source skeleton for AI interviewers: give it a schema, get an interview."]
+      }
+    },
+    "inspiration": {
+      "title": "Inspiration",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "x-interview": {
+        "order": 3,
+        "question": "What made you want to build this? What problem or moment started it?"
+      }
+    },
+    "whatItDoes": {
+      "title": "What it does",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "x-interview": {
+        "order": 4,
+        "question": "What does it do, from the point of view of someone using it?"
+      }
+    },
+    "howBuilt": {
+      "title": "How we built it",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "x-interview": {
+        "order": 5,
+        "question": "How did you build it? Name the main parts and how they fit together."
+      }
+    },
+    "challenges": {
+      "title": "Challenges we ran into",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "x-interview": {
+        "order": 6,
+        "question": "What was hard, and what did you do about it?"
+      }
+    },
+    "accomplishments": {
+      "title": "Accomplishments that we're proud of",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "x-interview": {
+        "order": 7,
+        "question": "What are you most proud of? Only name numbers you can back up."
+      }
+    },
+    "learned": {
+      "title": "What we learned",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "x-interview": {
+        "order": 8,
+        "question": "What did you learn while building it?"
+      }
+    },
+    "whatsNext": {
+      "title": "What's next",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "x-interview": {
+        "order": 9,
+        "question": "What would you do next with more time?"
+      }
+    },
+    "builtWith": {
+      "title": "Built with",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 60 },
+      "x-interview": {
+        "order": 10,
+        "question": "List the languages, frameworks, services and tools you built it with.",
+        "examples": ["TypeScript, Next.js, Amazon Bedrock, Vercel"]
+      }
+    },
+    "demoUrl": {
+      "title": "Demo URL",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "x-interview": {
+        "order": 11,
+        "question": "Where can the judges try the working app? Paste the link."
+      }
+    },
+    "videoUrl": {
+      "title": "Video URL",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "x-interview": {
+        "order": 12,
+        "question": "Paste the link to your demo video."
+      }
+    },
+    "videoLengthSeconds": {
+      "title": "Video length in seconds",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 36000,
+      "x-interview": {
+        "order": 13,
+        "question": "How long is your demo video, in seconds?",
+        "examples": ["2 minutes 40 seconds is 160"]
+      }
+    },
+    "repoUrl": {
+      "title": "Repository URL",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+$",
+      "x-interview": {
+        "order": 14,
+        "question": "What is the link to your public GitHub repository?",
+        "examples": ["https://github.com/owner/repo"]
+      }
+    },
+    "license": {
+      "title": "License",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "x-interview": {
+        "order": 15,
+        "question": "Which open-source license does the repository use?",
+        "examples": ["MIT", "Apache-2.0"]
+      }
+    },
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "enum": ["Resurrection", "Frankenstein", "Skeleton Crew", "Costume Party"],
+      "x-interview": {
+        "order": 16,
+        "question": "Which Kiroween category are you entering?",
+        "examples": ["Resurrection", "Frankenstein", "Skeleton Crew", "Costume Party"]
+      }
+    },
+    "startDate": {
+      "title": "Date work started",
+      "type": "string",
+      "format": "date",
+      "x-interview": {
+        "order": 17,
+        "question": "On what date did you start building this project? Use year-month-day.",
+        "examples": ["2026-11-10"]
+      }
+    },
+    "toolUsage": {
+      "title": "How Kiro was used",
+      "type": "object",
+      "additionalProperties": false,
+      "x-interview": { "order": 18 },
+      "properties": {
+        "specs": {
+          "title": "Specs",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "x-interview": {
+            "order": 1,
+            "question": "Did you use Kiro specs? If yes, say in a sentence or two how. If not, skip."
+          }
+        },
+        "hooks": {
+          "title": "Hooks",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "x-interview": {
+            "order": 2,
+            "question": "Did you use agent hooks? If yes, say in a sentence or two how. If not, skip."
+          }
+        },
+        "steering": {
+          "title": "Steering",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "x-interview": {
+            "order": 3,
+            "question": "Did you use steering files? If yes, say in a sentence or two how. If not, skip."
+          }
+        },
+        "mcp": {
+          "title": "MCP",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "x-interview": {
+            "order": 4,
+            "question": "Did you use MCP servers? If yes, say which and for what. If not, skip."
+          }
+        },
+        "propertyBasedTests": {
+          "title": "Property-based tests",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "x-interview": {
+            "order": 5,
+            "question": "Did you write property-based tests? If yes, say what they check. If not, skip."
+          }
+        },
+        "powers": {
+          "title": "Powers",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "x-interview": {
+            "order": 6,
+            "question": "Did you use Kiro powers? If yes, say which and for what. If not, skip."
+          }
+        },
+        "customAgents": {
+          "title": "Custom agents",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "x-interview": {
+            "order": 7,
+            "question": "Did you use custom agents? If yes, say what they did. If not, skip."
+          }
+        }
+      }
+    }
+  }
+}

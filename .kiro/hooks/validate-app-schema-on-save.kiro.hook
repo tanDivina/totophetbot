@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Validate app schema on save",
+  "description": "When an apps/<name>/schema.json is saved, load it with the skeleton schema loader and report any schema or x-interview problems.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "apps/*/schema.json"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "An app schema was just saved. From the repo root, run `npx vite-node skeleton/scripts/check-schema.ts -- <path of the saved schema.json>`. The script loads the file with the skeleton loader (JSON Schema 2020-12 plus x-interview checks). If it prints `ok`, reply with one short line. If it prints `FAIL`, quote the message, name the field path, and explain what to change. Do not edit files unless I ask."
+  }
+}

@@ -4,11 +4,8 @@
   "description": "The shared interviewer core: schema, interview, validate, approve, export.",
   "license": "MIT",
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist"
-  ],
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
   "engines": {
     "node": ">=20"
   },
@@ -25,7 +22,11 @@
     "vitest": "^2.1.0"
   },
   "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1183.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1"
+  },
+  "exports": {
+    ".": "./src/index.ts"
   }
 }

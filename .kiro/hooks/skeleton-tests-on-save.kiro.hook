@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Run skeleton tests on save",
+  "description": "When a file in skeleton/src or skeleton/test is saved, run the skeleton test suite and report failures.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "skeleton/src/**/*.ts",
+      "skeleton/test/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file in skeleton/src or skeleton/test was just saved. Run `npm test --workspace @totophetbot/skeleton` from the repo root (or `npm test` inside skeleton/). If everything passes, reply with one short line. If tests fail, list each failing test with its error message and the likely cause. Do not edit files and do not fix anything unless I ask."
+  }
+}

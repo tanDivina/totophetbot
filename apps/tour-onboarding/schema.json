@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://totophetbot.dev/schemas/tour-onboarding.json",
+  "title": "Tour listing",
+  "type": "object",
+  "required": ["operator", "tours"],
+  "properties": {
+    "operator": {
+      "title": "Operator",
+      "type": "object",
+      "required": ["businessName", "contact", "languagesSpoken", "paymentMethods"],
+      "properties": {
+        "businessName": {
+          "title": "Business name",
+          "type": "string",
+          "minLength": 1,
+          "x-interview": {
+            "order": 1,
+            "question": {
+              "en": "What is the name of your business, as guests should see it?",
+              "es": "¿Cómo se llama su negocio, tal como lo deben ver los huéspedes?"
+            },
+            "examples": {
+              "en": ["Sendero Verde Tours"],
+              "es": ["Sendero Verde Tours"]
+            }
+          }
+        },
+        "contact": {
+          "title": "Contact for bookings",
+          "type": "string",
+          "minLength": 1,
+          "x-interview": {
+            "order": 2,
+            "question": {
+              "en": "How should guests contact you to book? A WhatsApp number, an email or both.",
+              "es": "¿Cómo deben contactarle los huéspedes para reservar? Un número de WhatsApp, un correo o ambos."
+            },
+            "examples": {
+              "en": ["WhatsApp +593 99 000 0000", "reservas@example.com"],
+              "es": ["WhatsApp +593 99 000 0000", "reservas@example.com"]
+            }
+          }
+        },
+        "languagesSpoken": {
+          "title": "Languages spoken on tours",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "x-interview": {
+            "order": 3,
+            "question": {
+              "en": "Which languages do you or your guides speak with guests?",
+              "es": "¿Qué idiomas hablan usted o sus guías con los huéspedes?"
+            },
+            "examples": {
+              "en": ["Spanish, English"],
+              "es": ["español, inglés"]
+            }
+          }
+        },
+        "paymentMethods": {
+          "title": "Payment methods accepted",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "x-interview": {
+            "order": 4,
+            "question": {
+              "en": "How can guests pay you? For example cash, bank transfer, card, PayPal.",
+              "es": "¿Cómo pueden pagarle los huéspedes? Por ejemplo efectivo, transferencia, tarjeta, PayPal."
+            },
+            "examples": {
+              "en": ["Cash on the day, bank transfer"],
+              "es": ["Efectivo el día del tour, transferencia bancaria"]
+            }
+          }
+        }
+      }
+    },
+    "tours": {
+      "title": "Tours",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "durationMinutes",
+          "days",
+          "startTimes",
+          "meetingPoint",
+          "pricePerPerson",
+          "currency",
+          "minGroup",
+          "maxGroup",
+          "included",
+          "weatherPolicy",
+          "cancellationPolicy"
+        ],
+        "properties": {
+          "name": {
+            "title": "Tour name",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 1,
+              "question": {
+                "en": "What is this tour called?",
+                "es": "¿Cómo se llama este tour?"
+              },
+              "examples": {
+                "en": ["Sunrise walk to the waterfall"],
+                "es": ["Caminata al amanecer a la cascada"]
+              }
+            }
+          },
+          "description": {
+            "title": "Short description",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600,
+            "x-interview": {
+              "order": 2,
+              "question": {
+                "en": "In two or three sentences, what do guests do and see on this tour?",
+                "es": "En dos o tres frases, ¿qué hacen y qué ven los huéspedes en este tour?"
+              }
+            }
+          },
+          "durationMinutes": {
+            "title": "Duration in minutes",
+            "type": "integer",
+            "minimum": 1,
+            "x-interview": {
+              "order": 3,
+              "question": {
+                "en": "How long does the tour last, from the start to coming back?",
+                "es": "¿Cuánto dura el tour, desde la salida hasta el regreso?"
+              },
+              "examples": {
+                "en": ["3 hours", "half a day"],
+                "es": ["3 horas", "medio día"]
+              }
+            }
+          },
+          "days": {
+            "title": "Days it runs",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+            },
+            "x-interview": {
+              "order": 4,
+              "question": {
+                "en": "On which days of the week does this tour run?",
+                "es": "¿Qué días de la semana sale este tour?"
+              },
+              "examples": {
+                "en": ["Monday, Wednesday and Saturday", "every day"],
+                "es": ["lunes, miércoles y sábado", "todos los días"]
+              }
+            }
+          },
+          "startTimes": {
+            "title": "Start times (24-hour, HH:MM)",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+            "x-interview": {
+              "order": 5,
+              "question": {
+                "en": "At what time does the tour start? Give an exact time, and every time if there are several.",
+                "es": "¿A qué hora empieza el tour? Dé una hora exacta, y todas si hay varias."
+              },
+              "examples": {
+                "en": ["6:30 am", "9:00 and 14:00"],
+                "es": ["6:30 de la mañana", "9:00 y 14:00"]
+              }
+            }
+          },
+          "meetingPoint": {
+            "title": "Meeting point",
+            "type": "object",
+            "required": ["place", "directions"],
+            "properties": {
+              "place": {
+                "title": "Meeting place",
+                "type": "string",
+                "minLength": 1,
+                "x-interview": {
+                  "order": 1,
+                  "question": {
+                    "en": "Where do guests meet you?",
+                    "es": "¿Dónde se encuentran con los huéspedes?"
+                  },
+                  "examples": {
+                    "en": ["In front of the church in the main square"],
+                    "es": ["Frente a la iglesia de la plaza principal"]
+                  }
+                }
+              },
+              "directions": {
+                "title": "Directions or map link",
+                "type": "string",
+                "minLength": 1,
+                "x-interview": {
+                  "order": 2,
+                  "question": {
+                    "en": "How do guests find that place? Give a map link or short directions.",
+                    "es": "¿Cómo encuentran los huéspedes ese lugar? Dé un enlace de mapa o indicaciones cortas."
+                  },
+                  "examples": {
+                    "en": ["https://maps.app.goo.gl/example", "Two blocks up from the bus station, blue door"],
+                    "es": ["https://maps.app.goo.gl/example", "Dos cuadras arriba de la terminal, puerta azul"]
+                  }
+                }
+              }
+            }
+          },
+          "pickupOptions": {
+            "title": "Pickup options",
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "x-interview": {
+              "order": 6,
+              "question": {
+                "en": "Do you pick guests up? Say where from and whether it costs extra. If not, say no pickup.",
+                "es": "¿Recogen a los huéspedes? Diga desde dónde y si cuesta extra. Si no, diga que no hay recogida."
+              },
+              "examples": {
+                "en": ["Free pickup from hotels in the town centre"],
+                "es": ["Recogida gratis desde los hoteles del centro"]
+              }
+            }
+          },
+          "pricePerPerson": {
+            "title": "Price per person",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "x-interview": {
+              "order": 7,
+              "question": {
+                "en": "How much does one adult pay? Give the number and the currency.",
+                "es": "¿Cuánto paga un adulto? Dé la cifra y la moneda."
+              },
+              "examples": {
+                "en": ["35 US dollars"],
+                "es": ["35 dólares"]
+              }
+            }
+          },
+          "currency": {
+            "title": "Currency (ISO 4217 code)",
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "x-interview": {
+              "order": 8,
+              "question": {
+                "en": "Which currency is that price in?",
+                "es": "¿En qué moneda está ese precio?"
+              },
+              "examples": {
+                "en": ["USD", "EUR", "COP"],
+                "es": ["USD", "EUR", "COP"]
+              }
+            }
+          },
+          "childrenPolicy": {
+            "title": "Children's price or age rules",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 9,
+              "question": {
+                "en": "What are the rules for children? A child price, a minimum age, or both.",
+                "es": "¿Cuáles son las reglas para los niños? Un precio para niños, una edad mínima, o ambos."
+              },
+              "examples": {
+                "en": ["Under 5 free, ages 5 to 12 pay half, minimum age 5"],
+                "es": ["Menores de 5 gratis, de 5 a 12 años pagan la mitad, edad mínima 5"]
+              }
+            }
+          },
+          "minGroup": {
+            "title": "Minimum group size",
+            "type": "integer",
+            "minimum": 1,
+            "x-interview": {
+              "order": 10,
+              "question": {
+                "en": "What is the smallest group you will run the tour for?",
+                "es": "¿Cuál es el grupo más pequeño con el que hacen el tour?"
+              },
+              "examples": {
+                "en": ["2 people"],
+                "es": ["2 personas"]
+              }
+            }
+          },
+          "maxGroup": {
+            "title": "Maximum group size",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "minimum": { "$data": "1/minGroup" },
+            "x-interview": {
+              "order": 11,
+              "question": {
+                "en": "What is the largest group you can take?",
+                "es": "¿Cuál es el grupo más grande que pueden llevar?"
+              },
+              "examples": {
+                "en": ["8 people"],
+                "es": ["8 personas"]
+              }
+            }
+          },
+          "included": {
+            "title": "What is included",
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 },
+            "x-interview": {
+              "order": 12,
+              "question": {
+                "en": "What is included in the price?",
+                "es": "¿Qué incluye el precio?"
+              },
+              "examples": {
+                "en": ["Guide, entrance fee, snack"],
+                "es": ["Guía, entrada, refrigerio"]
+              }
+            }
+          },
+          "notIncluded": {
+            "title": "What is not included",
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "x-interview": {
+              "order": 13,
+              "question": {
+                "en": "What do guests pay for on top of the price?",
+                "es": "¿Qué deben pagar los huéspedes aparte del precio?"
+              },
+              "examples": {
+                "en": ["Lunch, tips, transport to the meeting point"],
+                "es": ["Almuerzo, propinas, transporte hasta el punto de encuentro"]
+              }
+            }
+          },
+          "whatToBring": {
+            "title": "What to bring",
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "x-interview": {
+              "order": 14,
+              "question": {
+                "en": "What should guests bring?",
+                "es": "¿Qué deben traer los huéspedes?"
+              },
+              "examples": {
+                "en": ["Water, sun hat, closed shoes"],
+                "es": ["Agua, sombrero, zapatos cerrados"]
+              }
+            }
+          },
+          "fitnessNotes": {
+            "title": "Fitness and accessibility notes",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 15,
+              "question": {
+                "en": "How demanding is the tour, and is it suitable for people with limited mobility?",
+                "es": "¿Qué tan exigente es el tour, y es apto para personas con movilidad reducida?"
+              },
+              "examples": {
+                "en": ["Two hours of uphill walking on uneven paths, not wheelchair accessible"],
+                "es": ["Dos horas de subida por senderos irregulares, no apto para silla de ruedas"]
+              }
+            }
+          },
+          "weatherPolicy": {
+            "title": "Weather policy",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 16,
+              "question": {
+                "en": "What happens if the weather is bad? Does the tour run, move or get cancelled, and who decides?",
+                "es": "¿Qué pasa si hace mal tiempo? ¿El tour sale, se cambia o se cancela, y quién decide?"
+              }
+            }
+          },
+          "cancellationPolicy": {
+            "title": "Cancellation policy",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 17,
+              "question": {
+                "en": "What is your cancellation policy? Until when can a guest cancel, and do they get a refund?",
+                "es": "¿Cuál es su política de cancelación? ¿Hasta cuándo puede cancelar un huésped, y se le devuelve el dinero?"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
