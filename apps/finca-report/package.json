@@ -1,0 +1,20 @@
+{
+  "name": "@totophetbot/finca-report",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Finca report: interviews a farmer in Spanish after a day in the field and produces a dated field report.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@totophetbot/skeleton": "*"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0"
+  }
+}
