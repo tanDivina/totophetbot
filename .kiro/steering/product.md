@@ -15,4 +15,4 @@ Principles:
 
 Copy rules: no em dashes in any user-facing text, README or docs. Plain, warm language. No stock icon sets or emoji as UI icons.
 
-Scope for the December 4 submission: the skeleton plus two apps, devpost-writer and tour-onboarding (both text only). Each has a spec in `.kiro/specs/`. finca-report and abuela stay as "next" in the README.
+Scope for the December 4 submission: the skeleton plus two core apps, devpost-writer and tour-onboarding (both text only), and two stretch apps: finca-report (built with Kiro CLI agents) and abuela (built in the Kiro IDE, to compare the two ways of working). Each app has a spec in `.kiro/specs/`.
