@@ -1,0 +1,90 @@
+{
+  "sha": "acfd20e3e1ad614c40cc5d864523ac32b3bed7f7",
+  "truncated": false,
+  "tree": [
+    {
+      "path": "hooks/skeleton-tests-on-save.kiro.hook",
+      "type": "blob",
+      "size": 734,
+      "sha": "2372dc11e6cfa878d1a0c461c6073aab3a1acaed"
+    },
+    {
+      "path": "hooks/validate-app-schema-on-save.kiro.hook",
+      "type": "blob",
+      "size": 785,
+      "sha": "b7491f8ca4b6075da0a61e9ba339a058ea3c9c13"
+    },
+    {
+      "path": "specs/devpost-writer/design.md",
+      "type": "blob",
+      "size": 21102,
+      "sha": "01cb3f75fa3238afdf44dab2a12e83e12bb2a6ef"
+    },
+    {
+      "path": "specs/devpost-writer/requirements.md",
+      "type": "blob",
+      "size": 4529,
+      "sha": "0a5eec2e1cb6009be3e2098f7e7376f0741913e5"
+    },
+    {
+      "path": "specs/devpost-writer/tasks.md",
+      "type": "blob",
+      "size": 1332,
+      "sha": "a3b7c2b66871556f88c5df7b46196d6904ec22e6"
+    },
+    {
+      "path": "specs/skeleton-core/design.md",
+      "type": "blob",
+      "size": 28296,
+      "sha": "5b9f0e4485c98289f00bb65a3a0ebf2c8134201a"
+    },
+    {
+      "path": "specs/skeleton-core/requirements.md",
+      "type": "blob",
+      "size": 3972,
+      "sha": "9a74e73b406839ce327ecb49b81895606973d272"
+    },
+    {
+      "path": "specs/skeleton-core/tasks.md",
+      "type": "blob",
+      "size": 1050,
+      "sha": "b834d0934c753a6f0d03ece67558e78f18d47278"
+    },
+    {
+      "path": "specs/tour-onboarding/design.md",
+      "type": "blob",
+      "size": 18248,
+      "sha": "ddbf5aa5826fe8db712566634ae285b727ccddc0"
+    },
+    {
+      "path": "specs/tour-onboarding/requirements.md",
+      "type": "blob",
+      "size": 3788,
+      "sha": "b8253918c36ad529df5f8c0db42bad39baa1b949"
+    },
+    {
+      "path": "specs/tour-onboarding/tasks.md",
+      "type": "blob",
+      "size": 1036,
+      "sha": "9329586ab7bcbceb122ca43495a0a2fb694e93d7"
+    },
+    {
+      "path": "steering/product.md",
+      "type": "blob",
+      "size": 1525,
+      "sha": "cee7ef10f49edbb3012ac869faa26238f172e5fc"
+    },
+    {
+      "path": "steering/structure.md",
+      "type": "blob",
+      "size": 946,
+      "sha": "d28514ab2cabfd130e989046c7b62bf895bb9c26"
+    },
+    {
+      "path": "steering/tech.md",
+      "type": "blob",
+      "size": 1149,
+      "sha": "2d66940f940f17da53e1b405ebfd76809819e8c0"
+    }
+  ]
+}
