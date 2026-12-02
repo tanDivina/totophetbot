@@ -105,23 +105,9 @@
     }
   },
   {
-    "reply": "We meet in front of the church in the main square. The map link is https://maps.app.goo.gl/example. An adult pays 25 US dollars.",
+    "reply": "An adult pays 25 US dollars. The smallest group is 2 people.",
     "toolInput": {
       "proposals": [
-        {
-          "path": "/tours/0/meetingPoint/place",
-          "value": "In front of the church in the main square",
-          "quote": "in front of the church in the main square",
-          "origin": "reply",
-          "certainty": "stated"
-        },
-        {
-          "path": "/tours/0/meetingPoint/directions",
-          "value": "https://maps.app.goo.gl/example",
-          "quote": "https://maps.app.goo.gl/example",
-          "origin": "reply",
-          "certainty": "stated"
-        },
         {
           "path": "/tours/0/pricePerPerson",
           "value": 25,
@@ -135,6 +121,13 @@
           "quote": "US dollars",
           "origin": "reply",
           "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/minGroup",
+          "value": 2,
+          "quote": "2 people",
+          "origin": "reply",
+          "certainty": "stated"
         }
       ],
       "skips": [],
@@ -143,16 +136,9 @@
     }
   },
   {
-    "reply": "The smallest group is 2 people and the largest is 8 people. The price includes the guide, breakfast and the entrance fee.",
+    "reply": "The largest group is 8 people. The price includes the guide, breakfast and the entrance fee. The tour runs in light rain. We cancel for storms and offer another day.",
     "toolInput": {
       "proposals": [
-        {
-          "path": "/tours/0/minGroup",
-          "value": 2,
-          "quote": "2 people",
-          "origin": "reply",
-          "certainty": "stated"
-        },
         {
           "path": "/tours/0/maxGroup",
           "value": 8,
@@ -170,6 +156,13 @@
           "quote": "the guide, breakfast and the entrance fee",
           "origin": "reply",
           "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/weatherPolicy",
+          "value": "The tour runs in light rain. We cancel for storms and offer another day.",
+          "quote": "The tour runs in light rain. We cancel for storms and offer another day.",
+          "origin": "reply",
+          "certainty": "stated"
         }
       ],
       "skips": [],
@@ -178,20 +171,27 @@
     }
   },
   {
-    "reply": "The tour runs in light rain. We cancel for storms and offer another day. Guests can cancel for free up to 24 hours before the start.",
+    "reply": "Guests can cancel for free up to 24 hours before the start. We meet in front of the church in the main square. The map link is https://maps.app.goo.gl/example.",
     "toolInput": {
       "proposals": [
-        {
-          "path": "/tours/0/weatherPolicy",
-          "value": "The tour runs in light rain. We cancel for storms and offer another day.",
-          "quote": "The tour runs in light rain. We cancel for storms and offer another day.",
-          "origin": "reply",
-          "certainty": "stated"
-        },
         {
           "path": "/tours/0/cancellationPolicy",
           "value": "Free cancellation up to 24 hours before the start.",
           "quote": "cancel for free up to 24 hours before the start",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/meetingPoint/place",
+          "value": "In front of the church in the main square",
+          "quote": "in front of the church in the main square",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/meetingPoint/directions",
+          "value": "https://maps.app.goo.gl/example",
+          "quote": "https://maps.app.goo.gl/example",
           "origin": "reply",
           "certainty": "stated"
         }
@@ -296,7 +296,7 @@
     }
   },
   {
-    "reply": "Sale los martes, jueves y viernes. Hay salidas a las 9:00 y a las 14:00. Nos encontramos frente a la terminal de buses.",
+    "reply": "Sale los martes, jueves y viernes. Hay salidas a las 9:00 y a las 14:00. Un adulto paga 18.5 dólares.",
     "toolInput": {
       "proposals": [
         {
@@ -321,42 +321,11 @@
           "certainty": "stated"
         },
         {
-          "path": "/tours/1/meetingPoint/place",
-          "value": "Frente a la terminal de buses",
-          "quote": "frente a la terminal de buses",
-          "origin": "reply",
-          "certainty": "stated"
-        }
-      ],
-      "skips": [],
-      "unclear": [],
-      "confirms": []
-    }
-  },
-  {
-    "reply": "Está dos cuadras arriba de la terminal, puerta azul. Un adulto paga 18.5 dólares.",
-    "toolInput": {
-      "proposals": [
-        {
-          "path": "/tours/1/meetingPoint/directions",
-          "value": "Dos cuadras arriba de la terminal, puerta azul",
-          "quote": "dos cuadras arriba de la terminal, puerta azul",
-          "origin": "reply",
-          "certainty": "stated"
-        },
-        {
           "path": "/tours/1/pricePerPerson",
           "value": 18.5,
           "quote": "18.5 dólares",
           "origin": "reply",
           "certainty": "stated"
-        },
-        {
-          "path": "/tours/1/currency",
-          "value": "USD",
-          "quote": "dólares",
-          "origin": "reply",
-          "certainty": "stated"
         }
       ],
       "skips": [],
@@ -365,9 +334,16 @@
     }
   },
   {
-    "reply": "Hacemos el tour desde 1 persona, hasta 10 personas. El precio incluye guía y degustación de café.",
+    "reply": "Los precios son en dólares. Hacemos el tour desde 1 persona, hasta 10 personas.",
     "toolInput": {
       "proposals": [
+        {
+          "path": "/tours/1/currency",
+          "value": "USD",
+          "quote": "en dólares",
+          "origin": "reply",
+          "certainty": "stated"
+        },
         {
           "path": "/tours/1/minGroup",
           "value": 1,
@@ -381,7 +357,17 @@
           "quote": "10 personas",
           "origin": "reply",
           "certainty": "stated"
-        },
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "El precio incluye guía y degustación de café. Con lluvia ligera el tour sale. Si hay tormenta, se cambia de día. Se puede cancelar gratis hasta 24 horas antes de la salida.",
+    "toolInput": {
+      "proposals": [
         {
           "path": "/tours/1/included",
           "value": [
@@ -391,17 +377,7 @@
           "quote": "guía y degustación de café",
           "origin": "reply",
           "certainty": "stated"
-        }
-      ],
-      "skips": [],
-      "unclear": [],
-      "confirms": []
-    }
-  },
-  {
-    "reply": "Con lluvia ligera el tour sale. Si hay tormenta, se cambia de día. Se puede cancelar gratis hasta 24 horas antes de la salida.",
-    "toolInput": {
-      "proposals": [
+        },
         {
           "path": "/tours/1/weatherPolicy",
           "value": "El tour sale con lluvia ligera. Si hay tormenta, se cambia de día.",
@@ -413,6 +389,30 @@
           "path": "/tours/1/cancellationPolicy",
           "value": "Cancelación gratis hasta 24 horas antes de la salida.",
           "quote": "cancelar gratis hasta 24 horas antes de la salida",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "Nos encontramos frente a la terminal de buses. Está dos cuadras arriba de la terminal, puerta azul.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/1/meetingPoint/place",
+          "value": "Frente a la terminal de buses",
+          "quote": "frente a la terminal de buses",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/meetingPoint/directions",
+          "value": "Dos cuadras arriba de la terminal, puerta azul",
+          "quote": "dos cuadras arriba de la terminal, puerta azul",
           "origin": "reply",
           "certainty": "stated"
         }
