@@ -3,33 +3,6 @@ import type { ChatMessage, Summary } from "@totophetbot/skeleton";
 // The story prompt is built by code from the approved summary (design section 5). The model
 // sees confirmed values only. Skipped fields are named as absent so it leaves them out.
 
-/** Name of the single tool the model must call to return the story. */
-export const STORY_TOOL_NAME = "record_story";
-
-export const STORY_TOOL = {
-  name: STORY_TOOL_NAME,
-  description: "Return the story, one section per record field that has a value.",
-  inputSchema: {
-    type: "object",
-    additionalProperties: false,
-    required: ["sections"],
-    properties: {
-      sections: {
-        type: "array",
-        items: {
-          type: "object",
-          additionalProperties: false,
-          required: ["field", "text"],
-          properties: {
-            field: { type: "string", description: "The record field this section is written from." },
-            text: { type: "string", description: "The section text." },
-          },
-        },
-      },
-    },
-  },
-} as const;
-
 export interface StoryPrompt {
   system: string;
   messages: ChatMessage[];
@@ -60,11 +33,11 @@ export function buildStoryPrompt(summary: Summary): StoryPrompt {
     "- Invent nothing. Use no number, name, URL, date or tool that is not in the record.",
     "- If a field is absent from the record, leave that section out. Do not guess it.",
     "- Keep the Devpost section order listed below.",
-    "- Write one section per field, and set `field` to the field name shown in the list.",
+    "- Write one section per field. Start each section with its label on its own line.",
     "- Use plain, warm words and short sentences.",
     "- Write in the first person plural unless the record says otherwise.",
     "- Do not use em dashes. Use a comma or a full stop instead.",
-    `- Return the result by calling the ${STORY_TOOL_NAME} tool. Do not write anything else.`,
+    "- Reply with the story text only.",
     "",
     "Devpost section order:",
     ...orderLines,
