@@ -136,7 +136,11 @@ export async function runTurn(options: RunTurnOptions): Promise<TurnOutcome> {
   const watched: ModelProvider = {
     callTool: async (request) => {
       const called = await provider.callTool(request);
-      if (!called.ok && called.reason === "provider-error") providerFailed = true;
+      if (!called.ok && called.reason === "provider-error") {
+        providerFailed = true;
+        // Provider messages carry a fixed label or the API's parameter error, never answer text.
+        console.error("turn: provider error", called.detail ?? "");
+      }
       return called;
     },
     complete: (request) => provider.complete(request),
@@ -148,7 +152,7 @@ export async function runTurn(options: RunTurnOptions): Promise<TurnOutcome> {
       ok: false,
       error: {
         code: "model-unavailable",
-        message: "The AI model could not be reached. Check the AWS credentials, the region and the model access.",
+        message: "The AI model could not be reached. Please try again in a moment.",
       },
     };
   }

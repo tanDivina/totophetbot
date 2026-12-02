@@ -49,7 +49,9 @@ function describeError(error: unknown): { detail: string; message: string } {
     return { detail: "rate-limit", message: "Anthropic rate limit reached" };
   }
   if (error instanceof Anthropic.BadRequestError) {
-    return { detail: "bad-request", message: "Anthropic rejected the request" };
+    // A 400 names the parameter at fault, never the prompt; keep a short slice for diagnosis.
+    const why = String(error.message ?? "").slice(0, 200);
+    return { detail: "bad-request", message: `Anthropic rejected the request: ${why}` };
   }
   // Before APIError: connection errors are APIError subclasses.
   if (error instanceof Anthropic.APIConnectionError) {
@@ -141,7 +143,10 @@ export class AnthropicProvider implements ModelProvider {
     try {
       reply = await this.client.beta.messages.create(params);
     } catch (error) {
-      return { ok: false, reason: "provider-error", detail: describeError(error).detail };
+      const described = describeError(error);
+      // Fixed labels or the API's parameter error only; never prompt or answer text.
+      console.error("anthropic callTool failed:", described.message);
+      return { ok: false, reason: "provider-error", detail: described.detail };
     }
 
     const problem = stopProblem(reply, true);
