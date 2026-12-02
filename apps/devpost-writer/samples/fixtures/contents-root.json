@@ -1,0 +1,72 @@
+[
+  {
+    "name": ".gitignore",
+    "path": ".gitignore",
+    "type": "file",
+    "size": 99,
+    "sha": "8ab01c61972437ac4a07794e5777c004d5efe264"
+  },
+  {
+    "name": ".kiro",
+    "path": ".kiro",
+    "type": "dir",
+    "size": 0,
+    "sha": "acfd20e3e1ad614c40cc5d864523ac32b3bed7f7"
+  },
+  {
+    "name": ".vercelignore",
+    "path": ".vercelignore",
+    "type": "file",
+    "size": 56,
+    "sha": "bf55da53b65dccc46facaaf7c571fae03fcc928a"
+  },
+  {
+    "name": "LICENSE",
+    "path": "LICENSE",
+    "type": "file",
+    "size": 1077,
+    "sha": "da084d56354e334c91b403f60997020e7ac3a0ba"
+  },
+  {
+    "name": "README.md",
+    "path": "README.md",
+    "type": "file",
+    "size": 1542,
+    "sha": "244117c3045ab2f18e85a735d9f275bfda3d3899"
+  },
+  {
+    "name": "apps",
+    "path": "apps",
+    "type": "dir",
+    "size": 0,
+    "sha": "1356daa5d3375b7269ff9132feabc0e503de82c2"
+  },
+  {
+    "name": "package-lock.json",
+    "path": "package-lock.json",
+    "type": "file",
+    "size": 103315,
+    "sha": "237316de7821ad09964c73c43c0b2d45d12c58b3"
+  },
+  {
+    "name": "package.json",
+    "path": "package.json",
+    "type": "file",
+    "size": 386,
+    "sha": "a2d3f3820523d4b173623938a8b57c8032d93720"
+  },
+  {
+    "name": "skeleton",
+    "path": "skeleton",
+    "type": "dir",
+    "size": 0,
+    "sha": "30d61a5cc637b63730321640c08ab3b9bae03481"
+  },
+  {
+    "name": "tsconfig.base.json",
+    "path": "tsconfig.base.json",
+    "type": "file",
+    "size": 449,
+    "sha": "47a9397859fb07700fe6af929998016385d58524"
+  }
+]

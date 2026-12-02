@@ -1,0 +1,26 @@
+# Lantern Jam 2026 Official Rules
+
+These rules are invented for the Tot op het Bot sample. They are not the rules of any real event.
+
+## Who can enter
+
+Anyone aged 18 or older may enter, alone or in a team. Every entry must be written in English.
+
+## Dates
+
+Lantern Jam runs from November 10, 2026 to December 4, 2026. Work on an entry must have started on or after November 10, 2026.
+
+## What to hand in
+
+Each entry must include all of the following:
+
+- The code in a public GitHub repository.
+- A license file in the root of the repository, using a license approved by the Open Source Initiative.
+- A `.kiro` folder at the root of the repository that holds specs and steering files.
+- A link where judges can try the project.
+- A demo video of at most 120 seconds.
+- A short written story that explains the project in the builder's own words.
+
+## How entries are judged
+
+Judges score originality, craft and how well the entry uses Kiro. Each judge reads the written story first.
