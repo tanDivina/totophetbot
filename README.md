@@ -6,28 +6,187 @@
 
 Tot op het Bot is an open-source skeleton for AI interviewers. You give it a schema. It interviews a person until every field is filled, checks each answer, flags gaps and conflicts, shows a summary the person approves, and exports the result. Change the schema and you have a different app.
 
-Built for **Kiroween 2026**, Skeleton Crew category, with [Kiro](https://kiro.dev).
+Built for **Kiroween 2026**, Skeleton Crew category, with [Kiro](https://kiro.dev). MIT license.
 
-## One skeleton, four apps
+## Try it
 
-| App | Who it interviews | What comes out | Language / input |
+| App | Who it interviews | What comes out | Live |
 |---|---|---|---|
-| [`apps/devpost-writer`](apps/devpost-writer) | A hackathon builder (reads their repo and the rules first) | Devpost story + rules checklist | English, text |
-| [`apps/finca-report`](apps/finca-report) | A farmer after a day in the field | Dated field report | Spanish, voice |
-| [`apps/abuela`](apps/abuela) | A grandparent | A family story or recipe card | Any, voice or text |
-| [`apps/tour-onboarding`](apps/tour-onboarding) | A tour operator | A booking-ready tour listing | English / Spanish, text |
+| [`apps/devpost-writer`](apps/devpost-writer) | A hackathon builder | A Devpost story and a rules checklist | https://totophetbot-devpost.vercel.app |
+| [`apps/tour-onboarding`](apps/tour-onboarding) | A small tour operator | A booking-ready tour listing | https://totophetbot-tour.vercel.app |
 
-## Layout
+Both are text apps. Both run the same skeleton. Neither stores answers on a server.
+
+## The idea
+
+A schema says what must be known. The skeleton asks until it is known, and checks what it hears.
+
+**In:** a JSON Schema (draft 2020-12). Each field can carry an `x-interview` hint: a question, examples, a language, a sensitive flag and an ask order. Questions and examples can be given per language, for example English and Spanish.
+
+**Out:** an interview record that was checked field by field, approved by the person, and exported.
+
+### The model proposes, code decides
+
+The model reads a reply and proposes values. It never writes to the record. Code runs every proposal through these checks, in this order:
+
+1. **Shape.** The model output must have the expected structure. If it does not, the whole output is dropped.
+2. **Path known.** The field must exist in the schema.
+3. **Value valid.** The value must satisfy that field's rules in the schema, including rules across fields, such as a maximum group size that is not below the minimum.
+4. **Quote found.** The model must copy the exact words the value came from. If those words are not in the reply (or in the supplied document), the value is dropped.
+5. **Source.** A value read from a document, such as a README, never counts on its own. It stays proposed until the person confirms it.
+6. **Conflict.** If the person already confirmed a different value, nothing is overwritten. The interview shows both and asks which one is right.
+7. **Vague answers.** "Early morning" becomes a concrete proposal with a stated assumption. It stays proposed until the person says yes.
+
+Then the person stays in control:
+
+- The person can skip a question, go back and change an answer.
+- The approval summary is built by code from the stored answers. The model does not write it.
+- Approval is bound to a sha-256 hash of that summary. Skipped fields are part of the hash.
+- Exports come only from an approved, unchanged record. If anything changed after approval, or nothing was approved, the export is refused.
+- Nothing invented: a field is filled only from what the person said or from a source the app was given. Otherwise it stays empty and becomes a question.
+
+## The apps
+
+### devpost-writer
+
+[`apps/devpost-writer`](apps/devpost-writer). Live: https://totophetbot-devpost.vercel.app
+
+It first reads two sources: a public GitHub repo (README, license, file list, manifest and the `.kiro/` folder) and the hackathon rules, pasted or from a Devpost URL. Values found there are proposed, with the file as the source, and the person confirms them. It then asks only about what is still missing.
+
+- A rules checklist built by code. Each requirement is `met`, `missing` or `unknown`. `met` points to evidence.
+- After approval, a story draft. A claim check flags any number, URL or product name in the draft that is not in the approved record. The person sees the flags before export.
+- Exports: Devpost-ordered Markdown, the checklist as Markdown, and the approved record as JSON.
+
+### tour-onboarding
+
+[`apps/tour-onboarding`](apps/tour-onboarding). Live: https://totophetbot-tour.vercel.app
+
+A bilingual (English and Spanish) interview on a phone-sized screen. It turns a small tour operator's answers into a listing, with several tours per operator.
+
+- Exports, all built by code: JSON, Markdown, WhatsApp text and schema.org JSON-LD (`TouristTrip`).
+- Its [README](apps/tour-onboarding/README.md) lists exactly what was written for the app and shows the reuse proof: a test runs the skeleton's own command line interview on its schema with no web skin.
+
+### finca-report (in progress)
+
+[`apps/finca-report`](apps/finca-report). A Spanish voice field report: a farmer answers after a day in the field and gets a dated report. There is no web app and no live link yet.
+
+What exists today, all with tests:
+
+- `schema.json`, with Spanish and English hints on every field. The schema checks that a worker's hours are above 0 and at most 14, that a harvest or input amount always comes with a unit (and the other way round), and that the report date is a real date. Worker names are marked sensitive.
+- Spanish and English prompts and labels. The prompts tell the model to read "ayer" as a full date, never to store a future date, and to use the plots already named. Those last two are prompt rules, not schema rules.
+- Voice input logic. It tries `es-PA`, then `es-419`, then `es`, and falls back to typing. The transcript can be edited before it is sent. It is tested with a fake speech recognizer.
+- Exports built by code from the approved record: JSON, Markdown and WhatsApp text, with the report date in the file name.
+
+Not built yet: the mobile web app with the microphone button, and the sample farm.
+
+### Kiro Crew version
+
+A separate repo, [totophetbot-crew-app](https://github.com/tanDivina/totophetbot-crew-app), runs the same skeleton inside Kiro Crew chat. Same schema in, same checked interview out, in a different place.
+
+### abuela
+
+[`apps/abuela`](apps/abuela) is only a placeholder for a family story and recipe interview. It is not built.
+
+## How a new app is made
+
+A new app is a schema plus a few small files. No engine code.
+
+1. **Schema.** Write `schema.json` with `x-interview` hints. This says what must be known and how to ask for it.
+2. **Prompts.** A short framing for the extractor, such as the language and the kind of person being interviewed. The skeleton keeps its own rules in the prompt and puts them last.
+3. **Exports.** Templates that turn the approved record into files. They call the skeleton's `requireApproved` gate first, so a changed record produces nothing.
+4. **Skin.** A UI, or none. The command line interview runs any schema with no skin at all.
+
+Apps import `@totophetbot/skeleton` only through its public entry point.
+
+A Kiro hook validates every `apps/*/schema.json` when you save it.
+
+## Repo layout
 
 ```
-skeleton/     the shared interviewer core (schema -> interview -> validate -> approve -> export)
-apps/<name>/  one folder per app: its schema, prompts, skin and sample data
-.kiro/        steering, specs and hooks used to build this with Kiro
+skeleton/                 the shared interviewer core (@totophetbot/skeleton)
+  src/schema/             schema loading, x-interview checks, Ajv validation
+  src/session/            state machine, save and resume
+  src/planner/            picks the next questions (at most 3)
+  src/extract/            model reply to checked proposals
+  src/summary/            code-built summary and sha-256 hash
+  src/export/             JSON and Markdown exporters, and the approval gate
+  src/providers/          ModelProvider, Anthropic, Bedrock and a scripted fake
+  src/guard/              turn limit and rate limit for server routes
+  src/cli/                the command line interview
+  bin/totophetbot.mjs     the CLI launcher
+  test/
+apps/<name>/              one folder per app: schema, prompts, exports, skin, samples, tests
+docs/model-providers.md   provider settings
+docs/kiro-usage.md        how Kiro was used to build this
+.kiro/steering/           product, tech and structure notes
+.kiro/specs/              requirements, design and tasks for each part
+.kiro/hooks/              agent hooks
 ```
 
-## Status
+The skeleton has no UI and no framework dependency. Apps are Next.js (App Router) apps. `skeleton/package.json` points at `src/index.ts`, and Next compiles the skeleton from source, so there is no build step for the skeleton.
 
-Work in progress, started November 10, 2026. See `.kiro/specs/` for what is being built.
+## Models
+
+The skeleton talks to a model through one interface, `ModelProvider`.
+
+- **Default:** Claude through the Anthropic API. Set `ANTHROPIC_API_KEY`.
+- **Option:** Claude on Amazon Bedrock. Set `MODEL_PROVIDER=bedrock` and use the standard AWS credentials.
+- **Tests:** a scripted fake provider. No network, no keys.
+
+Model output that changes state is structured and validated by code before it is applied. Free text from the model is only ever a message to the person.
+
+Settings, defaults and the request limits are in [docs/model-providers.md](docs/model-providers.md). Keys belong in `.env.local` or the host's environment, never in code.
+
+## Run it
+
+You need Node 20 or newer.
+
+```
+npm install
+```
+
+### The command line interview
+
+```
+export ANTHROPIC_API_KEY=your-key-here
+node skeleton/bin/totophetbot.mjs interview apps/tour-onboarding/schema.json
+```
+
+Options: `--lang es` for the session language (default `en`), `--out dir` for the export folder, and `--fake script.json` to use a scripted model instead of a real one. In the interview, type `/skip` to skip a question, `/done` to finish the optional questions, and `/quit` to stop. After you approve, it writes a JSON file and a Markdown file.
+
+### An app
+
+Create `apps/tour-onboarding/.env.local` (or `apps/devpost-writer/.env.local`) with:
+
+```
+MODEL_PROVIDER=anthropic
+ANTHROPIC_API_KEY=your-key-here
+```
+
+Then:
+
+```
+npm run dev -w @totophetbot/tour-onboarding
+```
+
+## Tests
+
+```
+npm test
+```
+
+This runs the tests of the skeleton and of every app. They use the scripted fake provider, so they need no network and no credentials. Property-based tests (fast-check) cover the session state machine, the summary hash and the exports.
+
+## Privacy
+
+- The interview is saved in the browser. The server keeps no answers.
+- Each turn, the browser sends the session and the new reply to one API route. The server asks the model, returns the updated session, and keeps nothing.
+- Nothing is logged with answer text.
+- Server routes have a turn limit and a rate limit. See [docs/model-providers.md](docs/model-providers.md).
+
+## Built with Kiro
+
+The whole project was built spec first with [Kiro](https://kiro.dev): steering files, specs for each part, and agent hooks. See [docs/kiro-usage.md](docs/kiro-usage.md) for how each Kiro feature was used.
 
 ## License
 

@@ -14,8 +14,10 @@ The skeleton is a library with no UI and no framework dependency. Each module ow
 | `extract/` | Build the extraction request, call the provider, validate the structured result, and turn it into session transitions | `providers/`, `session/`, `schema/` | R4.1 to R4.5 |
 | `summary/` | Build the approval summary and content hash from stored values. Pure. | `session/`, `schema/` | R5.1, R5.2 |
 | `export/` | JSON and Markdown exporters. Refuse when the hash does not match the approval. Pure. | `summary/`, `session/` | R5.2, R5.3 |
-| `providers/` | `ModelProvider` interface, `BedrockProvider`, `FakeProvider` | AWS SDK (Bedrock only) | R6.1, R6.2 |
+| `providers/` | `ModelProvider` interface, `AnthropicProvider` (default), `BedrockProvider`, `FakeProvider`, and `createProviderFromEnv` | Anthropic SDK (Anthropic only), AWS SDK (Bedrock only) | R6.1, R6.2 |
 | `index.ts` | Public exports | all | |
+
+Package entry: `skeleton/package.json` sets `main`, `types` and `exports["."]` to `./src/index.ts`. The skeleton is consumed as TypeScript source. Vitest runs it directly, and the Next.js apps compile it through `transpilePackages: ["@totophetbot/skeleton"]`, so no build has to run before an app or its tests. The `build` script (`tsc -p tsconfig.build.json`, output to `dist/`) is not used by any app, and nothing depends on its output. The CLI launcher `bin/totophetbot.mjs` bundles `src/cli/bin.ts` with esbuild into `skeleton/.cache/` when that bundle is missing or older than the source.
 
 Rules that keep the boundaries clean:
 
@@ -198,6 +200,7 @@ interface TextRequest {
 
 Implementations:
 
+- `AnthropicProvider` is the default. `createProviderFromEnv()` picks it unless `MODEL_PROVIDER=bedrock`. Its settings and request rules are in `docs/model-providers.md`.
 - `BedrockProvider` (task 6): `@aws-sdk/client-bedrock-runtime`, Converse API, model id `us.anthropic.claude-sonnet-4-6`, region `us-east-1`, standard AWS credential chain. No keys in code. Model id and region are constructor options with those defaults.
 - `FakeProvider` (task 4): built from a script, a list of `{ match?: (request) => boolean; toolInput?: unknown; text?: string }` entries consumed in order. It records every request so tests can assert on prompts. It throws if the script runs out. It never opens a socket, which gives R6.2.
 
