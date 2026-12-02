@@ -111,9 +111,9 @@ const replies = readSample("totophetbot.replies.txt").split("\n").filter((l) => 
 const rulesText = readSample("fixtures/rules.txt");
 
 const github = recordedGithub();
-const ref = parseRepoUrl(REPO_URL);
-if (!ref) throw new Error("the sample repo URL should parse");
-const read = await readRepo(ref, github.fetchFn);
+const parsedUrl = parseRepoUrl(REPO_URL);
+if (!parsedUrl.ok) throw new Error("the sample repo URL should parse");
+const read = await readRepo(parsedUrl.value, github.fetchFn);
 if (!read.ok) throw new Error(`the recorded repo should read, got ${read.error.kind}: ${github.unmapped.join(", ")}`);
 const { facts, documents: repoDocuments } = read.value;
 const ruleDocuments = readRulesText(rulesText).documents;
@@ -232,7 +232,7 @@ describe("devpost-writer sample: interview and approval", () => {
     expect(session.step).toBe("approved");
     expect(session.approval).toEqual({ hash: summary.hash, at: APPROVED_AT });
     expect(summary.hash).toMatch(/^[0-9a-f]{64}$/);
-    expect(summary.skipped).toEqual(["/toolUsage/customAgents", "/toolUsage/mcp", "/toolUsage/powers", "/videoUrl"].sort());
+    expect(summary.skipped).toEqual(["/toolUsage/mcp", "/toolUsage/powers", "/videoUrl"]);
     expect(summary.record["projectName"]).toBe("Tot op het Bot");
     expect(summary.record["repoUrl"]).toBe(REPO_URL);
   });
