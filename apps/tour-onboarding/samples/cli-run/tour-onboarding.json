@@ -1,0 +1,96 @@
+{
+  "operator": {
+    "businessName": "Sendero Verde Tours",
+    "contact": "WhatsApp +593 99 000 0000 or reservas@example.com",
+    "languagesSpoken": [
+      "Spanish",
+      "English"
+    ],
+    "paymentMethods": [
+      "Cash on the day",
+      "Bank transfer"
+    ]
+  },
+  "tours": [
+    {
+      "cancellationPolicy": "Free cancellation up to 24 hours before the start.",
+      "childrenPolicy": "Under 5 free, ages 5 to 12 pay half, minimum age 5",
+      "currency": "USD",
+      "days": [
+        "monday",
+        "wednesday",
+        "saturday"
+      ],
+      "description": "A guided walk through cloud forest to a 40 metre waterfall. We reach the viewpoint as the sun comes up and stop for a short breakfast by the water.",
+      "durationMinutes": 180,
+      "fitnessNotes": "Easy to moderate walk, about 4 km with some steep steps.",
+      "included": [
+        "Guide",
+        "Breakfast",
+        "Entrance fee"
+      ],
+      "maxGroup": 8,
+      "meetingPoint": {
+        "directions": "https://maps.app.goo.gl/example",
+        "place": "In front of the church in the main square"
+      },
+      "minGroup": 2,
+      "name": "Sunrise walk to the waterfall",
+      "notIncluded": [
+        "Tips"
+      ],
+      "pickupOptions": [
+        "Free pickup from hotels in the town centre"
+      ],
+      "pricePerPerson": 25,
+      "startTimes": [
+        "06:30"
+      ],
+      "weatherPolicy": "The tour runs in light rain. We cancel for storms and offer another day.",
+      "whatToBring": [
+        "Sturdy shoes",
+        "Rain jacket",
+        "Water"
+      ]
+    },
+    {
+      "cancellationPolicy": "Cancelación gratis hasta 24 horas antes de la salida.",
+      "childrenPolicy": "Menores de 6 años gratis, no hay edad mínima",
+      "currency": "USD",
+      "days": [
+        "tuesday",
+        "thursday",
+        "friday"
+      ],
+      "description": "Visita a una finca familiar de café. Se recorre el cafetal, se ve el secado y el tostado, y se termina con una degustación.",
+      "durationMinutes": 150,
+      "included": [
+        "Guía",
+        "Degustación de café"
+      ],
+      "maxGroup": 10,
+      "meetingPoint": {
+        "directions": "Dos cuadras arriba de la terminal, puerta azul",
+        "place": "Frente a la terminal de buses"
+      },
+      "minGroup": 1,
+      "name": "Tarde de café en la finca",
+      "notIncluded": [
+        "Almuerzo"
+      ],
+      "pickupOptions": [
+        "No hay recogida"
+      ],
+      "pricePerPerson": 18.5,
+      "startTimes": [
+        "09:00",
+        "14:00"
+      ],
+      "weatherPolicy": "El tour sale con lluvia ligera. Si hay tormenta, se cambia de día.",
+      "whatToBring": [
+        "Ropa cómoda",
+        "Protector solar"
+      ]
+    }
+  ]
+}
