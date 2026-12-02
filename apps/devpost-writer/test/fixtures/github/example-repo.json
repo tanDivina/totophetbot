@@ -1,0 +1,97 @@
+{
+  "/repos/example/totophetbot": {
+    "status": 200,
+    "body": {
+      "id": 1100200300,
+      "name": "totophetbot",
+      "full_name": "example/totophetbot",
+      "private": false,
+      "visibility": "public",
+      "default_branch": "main",
+      "created_at": "2026-11-10T19:42:11Z",
+      "updated_at": "2026-12-01T22:10:03Z",
+      "pushed_at": "2026-12-01T22:09:40Z",
+      "html_url": "https://github.com/example/totophetbot"
+    }
+  },
+  "/repos/example/totophetbot/license": {
+    "status": 200,
+    "body": {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "sha": "9a1b2c3d4e5f60718293a4b5c6d7e8f901234567",
+      "size": 1077,
+      "type": "file",
+      "license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      }
+    }
+  },
+  "/repos/example/totophetbot/contents": {
+    "status": 200,
+    "body": [
+      { "name": ".gitignore", "path": ".gitignore", "sha": "1111111111111111111111111111111111111111", "size": 99, "type": "file" },
+      { "name": ".kiro", "path": ".kiro", "sha": "1234567890123456789012345678901234567890", "size": 0, "type": "dir" },
+      { "name": "LICENSE", "path": "LICENSE", "sha": "9a1b2c3d4e5f60718293a4b5c6d7e8f901234567", "size": 1077, "type": "file" },
+      { "name": "README.md", "path": "README.md", "sha": "2222222222222222222222222222222222222222", "size": 1542, "type": "file" },
+      { "name": "apps", "path": "apps", "sha": "3333333333333333333333333333333333333333", "size": 0, "type": "dir" },
+      { "name": "package.json", "path": "package.json", "sha": "4444444444444444444444444444444444444444", "size": 386, "type": "file" },
+      { "name": "skeleton", "path": "skeleton", "sha": "5555555555555555555555555555555555555555", "size": 0, "type": "dir" }
+    ]
+  },
+  "/repos/example/totophetbot/git/trees/1234567890123456789012345678901234567890?recursive=1": {
+    "status": 200,
+    "body": {
+      "sha": "1234567890123456789012345678901234567890",
+      "truncated": false,
+      "tree": [
+        { "path": "hooks", "mode": "040000", "type": "tree", "sha": "6666666666666666666666666666666666666666" },
+        { "path": "hooks/lint-on-save.kiro.hook", "mode": "100644", "type": "blob", "sha": "7777777777777777777777777777777777777777", "size": 150 },
+        { "path": "settings", "mode": "040000", "type": "tree", "sha": "8888888888888888888888888888888888888888" },
+        { "path": "settings/mcp.json", "mode": "100644", "type": "blob", "sha": "9999999999999999999999999999999999999999", "size": 80 },
+        { "path": "specs", "mode": "040000", "type": "tree", "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+        { "path": "specs/devpost-writer", "mode": "040000", "type": "tree", "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" },
+        { "path": "specs/devpost-writer/requirements.md", "mode": "100644", "type": "blob", "sha": "cccccccccccccccccccccccccccccccccccccccc", "size": 300 },
+        { "path": "specs/devpost-writer/tasks.md", "mode": "100644", "type": "blob", "sha": "dddddddddddddddddddddddddddddddddddddddd", "size": 200 },
+        { "path": "steering", "mode": "040000", "type": "tree", "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" },
+        { "path": "steering/product.md", "mode": "100644", "type": "blob", "sha": "ffffffffffffffffffffffffffffffffffffffff", "size": 400 },
+        { "path": "steering/tech.md", "mode": "100644", "type": "blob", "sha": "0000000000000000000000000000000000000001", "size": 350 }
+      ]
+    }
+  },
+  "/repos/example/totophetbot/contents/README.md": {
+    "status": 200,
+    "body": "# Tot op het Bot\n\nThe bones of every AI interview.\n\nAn open-source skeleton for AI interviewers.\n"
+  },
+  "/repos/example/totophetbot/contents/LICENSE": {
+    "status": 200,
+    "body": "MIT License\n\nCopyright (c) 2026 Example Author\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software.\n"
+  },
+  "/repos/example/totophetbot/contents/package.json": {
+    "status": 200,
+    "body": "{\n  \"name\": \"totophetbot\",\n  \"private\": true,\n  \"workspaces\": [\"skeleton\", \"apps/*\"]\n}\n"
+  },
+  "/repos/example/totophetbot/contents/.kiro/steering/product.md": {
+    "status": 200,
+    "body": "# Product\n\nAn open-source skeleton for AI interviewers.\n"
+  },
+  "/repos/example/totophetbot/contents/.kiro/steering/tech.md": {
+    "status": 200,
+    "body": "# Tech\n\nTypeScript, Node 20, Vitest.\n"
+  },
+  "/repos/example/totophetbot/contents/.kiro/hooks/lint-on-save.kiro.hook": {
+    "status": 200,
+    "body": "{\n  \"name\": \"Lint on save\",\n  \"when\": { \"type\": \"fileEdited\" }\n}\n"
+  },
+  "/repos/example/totophetbot/contents/.kiro/specs/devpost-writer/requirements.md": {
+    "status": 200,
+    "body": "# Requirements: devpost-writer\n\nA web app that helps a hackathon builder write a Devpost submission.\n"
+  },
+  "/repos/example/totophetbot/contents/.kiro/specs/devpost-writer/tasks.md": {
+    "status": 200,
+    "body": "# Tasks\n\n- [x] 1. Write the design.\n"
+  }
+}
