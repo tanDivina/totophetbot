@@ -14,6 +14,7 @@ import {
   src,
   type TourConfig,
 } from "./helpers/ready-session.js";
+import { tourSchema } from "./helpers/tour-schema.js";
 
 const exporters = {
   toJson: (s: Session) => toJson(s, schema),
@@ -130,6 +131,33 @@ describe("requireApproved", () => {
     const { summary, approval } = requireApproved(approved, schema);
     expect(approval).toEqual({ hash: summary.hash, at: APPROVED_AT });
     expect(summary.record).toEqual(buildRecord(approved));
+  });
+
+  it("refuses when the session was made for a different schema", () => {
+    const other = loadSchema({ ...tourSchema(), $id: "https://example.test/other.schema.json" });
+    const approved = approvedSession();
+    expect(approved.schemaId).not.toBe(other.id);
+    expect(exportCode(() => requireApproved(approved, other))).toBe("schema-mismatch");
+    expect(exportCode(() => toJson(approved, other))).toBe("schema-mismatch");
+    expect(exportCode(() => toMarkdown(approved, other))).toBe("schema-mismatch");
+  });
+
+  it("names no answer text when it refuses a different schema", () => {
+    const other = loadSchema({ ...tourSchema(), $id: "https://example.test/other.schema.json" });
+    let error: unknown;
+    try {
+      requireApproved(approvedSession(), other);
+    } catch (e) {
+      error = e;
+    }
+    expect(error).toBeInstanceOf(ExportError);
+    const text = `${(error as ExportError).message} ${(error as ExportError).fields.join(" ")}`;
+    for (const secret of ["Casa del Sol", "Sunrise hike"]) expect(text).not.toContain(secret);
+  });
+
+  it("still reports not-approved first for a session that is not approved, whatever the schema", () => {
+    const other = loadSchema({ ...tourSchema(), $id: "https://example.test/other.schema.json" });
+    expect(exportCode(() => requireApproved(readySession(), other))).toBe("not-approved");
   });
 
   it("sets the code on the error", () => {

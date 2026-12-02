@@ -65,6 +65,57 @@ export function exportBaseName(schemaPath: string): string {
   return stem === "schema" ? basename(dirname(resolve(schemaPath))) : stem;
 }
 
+export interface LineReader {
+  /** The next line, or `null` once the input has closed and every buffered line was read. */
+  read(): Promise<string | null>;
+  close(): void;
+}
+
+/**
+ * Reads lines from `input`. Lines are buffered from the moment this is called, so nothing is lost
+ * while the schema loads. The readline `close` event is tracked, so `read()` settles with `null`
+ * after the input ended instead of waiting forever (a pending promise on a closed stream lets the
+ * event loop drain and the process exit silently).
+ */
+export function createLineReader(input: Readable): LineReader {
+  const lines = createInterface({ input, terminal: false });
+  const buffered: string[] = [];
+  let closed = false;
+  let waiting: ((line: string | null) => void) | undefined;
+
+  const settle = (line: string | null): void => {
+    const resolve = waiting;
+    waiting = undefined;
+    resolve?.(line);
+  };
+
+  lines.on("line", (line: string) => {
+    if (waiting) settle(line);
+    else buffered.push(line);
+  });
+  lines.on("close", () => {
+    closed = true;
+    settle(null);
+  });
+  // A destroyed stream may never emit "end", and an ended stream never emits it again.
+  input.once("close", () => lines.close());
+  if (input.readableEnded || input.destroyed) lines.close();
+
+  return {
+    read() {
+      const line = buffered.shift();
+      if (line !== undefined) return Promise.resolve(line);
+      if (closed) return Promise.resolve(null);
+      return new Promise<string | null>((resolve) => {
+        waiting = resolve;
+      });
+    },
+    close() {
+      lines.close();
+    },
+  };
+}
+
 export async function main(argv: readonly string[], streams?: Partial<CliStreams>): Promise<number> {
   const stdin = streams?.stdin ?? process.stdin;
   const stdout = streams?.stdout ?? process.stdout;
@@ -87,9 +138,8 @@ export async function main(argv: readonly string[], streams?: Partial<CliStreams
     throw error;
   }
 
-  const lines = createInterface({ input: stdin, terminal: false });
   // Start listening now, so lines that arrive while the schema loads are not lost.
-  const iterator = lines[Symbol.asyncIterator]();
+  const lines = createLineReader(stdin);
   try {
     const schemaFile = resolve(cwd, args.schemaPath);
     const schema = loadSchema(await readJson(schemaFile, "schema"));
@@ -106,8 +156,7 @@ export async function main(argv: readonly string[], streams?: Partial<CliStreams
     const io: InterviewIO = {
       async read(prompt) {
         stdout.write(prompt);
-        const next = await iterator.next();
-        return next.done ? null : next.value;
+        return lines.read();
       },
       write(text) {
         stdout.write(`${text}\n`);

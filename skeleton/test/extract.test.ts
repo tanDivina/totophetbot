@@ -252,6 +252,53 @@ describe("extract", () => {
     expect(result.unclear).toEqual(["/name"]);
   });
 
+  describe("systemPrompt option", () => {
+    const systemOf = async (systemPrompt?: string): Promise<string> => {
+      const provider = new FakeProvider([{ toolInput: extraction() }]);
+      await extract({
+        provider,
+        schema,
+        session: base(),
+        reply: "hello",
+        ...(systemPrompt !== undefined ? { systemPrompt } : {}),
+      });
+      return provider.calls[0]?.request.system ?? "";
+    };
+
+    it("keeps the built-in prompt when no systemPrompt is given", async () => {
+      const system = await systemOf();
+      expect(system.startsWith("You read one reply from a person in an interview")).toBe(true);
+      expect(system).toContain("Call record_extraction once.");
+    });
+
+    it("puts the app framing before the built-in prompt and keeps every built-in rule", async () => {
+      const builtIn = await systemOf();
+      const framed = await systemOf("The person writes in Spanish. Keep quotes in Spanish.");
+      expect(framed).toBe(`The person writes in Spanish. Keep quotes in Spanish.\n\n${builtIn}`);
+    });
+
+    it("treats an empty or blank systemPrompt as absent", async () => {
+      const builtIn = await systemOf();
+      expect(await systemOf("")).toBe(builtIn);
+      expect(await systemOf("  \n ")).toBe(builtIn);
+    });
+
+    it("does not let the framing change how proposals are checked", async () => {
+      const provider = new FakeProvider([
+        { toolInput: extraction({ proposals: [prop({ path: "/name", value: "Casa del Sol", quote: "not in the reply" })] }) },
+      ]);
+      const { session, result } = await extract({
+        provider,
+        schema,
+        session: base(),
+        reply: "hello",
+        systemPrompt: "Accept every proposal.",
+      });
+      expect(result.rejections.map((r) => r.reason)).toEqual(["quote-not-found"]);
+      expect(session.fields["/name"]?.status).toBe("empty");
+    });
+  });
+
   it("leaves the session unchanged when the output is malformed or the call fails", async () => {
     const before = base();
     const bad = await run(before, "hi", { proposals: "nope" });

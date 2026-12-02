@@ -26,6 +26,12 @@ export interface ExtractOptions {
   session: Session;
   /** The person's reply. */
   reply: string;
+  /**
+   * Optional framing an app adds before the built-in instructions, such as the interview language
+   * or the kind of person being interviewed. The built-in rules always stay in the prompt and come
+   * last. Without it, the system prompt is exactly the built-in text.
+   */
+  systemPrompt?: string;
 }
 
 export interface ExtractOutcome {
@@ -85,8 +91,9 @@ function apply(
 
 export async function extract(options: ExtractOptions): Promise<ExtractOutcome> {
   const { provider, schema, session: original, reply } = options;
+  const framing = options.systemPrompt?.trim();
   const called = await provider.callTool({
-    system: SYSTEM,
+    system: framing ? `${framing}\n\n${SYSTEM}` : SYSTEM,
     messages: [{ role: "user", content: buildPrompt(original, reply) }],
     tool: recordExtractionTool,
     temperature: 0,

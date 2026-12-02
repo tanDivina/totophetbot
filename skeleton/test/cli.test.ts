@@ -1,8 +1,13 @@
 import { readFileSync } from "node:fs";
-import { PassThrough, Writable } from "node:stream";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { once } from "node:events";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { PassThrough, Readable, Writable } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
+  createLineReader,
   exportBaseName,
   main,
   parseArgs,
@@ -325,6 +330,129 @@ describe("cli arguments", () => {
   it("names exports after the app folder when the file is schema.json", () => {
     expect(exportBaseName(schemaFile)).toBe("tour-onboarding");
     expect(exportBaseName("/x/my-form.json")).toBe("my-form");
+  });
+});
+
+describe("main when the input ends", () => {
+  const FIRST_QUESTION = "What is the name of your business, as guests should see it?";
+  const ENDED = "The interview stopped before approval. Nothing was exported.";
+
+  async function runMain(stdin: Readable) {
+    const dir = await mkdtemp(join(tmpdir(), "totophetbot-cli-"));
+    const script = join(dir, "script.json");
+    await writeFile(script, "[]", "utf8");
+    let out = "";
+    let err = "";
+    const stdout = new Writable({
+      write(chunk: Buffer, _encoding, done) {
+        out += chunk.toString("utf8");
+        done();
+      },
+    });
+    const stderr = new Writable({
+      write(chunk: Buffer, _encoding, done) {
+        err += chunk.toString("utf8");
+        done();
+      },
+    });
+    try {
+      const code = await main(["interview", schemaFile, "--fake", script, "--out", dir], {
+        stdin,
+        stdout,
+        stderr,
+        cwd: dir,
+      });
+      return { code, out, err };
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  }
+
+  it("prints the first questions and exits 1 when stdin ends immediately", async () => {
+    const stdin = new Readable({
+      read() {
+        this.push(null);
+      },
+    });
+    const { code, out, err } = await runMain(stdin);
+    expect(out).toContain(FIRST_QUESTION);
+    expect(out).toContain(ENDED);
+    expect(err).toBe("");
+    expect(code).toBe(1);
+  });
+
+  it("exits 1 when stdin ends a little later, after the schema has loaded", async () => {
+    const stdin = new PassThrough();
+    setTimeout(() => stdin.end(), 25);
+    const { code, out } = await runMain(stdin);
+    expect(out).toContain(FIRST_QUESTION);
+    expect(out).toContain(ENDED);
+    expect(code).toBe(1);
+  });
+
+  it("stops on a piped /quit that arrives before the schema is read", async () => {
+    const { code, out } = await runMain(Readable.from(["/quit\n"]));
+    expect(out).toContain(FIRST_QUESTION);
+    expect(out).toContain(ENDED);
+    expect(code).toBe(1);
+  });
+
+  it("keeps every piped line and treats the end after them as the end of input", async () => {
+    // /skip 1 is applied by code, then /quit stops. The model is never called (the script is empty).
+    const { code, out } = await runMain(Readable.from(["/skip 1\n", "/quit\n"]));
+    expect(out).toContain(ENDED);
+    expect(code).toBe(1);
+  });
+
+  it("exits 1 when stdin has already ended before the interview starts", async () => {
+    const stdin = Readable.from([]);
+    stdin.resume();
+    await once(stdin, "end");
+    const { code, out } = await runMain(stdin);
+    expect(out).toContain(FIRST_QUESTION);
+    expect(out).toContain(ENDED);
+    expect(code).toBe(1);
+  });
+});
+
+describe("createLineReader", () => {
+  it("returns buffered lines in order, then null once the input has closed", async () => {
+    const reader = createLineReader(Readable.from(["one\ntw", "o\nthree\n"]));
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(await reader.read()).toBe("one");
+    expect(await reader.read()).toBe("two");
+    expect(await reader.read()).toBe("three");
+    expect(await reader.read()).toBeNull();
+    expect(await reader.read()).toBeNull();
+    reader.close();
+  });
+
+  it("settles a pending read with null when the input ends later", async () => {
+    const stdin = new PassThrough();
+    const reader = createLineReader(stdin);
+    const pending = reader.read();
+    stdin.write("hello\n");
+    expect(await pending).toBe("hello");
+    const last = reader.read();
+    stdin.end();
+    expect(await last).toBeNull();
+    reader.close();
+  });
+
+  it("returns the last line when the input ends without a newline", async () => {
+    const reader = createLineReader(Readable.from(["no newline"]));
+    expect(await reader.read()).toBe("no newline");
+    expect(await reader.read()).toBeNull();
+    reader.close();
+  });
+
+  it("returns null at once for an input that already ended", async () => {
+    const stdin = Readable.from([]);
+    stdin.resume();
+    await once(stdin, "end");
+    const reader = createLineReader(stdin);
+    expect(await reader.read()).toBeNull();
+    reader.close();
   });
 });
 

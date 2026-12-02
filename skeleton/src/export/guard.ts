@@ -2,7 +2,7 @@ import type { FieldPath, LoadedSchema } from "../schema/types.js";
 import type { Session } from "../session/index.js";
 import { buildSummary, type Summary } from "../summary/index.js";
 
-export type ExportErrorCode = "not-approved" | "changed-since-approval";
+export type ExportErrorCode = "not-approved" | "changed-since-approval" | "schema-mismatch";
 
 /** Names a reason and, at most, field paths. Never values (personal data stays out of messages). */
 export class ExportError extends Error {
@@ -30,11 +30,15 @@ export interface ApprovedSummary {
  *   changes a field also drops the approval, so an edit made through `session/` ends up here.
  * - "changed-since-approval": the session still says "approved" but its values no longer match
  *   the approved hash, or no longer form a record that can be summarized.
+ * - "schema-mismatch": the session was made for a different schema than the one given.
  */
 export function requireApproved(session: Session, schema: LoadedSchema): ApprovedSummary {
   const approval = session.approval;
   if (session.step !== "approved" || !approval) {
     throw new ExportError("not-approved", "the person has not approved the summary");
+  }
+  if (session.schemaId !== schema.id) {
+    throw new ExportError("schema-mismatch", "the session belongs to a different schema");
   }
   const result = buildSummary(session, schema);
   if (!result.ok) {
