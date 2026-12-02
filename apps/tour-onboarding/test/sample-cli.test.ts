@@ -8,12 +8,12 @@ import { main } from "../../../skeleton/src/cli/main.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 // Runs the skeleton CLI in-process with the fake provider and the Sendero Verde sample, offline,
-// and checks the exports against the committed files in samples/out.
+// and checks the exports against the committed files in samples/cli-run.
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, "../../..");
 const samples = resolve(here, "../samples");
-const out = join(samples, "out");
+const expectedDir = join(samples, "cli-run");
 
 // The approval time is the time of the run, so it is blanked before comparing.
 const ISO_TIME = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z/g;
@@ -59,12 +59,12 @@ describe("sendero verde sample run", () => {
     expect(stdout.length).toBeGreaterThan(0);
   });
 
-  it("writes a JSON and a Markdown export that match samples/out", async () => {
+  it("writes a JSON and a Markdown export that match samples/cli-run", async () => {
     const written = (await readdir(runDir)).sort();
     expect(written).toHaveLength(2);
     for (const name of written) {
       const ext = name.endsWith(".md") ? ".md" : ".json";
-      const expected = await readFile(join(out, `tour-onboarding${ext}`), "utf8");
+      const expected = await readFile(join(expectedDir, `tour-onboarding${ext}`), "utf8");
       const actual = await readFile(join(runDir, name), "utf8");
       expect(normalize(actual)).toBe(normalize(expected));
     }
