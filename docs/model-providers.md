@@ -1,6 +1,6 @@
 # Model providers
 
-The skeleton talks to a model through the `ModelProvider` interface. `createProviderFromEnv()` picks the provider from environment variables. The tour-onboarding turn route and the skeleton CLI both use it. Set variables in `.env.local` or in the host's environment, never in code.
+The skeleton talks to a model through the `ModelProvider` interface. `createProviderFromEnv()` picks the provider from environment variables. The tour-onboarding and devpost-writer routes and the skeleton CLI use it. Set variables in `.env.local` or in the host's environment, never in code.
 
 ## Choosing a provider
 
@@ -39,7 +39,7 @@ The model id is `us.anthropic.claude-sonnet-4-6`. `createProviderFromEnv()` does
 
 ## Turn guard
 
-The tour-onboarding route limits use with the skeleton's turn guard.
+The tour-onboarding and devpost-writer routes limit use with the skeleton's turn guard.
 
 | Variable | Default | Meaning |
 |---|---|---|
