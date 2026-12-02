@@ -1,0 +1,640 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://totophetbot.dev/schemas/finca-report.json",
+  "title": "Informe de campo / Field report",
+  "type": "object",
+  "required": [
+    "reportDate",
+    "plots",
+    "weather",
+    "workers"
+  ],
+  "properties": {
+    "reportDate": {
+      "title": "Fecha / Date",
+      "type": "string",
+      "format": "date",
+      "x-interview": {
+        "order": 1,
+        "question": {
+          "es": "¿De qué día es este informe?",
+          "en": "What day is this report for?"
+        },
+        "language": "es",
+        "examples": {
+          "es": [
+            "hoy, 14 de marzo",
+            "ayer"
+          ],
+          "en": [
+            "today, March 14",
+            "yesterday"
+          ]
+        }
+      }
+    },
+    "plots": {
+      "title": "Lotes visitados / Plots visited",
+      "type": "array",
+      "minItems": 1,
+      "x-interview": {
+        "order": 2
+      },
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "work"
+        ],
+        "properties": {
+          "name": {
+            "title": "Lote / Plot",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 1,
+              "question": {
+                "es": "¿Qué lote visitó? Dígame el nombre que usted le da.",
+                "en": "Which plot did you visit? Use the name you give it."
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "lote del río",
+                  "lote alto"
+                ],
+                "en": [
+                  "river plot",
+                  "upper plot"
+                ]
+              }
+            }
+          },
+          "work": {
+            "title": "Trabajo hecho / Work done",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "pruning",
+                "harvest",
+                "weeding",
+                "planting",
+                "fertilising",
+                "other"
+              ]
+            },
+            "x-interview": {
+              "order": 2,
+              "question": {
+                "es": "¿Qué trabajo se hizo en este lote? Poda, cosecha, deshierbe, siembra, abonado u otro.",
+                "en": "What work was done in this plot? Pruning, harvest, weeding, planting, fertilising or other."
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "cosecha y deshierbe"
+                ],
+                "en": [
+                  "harvest and weeding"
+                ]
+              }
+            }
+          },
+          "workNotes": {
+            "title": "Notas del trabajo / Work notes",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 3,
+              "question": {
+                "es": "¿Quiere añadir algo sobre el trabajo en este lote?",
+                "en": "Anything to add about the work in this plot?"
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "Podamos las ramas bajas"
+                ],
+                "en": [
+                  "We pruned the low branches"
+                ]
+              }
+            }
+          },
+          "harvest": {
+            "title": "Cosecha / Harvest",
+            "type": "array",
+            "x-interview": {
+              "order": 4
+            },
+            "items": {
+              "type": "object",
+              "required": [
+                "crop",
+                "amount",
+                "unit"
+              ],
+              "dependentRequired": {
+                "amount": [
+                  "unit"
+                ],
+                "unit": [
+                  "amount"
+                ]
+              },
+              "properties": {
+                "crop": {
+                  "title": "Cultivo / Crop",
+                  "type": "string",
+                  "minLength": 1,
+                  "x-interview": {
+                    "order": 1,
+                    "question": {
+                      "es": "¿Qué cultivo se cosechó?",
+                      "en": "Which crop was harvested?"
+                    },
+                    "language": "es",
+                    "examples": {
+                      "es": [
+                        "cacao",
+                        "banano"
+                      ],
+                      "en": [
+                        "cacao",
+                        "banana"
+                      ]
+                    }
+                  }
+                },
+                "amount": {
+                  "title": "Cantidad / Amount",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "x-interview": {
+                    "order": 2,
+                    "question": {
+                      "es": "¿Cuánto se cosechó?",
+                      "en": "How much was harvested?"
+                    },
+                    "language": "es",
+                    "examples": {
+                      "es": [
+                        "40",
+                        "3"
+                      ],
+                      "en": [
+                        "40",
+                        "3"
+                      ]
+                    }
+                  }
+                },
+                "unit": {
+                  "title": "Unidad / Unit",
+                  "enum": [
+                    "kg",
+                    "lb",
+                    "quintal",
+                    "sack",
+                    "unit",
+                    "box"
+                  ],
+                  "x-interview": {
+                    "order": 3,
+                    "question": {
+                      "es": "¿En qué unidad? Kilos, libras, quintales, sacos, unidades o cajas.",
+                      "en": "In what unit? Kilos, pounds, quintals, sacks, units or boxes."
+                    },
+                    "language": "es",
+                    "examples": {
+                      "es": [
+                        "kilos",
+                        "quintales"
+                      ],
+                      "en": [
+                        "kilos",
+                        "quintals"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pests": {
+      "title": "Plagas y enfermedades / Pests and diseases",
+      "type": "array",
+      "x-interview": {
+        "order": 3
+      },
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "severity"
+        ],
+        "properties": {
+          "plot": {
+            "title": "Lote / Plot",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 1,
+              "question": {
+                "es": "¿En qué lote lo vio?",
+                "en": "In which plot did you see it?"
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "lote del río"
+                ],
+                "en": [
+                  "river plot"
+                ]
+              }
+            }
+          },
+          "kind": {
+            "title": "Tipo / Kind",
+            "enum": [
+              "pest",
+              "disease"
+            ],
+            "x-interview": {
+              "order": 2,
+              "question": {
+                "es": "¿Es una plaga (un bicho) o una enfermedad?",
+                "en": "Is it a pest (an insect or animal) or a disease?"
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "enfermedad"
+                ],
+                "en": [
+                  "disease"
+                ]
+              }
+            }
+          },
+          "name": {
+            "title": "Nombre / Name",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 3,
+              "question": {
+                "es": "¿Cómo se llama o cómo lo describe?",
+                "en": "What is it called, or how do you describe it?"
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "monilia",
+                  "escoba de bruja"
+                ],
+                "en": [
+                  "monilia",
+                  "witches' broom"
+                ]
+              }
+            }
+          },
+          "severity": {
+            "title": "Gravedad / Severity",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "x-interview": {
+              "order": 4,
+              "question": {
+                "es": "¿Qué tan grave es? Baja, media o alta.",
+                "en": "How serious is it? Low, medium or high."
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "media"
+                ],
+                "en": [
+                  "medium"
+                ]
+              }
+            }
+          },
+          "notes": {
+            "title": "Notas / Notes",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 5,
+              "question": {
+                "es": "¿Quiere añadir algo sobre esto?",
+                "en": "Anything to add about this?"
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "Afecta unas diez mazorcas"
+                ],
+                "en": [
+                  "It affects about ten pods"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "weather": {
+      "title": "Clima / Weather",
+      "type": "object",
+      "required": [
+        "summary"
+      ],
+      "properties": {
+        "summary": {
+          "title": "Clima del día / Weather of the day",
+          "enum": [
+            "sunny",
+            "cloudy",
+            "rain",
+            "heavy-rain",
+            "mixed"
+          ],
+          "x-interview": {
+            "order": 1,
+            "question": {
+              "es": "¿Cómo estuvo el clima? Sol, nublado, lluvia, lluvia fuerte o mezclado.",
+              "en": "How was the weather? Sunny, cloudy, rain, heavy rain or mixed."
+            },
+            "language": "es",
+            "examples": {
+              "es": [
+                "mezclado"
+              ],
+              "en": [
+                "mixed"
+              ]
+            }
+          }
+        },
+        "notes": {
+          "title": "Notas del clima / Weather notes",
+          "type": "string",
+          "minLength": 1,
+          "x-interview": {
+            "order": 2,
+            "question": {
+              "es": "¿Quiere añadir algo sobre el clima?",
+              "en": "Anything to add about the weather?"
+            },
+            "language": "es",
+            "examples": {
+              "es": [
+                "Sol por la mañana, lluvia a las tres"
+              ],
+              "en": [
+                "Sun in the morning, rain at three"
+              ]
+            }
+          }
+        }
+      },
+      "x-interview": {
+        "order": 4
+      }
+    },
+    "workers": {
+      "title": "Personal / Workers",
+      "type": "array",
+      "minItems": 1,
+      "x-interview": {
+        "order": 5
+      },
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "hours"
+        ],
+        "properties": {
+          "name": {
+            "title": "Nombre / Name",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 1,
+              "question": {
+                "es": "¿Quién trabajó hoy? Solo el nombre o el apodo.",
+                "en": "Who worked today? A first name or nickname is enough."
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "Juan"
+                ],
+                "en": [
+                  "Juan"
+                ]
+              },
+              "sensitive": true
+            }
+          },
+          "hours": {
+            "title": "Horas / Hours",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 14,
+            "x-interview": {
+              "order": 2,
+              "question": {
+                "es": "¿Cuántas horas trabajó cada persona hoy? Máximo 14.",
+                "en": "How many hours did each person work today? Maximum 14."
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "Juan 8 horas, María 6"
+                ],
+                "en": [
+                  "Juan 8 hours, Maria 6"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "inputs": {
+      "title": "Insumos usados / Inputs used",
+      "type": "array",
+      "x-interview": {
+        "order": 6
+      },
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "dependentRequired": {
+          "amount": [
+            "unit"
+          ],
+          "unit": [
+            "amount"
+          ]
+        },
+        "properties": {
+          "name": {
+            "title": "Insumo / Input",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 1,
+              "question": {
+                "es": "¿Qué insumo se usó? Abono, cal, herbicida, combustible u otro.",
+                "en": "What input was used? Fertiliser, lime, herbicide, fuel or other."
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "abono orgánico"
+                ],
+                "en": [
+                  "organic fertiliser"
+                ]
+              }
+            }
+          },
+          "amount": {
+            "title": "Cantidad / Amount",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "x-interview": {
+              "order": 2,
+              "question": {
+                "es": "¿Cuánto se usó?",
+                "en": "How much was used?"
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "2"
+                ],
+                "en": [
+                  "2"
+                ]
+              }
+            }
+          },
+          "unit": {
+            "title": "Unidad / Unit",
+            "enum": [
+              "kg",
+              "lb",
+              "quintal",
+              "sack",
+              "unit",
+              "box"
+            ],
+            "x-interview": {
+              "order": 3,
+              "question": {
+                "es": "¿En qué unidad?",
+                "en": "In what unit?"
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "sacos"
+                ],
+                "en": [
+                  "sacks"
+                ]
+              }
+            }
+          },
+          "plot": {
+            "title": "Lote / Plot",
+            "type": "string",
+            "minLength": 1,
+            "x-interview": {
+              "order": 4,
+              "question": {
+                "es": "¿En qué lote se usó?",
+                "en": "In which plot was it used?"
+              },
+              "language": "es",
+              "examples": {
+                "es": [
+                  "lote del río"
+                ],
+                "en": [
+                  "river plot"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "problems": {
+      "title": "Problemas / Problems",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "x-interview": {
+        "order": 7,
+        "question": {
+          "es": "¿Hubo algún problema hoy? Herramientas rotas, falta de gente, caminos, lo que sea.",
+          "en": "Were there any problems today? Broken tools, missing workers, roads, anything."
+        },
+        "language": "es",
+        "examples": {
+          "es": [
+            "Se rompió una tijera de podar"
+          ],
+          "en": [
+            "A pruning shear broke"
+          ]
+        }
+      }
+    },
+    "nextActions": {
+      "title": "Próximas acciones / Next actions",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "x-interview": {
+        "order": 8,
+        "question": {
+          "es": "¿Qué hay que hacer después?",
+          "en": "What needs to be done next?"
+        },
+        "language": "es",
+        "examples": {
+          "es": [
+            "Comprar una tijera nueva"
+          ],
+          "en": [
+            "Buy a new shear"
+          ]
+        }
+      }
+    }
+  }
+}
