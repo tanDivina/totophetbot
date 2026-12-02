@@ -1,8 +1,9 @@
 /**
  * `totophetbot interview <schema.json> [--lang es] [--fake script.json] [--out dir]`
  *
- * Wires real input and output to `runInterview`: node:readline for the person's lines, the Bedrock
- * provider (or a scripted FakeProvider with --fake), and files for the approved export.
+ * Wires real input and output to `runInterview`: node:readline for the person's lines, the model
+ * provider chosen by `createProviderFromEnv` (or a scripted FakeProvider with --fake), and files
+ * for the approved export.
  * Prints file names and schema paths in errors, never answer text.
  */
 
@@ -10,7 +11,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import type { Readable, Writable } from "node:stream";
-import { BedrockProvider, FakeProvider, type FakeScriptEntry, type ModelProvider } from "../providers/index.js";
+import { createProviderFromEnv, FakeProvider, type FakeScriptEntry, type ModelProvider } from "../providers/index.js";
 import { loadSchema } from "../schema/index.js";
 import { parseArgs, UsageError, USAGE, type CliArgs } from "./args.js";
 import { runInterview, type InterviewIO } from "./interview.js";
@@ -149,7 +150,7 @@ export async function main(argv: readonly string[], streams?: Partial<CliStreams
       const scriptFile = resolve(cwd, args.fakePath);
       provider = new FakeProvider(parseFakeScript(await readJson(scriptFile, "script"), args.fakePath));
     } else {
-      provider = new BedrockProvider();
+      provider = createProviderFromEnv();
     }
 
     const outDir = resolve(cwd, args.outDir ?? ".");

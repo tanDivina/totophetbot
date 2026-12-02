@@ -1,5 +1,9 @@
+export { AnthropicProvider, DEFAULT_ANTHROPIC_EFFORT, DEFAULT_ANTHROPIC_MAX_TOKENS, DEFAULT_ANTHROPIC_MODEL, SERVER_SIDE_FALLBACK_BETA } from "./anthropic.js";
+export type { AnthropicEffort, AnthropicProviderOptions, AnthropicSender } from "./anthropic.js";
 export { BedrockProvider, DEFAULT_BEDROCK_MODEL_ID, DEFAULT_BEDROCK_REGION } from "./bedrock.js";
 export type { BedrockProviderOptions, BedrockSender } from "./bedrock.js";
+export { createProviderFromEnv, ProviderConfigError } from "./factory.js";
+export type { ProviderConfigErrorCode, ProviderEnv } from "./factory.js";
 export { FakeProvider } from "./fake.js";
 export type { FakeScriptEntry, RecordedCall } from "./fake.js";
 export { ProviderError } from "./types.js";

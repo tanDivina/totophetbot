@@ -16,6 +16,11 @@ const fieldPathList = (description: string) => ({
   description,
 });
 
+// Strict tool use (Anthropic) needs every object closed with `additionalProperties: false`, every
+// schema typed, and no numeric bounds. Field values in the interview schemas are text, numbers,
+// booleans, or lists of those, so `value` lists exactly these. Bedrock accepts the same schema.
+const scalarValue = [{ type: "string" }, { type: "number" }, { type: "boolean" }] as const;
+
 export const RECORD_EXTRACTION_INPUT_SCHEMA = {
   type: "object",
   properties: {
@@ -26,7 +31,10 @@ export const RECORD_EXTRACTION_INPUT_SCHEMA = {
         type: "object",
         properties: {
           path: { type: "string", description: "A known field path." },
-          value: { description: "The proposed value. It must fit the field's schema." },
+          value: {
+            description: "The proposed value. It must fit the field's schema.",
+            anyOf: [...scalarValue, { type: "array", items: { anyOf: scalarValue } }],
+          },
           quote: {
             type: "string",
             description: "Exact text copied from the reply or a document that supports the value.",
@@ -34,8 +42,7 @@ export const RECORD_EXTRACTION_INPUT_SCHEMA = {
           origin: { type: "string", enum: ["reply", "document"] },
           documentIndex: {
             type: "integer",
-            minimum: 0,
-            description: "Required when origin is 'document'.",
+            description: "Zero-based index of the document. Required when origin is 'document'.",
           },
           certainty: { type: "string", enum: ["stated", "inferred"] },
           assumption: {

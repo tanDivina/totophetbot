@@ -9,3 +9,4 @@ export * from "./planner/index.js";
 export * from "./extract/index.js";
 export * from "./summary/index.js";
 export * from "./export/index.js";
+export * from "./guard/index.js";

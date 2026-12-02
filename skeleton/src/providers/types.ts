@@ -5,8 +5,9 @@
  */
 export interface ModelProvider {
   /**
-   * One model turn. The provider forces the model to call the single tool in
-   * `tool` and returns its JSON input. The input is not yet trusted.
+   * One model turn. The provider makes the model answer by calling the single tool in `tool`
+   * (a forced tool choice where the model allows it, an instruction otherwise) and returns its
+   * JSON input. The input is not yet trusted.
    */
   callTool(request: ToolRequest): Promise<ToolResult>;
 
@@ -24,13 +25,21 @@ export interface ToolRequest {
   messages: ChatMessage[];
   tool: { name: string; description: string; inputSchema: object };
   maxTokens?: number;
-  /** Defaults to 0 for extraction. */
+  /** Defaults to 0 for extraction. Providers whose model rejects sampling parameters ignore it. */
   temperature?: number;
 }
 
 export type ToolResult =
   | { ok: true; input: unknown }
-  | { ok: false; reason: "no-tool-call" | "provider-error" };
+  | {
+      ok: false;
+      reason: "no-tool-call" | "provider-error";
+      /**
+       * Optional short code that says why, such as "rate-limit" or "refusal:cyber". It is a fixed
+       * label from the provider, never request or response text.
+       */
+      detail?: string;
+    };
 
 export interface TextRequest {
   system: string;
