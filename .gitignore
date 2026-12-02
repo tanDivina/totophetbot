@@ -9,3 +9,4 @@ dist/
 *key*.json
 .DS_Store
 coverage/
+skeleton/.cache/
