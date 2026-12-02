@@ -12,3 +12,4 @@ coverage/
 skeleton/.cache/
 .env*
 *.tsbuildinfo
+.vercel
