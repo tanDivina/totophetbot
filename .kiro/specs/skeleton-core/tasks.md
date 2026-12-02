@@ -5,5 +5,5 @@
 - [x] 3. Session state machine, skip / reopen / change, serialize and resume (req 2), with property-based tests.
 - [x] 4. Planner (req 3) and extractor with the fake provider (req 4), with tests including conflict and vague-answer cases.
 - [x] 5. Code-built summary with content hash, approval, JSON and Markdown export (req 5), with property-based tests.
-- [ ] 6. Bedrock provider behind the interface; a small CLI (`npx totophetbot interview <schema.json>`) to run any schema in the terminal. Smoke-test it against `apps/tour-onboarding/schema.json` once that exists.
+- [x] 6. Bedrock provider behind the interface; a small CLI (`npx totophetbot interview <schema.json>`) to run any schema in the terminal. Smoke-test it against `apps/tour-onboarding/schema.json` once that exists.
 - [x] 7. Add Kiro agent hooks: run the tests on save in `skeleton/src`, and validate every `apps/*/schema.json` when it is saved.

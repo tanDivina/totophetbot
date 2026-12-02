@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { change, checkRecord, approve, buildRecord } from "@totophetbot/skeleton";
+import { approveSession, change, checkRecord, buildRecord } from "@totophetbot/skeleton";
 import { describe, expect, it } from "vitest";
 import {
   ALLOWED_JSON_LD_KEYS,
@@ -394,8 +394,39 @@ describe("export guard (R4.3)", () => {
     let session = change(fullSession(), "/tours/0/maxGroup", 10, SOURCE);
     session = checkRecord(session, schema);
     expect(session.step).toBe("approval");
-    session = approve(session, "test-hash-2", "2026-12-02T00:00:00.000Z");
+    session = approveSession(session, schema, "2026-12-02T00:00:00.000Z");
     expect(exportMarkdown(session, schema)).toContain("- Group size: 2 to 10 people");
+  });
+
+  it("refuses a session whose approval hash does not match the stored values", () => {
+    const approved = fullSession();
+    const forged = { ...approved, approval: { hash: "not-the-real-hash", at: "2026-12-01T00:00:00.000Z" } };
+    for (const [, run] of exporters) {
+      expect(() => run(forged)).toThrowError(ExportError);
+      try {
+        run(forged);
+      } catch (error) {
+        expect((error as ExportError).code).toBe("changed-since-approval");
+      }
+    }
+  });
+
+  it("refuses a value changed behind the approval, whatever the step says", () => {
+    const approved = fullSession();
+    const edited = {
+      ...approved,
+      fields: {
+        ...approved.fields,
+        "/tours/0/maxGroup": { status: "confirmed" as const, value: 10, source: SOURCE },
+      },
+    };
+    expect(edited.step).toBe("approved");
+    for (const [, run] of exporters) expect(() => run(edited)).toThrowError(ExportError);
+    try {
+      exportJson(edited, schema);
+    } catch (error) {
+      expect((error as ExportError).code).toBe("changed-since-approval");
+    }
   });
 
   it("names the problem, never a value, in the error message", () => {

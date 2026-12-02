@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import {
   addItem,
-  approve,
+  approveSession,
   change,
   checkRecord,
   createSession,
@@ -50,7 +50,8 @@ export function approvedSession(options: BuildOptions): Session {
       `test session did not reach approval (step ${session.step}, invalid: ${Object.keys(session.invalid).join(", ")})`,
     );
   }
-  return approve(session, "test-hash", APPROVED_AT);
+  // The skeleton computes the content hash itself, so the export guard accepts this approval.
+  return approveSession(session, schema, APPROVED_AT);
 }
 
 // A fictional operator. Not a real business.
