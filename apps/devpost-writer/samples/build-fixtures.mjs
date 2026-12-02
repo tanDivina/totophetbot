@@ -39,7 +39,7 @@ const toPosix = (p) => p.split(sep).join("/");
 /** Walk the repo like `git ls-files`: skip heavy folders and secrets. Sorted, posix paths. */
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (isSecret(entry.name)) continue;
+    if (isSecret(entry.name) || entry.name === ".git") continue;
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
       if (!SKIP_DIRS.has(entry.name)) walk(full, out);
@@ -64,7 +64,7 @@ for (const path of allFiles) {
 
 // Root listing: top-level entries that exist locally, skipping secrets and heavy folders.
 const rootEntries = readdirSync(root, { withFileTypes: true })
-  .filter((e) => !isSecret(e.name) && !SKIP_DIRS.has(e.name))
+  .filter((e) => !isSecret(e.name) && e.name !== ".git" && !SKIP_DIRS.has(e.name))
   .sort((a, b) => (a.name < b.name ? -1 : 1))
   .map((e) => {
     if (e.isDirectory()) {

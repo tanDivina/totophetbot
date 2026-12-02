@@ -1,5 +1,4 @@
 [
-  ".git",
   ".gitignore",
   ".kiro/hooks/skeleton-tests-on-save.kiro.hook",
   ".kiro/hooks/validate-app-schema-on-save.kiro.hook",
@@ -22,6 +21,12 @@
   "apps/devpost-writer/README.md",
   "apps/devpost-writer/package.json",
   "apps/devpost-writer/samples/build-fixtures.mjs",
+  "apps/devpost-writer/samples/fixtures/contents-root.json",
+  "apps/devpost-writer/samples/fixtures/file-list.json",
+  "apps/devpost-writer/samples/fixtures/files.json",
+  "apps/devpost-writer/samples/fixtures/license.json",
+  "apps/devpost-writer/samples/fixtures/repo.json",
+  "apps/devpost-writer/samples/fixtures/tree-kiro.json",
   "apps/devpost-writer/schema.json",
   "apps/devpost-writer/src/checklist/build.ts",
   "apps/devpost-writer/src/checklist/index.ts",
