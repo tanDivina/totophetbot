@@ -1,0 +1,10 @@
+Please read my repo and the rules. Our repo is https://github.com/totophetbot/tot-op-het-bot. We started this because every hackathon entry asks the same questions in a different order, and builders forget the details.
+Yes, those three are right.
+Yes, all three are right.
+Yes, the date is right. We wrote the schema first, then the interviewer core, then the app. Every model call goes through one provider interface, and the tests use a scripted fake provider. The hardest part was keeping the model from inventing answers. Every value now needs a quote from the reply or a source, and code checks it before it is stored.
+One skeleton now runs two different apps, and the approval summary is built by code, not by the model. We learned that a schema with a few good question hints does most of the work of an interview. Next we want voice input, and the finca-report and abuela apps.
+Judges can try it at https://totophetbot-devpost-writer.vercel.app. I have no video link to share. The video is 150 seconds long.
+We used one spec folder per feature, with requirements, design and tasks. Two hooks run the skeleton tests and check an app schema on save. Three steering files hold the product rules, the structure and the tech choices.
+We have no MCP servers and no powers. The skeleton tests use fast-check for the state machine, the validator and the summary builder.
+/done
+yes
