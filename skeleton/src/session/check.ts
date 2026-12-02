@@ -4,19 +4,23 @@ import type { InvalidReason, Session, Step } from "./types.js";
 
 const parentOf = (path: FieldPath): FieldPath => path.slice(0, path.lastIndexOf("/"));
 
-/** Known fields an issue is about: the named field, else the leaves under it, else the nearest ancestor that has any. */
+/**
+ * Known fields an issue is about: the named field, else the confirmed leaves under it. A path that
+ * is no field and has no known field under it (for example an index past the known items) is
+ * resolved against its nearest ancestor instead.
+ *
+ * Only confirmed leaves carry a value a rule can be about. An issue on a container that is absent
+ * from the record (a missing required array, or an object whose fields were all skipped) must not
+ * flag empty or skipped leaves under it, and it must not climb to the parent either: that would
+ * flag every confirmed field of the parent item, which could then never reach approval.
+ */
 function knownFields(session: Session, path: FieldPath): FieldPath[] {
   const paths = Object.keys(session.fields);
   let current = path;
   while (current !== "") {
     if (Object.hasOwn(session.fields, current)) return [current];
-    // Only confirmed leaves carry a value a rule can be about. An issue on a container that is
-    // absent from the record (for example a missing required array) must not flag empty or
-    // skipped leaves under it, since that would re-ask fields the person skipped or never reached.
-    const leaves = paths.filter(
-      (p) => p.startsWith(`${current}/`) && session.fields[p]?.status === "confirmed",
-    );
-    if (leaves.length > 0) return leaves;
+    const under = paths.filter((p) => p.startsWith(`${current}/`));
+    if (under.length > 0) return under.filter((p) => session.fields[p]?.status === "confirmed");
     current = parentOf(current);
   }
   return [];

@@ -1,0 +1,64 @@
+{
+  "requirements": [
+    {
+      "text": "The code is in a public GitHub repository.",
+      "quote": "A public code repository on GitHub.",
+      "document": "rules: What to submit",
+      "check": { "type": "repoFact", "fact": "isPublic" }
+    },
+    {
+      "text": "The repository has an open source license file.",
+      "quote": "An open source license file",
+      "document": "rules: What to submit",
+      "check": { "type": "repoFact", "fact": "hasLicenseFile" }
+    },
+    {
+      "text": "The license is on the Open Source Initiative list.",
+      "quote": "from the Open Source Initiative list",
+      "document": "rules: What to submit",
+      "check": { "type": "repoFact", "fact": "licenseOsiApproved" }
+    },
+    {
+      "text": "The repository has a committed .kiro folder.",
+      "quote": "A `.kiro` directory at the root of the repository",
+      "document": "rules: What to submit",
+      "check": { "type": "repoFact", "fact": "hasKiroDir" }
+    },
+    {
+      "text": "The demo video is under 3 minutes long.",
+      "quote": "A demo video that is under 3 minutes long.",
+      "document": "rules: What to submit",
+      "check": { "type": "fieldNumber", "path": "/videoLengthSeconds", "op": "lte", "value": 180 }
+    },
+    {
+      "text": "Judges can try the working project at a URL.",
+      "quote": "A URL where judges can try the working project.",
+      "document": "rules: What to submit",
+      "check": { "type": "fieldPresent", "path": "/demoUrl" }
+    },
+    {
+      "text": "Work started on or after November 10, 2026.",
+      "quote": "must have started on or after November 10, 2026",
+      "document": "rules: Submission period",
+      "check": { "type": "fieldDate", "path": "/startDate", "op": "onOrAfter", "value": "2026-11-10" }
+    },
+    {
+      "text": "The entry is written in English.",
+      "quote": "Entries must be written in English.",
+      "document": "rules: Eligibility",
+      "check": { "type": "manual" }
+    },
+    {
+      "text": "Teams have at most four members.",
+      "quote": "Teams may have at most four members.",
+      "document": "rules: Eligibility",
+      "check": { "type": "manual" }
+    },
+    {
+      "text": "The entry names a Slack handle.",
+      "quote": "Judges may ask for more information.",
+      "document": "rules: Judging",
+      "check": { "type": "fieldPresent", "path": "/slackHandle" }
+    }
+  ]
+}
