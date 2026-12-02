@@ -1,0 +1,142 @@
+/**
+ * The extractor (design section 5). One `callTool` per reply. The model output is untrusted:
+ * code checks every proposal in order, then applies only what passed, through session transitions.
+ */
+
+import type { ModelProvider } from "../providers/types.js";
+import type { LoadedSchema } from "../schema/index.js";
+import {
+  answer,
+  confirm,
+  flagInvalid,
+  propose,
+  reopen,
+  skip,
+  type FieldPath,
+  type Session,
+  type Source,
+} from "../session/index.js";
+import { checkProposal, isExtraction } from "./checks.js";
+import { recordExtractionTool } from "./tool.js";
+import type { AcceptedProposal, ExtractionResult, Proposal, Rejection } from "./types.js";
+
+export interface ExtractOptions {
+  provider: ModelProvider;
+  schema: LoadedSchema;
+  session: Session;
+  /** The person's reply. */
+  reply: string;
+}
+
+export interface ExtractOutcome {
+  session: Session;
+  result: ExtractionResult;
+}
+
+const SYSTEM =
+  "You read one reply from a person in an interview and any supplied documents. " +
+  "Call record_extraction once. Use only the reply and the documents, never outside knowledge. " +
+  "Copy each quote exactly. Leave a field out when unsure. " +
+  "For a vague answer, propose a concrete value with certainty 'inferred' and state the assumption.";
+
+function buildPrompt(session: Session, reply: string): string {
+  const asked = session.turns[session.turns.length - 1]?.asked ?? [];
+  const docs = session.documents.map((d, i) => `Document ${i} (${d.name}):\n${d.text}`).join("\n\n");
+  return [
+    `Language: ${session.language}`,
+    `Fields asked this turn: ${asked.join(", ") || "none"}`,
+    docs,
+    `Reply:\n${reply}`,
+  ]
+    .filter((part) => part !== "")
+    .join("\n\n");
+}
+
+function emptyResult(malformed: boolean): ExtractionResult {
+  return { accepted: [], rejections: [], confirms: [], skips: [], unclear: [], malformed };
+}
+
+function apply(
+  session: Session,
+  proposal: Proposal,
+  turn: number,
+): { session: Session; outcome: AcceptedProposal["outcome"] } {
+  const state = session.fields[proposal.path];
+  const source: Source = {
+    kind: proposal.origin,
+    turn: proposal.origin === "document" ? (proposal.documentIndex ?? 0) : turn,
+    quote: proposal.quote,
+  };
+  if (state === undefined || state.status === "conflict") return { session, outcome: "conflict" };
+  if (state.status === "confirmed") {
+    const next = answer(session, proposal.path, proposal.value, source);
+    if (next === session) return { session, outcome: "unchanged" };
+    const now = next.fields[proposal.path];
+    return { session: next, outcome: now?.status === "conflict" ? "conflict" : "confirmed" };
+  }
+  if (proposal.origin === "reply" && proposal.certainty === "stated") {
+    return { session: answer(session, proposal.path, proposal.value, source), outcome: "confirmed" };
+  }
+  const base = state.status === "skipped" ? reopen(session, proposal.path) : session;
+  const reason = proposal.origin === "document" ? "needs-confirmation" : "inferred";
+  const assumption = proposal.assumption?.trim() ? proposal.assumption : undefined;
+  return { session: propose(base, proposal.path, proposal.value, source, reason, assumption), outcome: "proposed" };
+}
+
+export async function extract(options: ExtractOptions): Promise<ExtractOutcome> {
+  const { provider, schema, session: original, reply } = options;
+  const called = await provider.callTool({
+    system: SYSTEM,
+    messages: [{ role: "user", content: buildPrompt(original, reply) }],
+    tool: recordExtractionTool,
+    temperature: 0,
+  });
+  if (!called.ok || !isExtraction(called.input)) return { session: original, result: emptyResult(true) };
+  const extraction = called.input;
+
+  const turn = Math.max(original.turns.length - 1, 0);
+  const result = emptyResult(false);
+  const rejections: Rejection[] = [];
+  const invalidPaths: FieldPath[] = [];
+  let session = original;
+
+  for (const proposal of extraction.proposals) {
+    const checked = checkProposal(proposal, session, schema, reply);
+    if (!checked.ok) {
+      rejections.push(checked.rejection);
+      if (checked.rejection.reason === "invalid-value" && !invalidPaths.includes(proposal.path)) {
+        invalidPaths.push(proposal.path);
+      }
+      continue;
+    }
+    const applied = apply(session, proposal, turn);
+    session = applied.session;
+    result.accepted.push({ proposal, outcome: applied.outcome });
+  }
+
+  if (invalidPaths.length > 0) session = flagInvalid(session, invalidPaths, "value");
+
+  const asked = original.turns[original.turns.length - 1]?.asked ?? [];
+  for (const path of extraction.confirms) {
+    const before = original.fields[path];
+    if (before?.status !== "proposed") {
+      rejections.push({ path, reason: "not-proposed" });
+    } else if (!asked.includes(path)) {
+      rejections.push({ path, reason: "not-asked" });
+    } else if (session.fields[path] === before) {
+      session = confirm(session, path);
+      result.confirms.push(path);
+    } else {
+      rejections.push({ path, reason: "not-proposed" });
+    }
+  }
+
+  for (const path of extraction.skips) {
+    if (!schema.hasField(path)) continue;
+    session = skip(session, path);
+    result.skips.push(path);
+  }
+  result.unclear = extraction.unclear.filter((p) => schema.hasField(p));
+  result.rejections = rejections;
+  return { session, result };
+}
