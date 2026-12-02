@@ -40,6 +40,29 @@ function parseEffort(value: string | undefined): AnthropicEffort {
   return effort === "low" || effort === "medium" || effort === "high" ? effort : DEFAULT_ANTHROPIC_EFFORT;
 }
 
+/**
+ * Strict tool use needs every object schema to set `additionalProperties: false`. Walks
+ * properties, items, prefixItems, anyOf/oneOf/allOf and $defs. Exported for tests.
+ */
+export function isStrictCompatible(schema: unknown): boolean {
+  if (schema === null || typeof schema !== "object") return true;
+  if (Array.isArray(schema)) return schema.every(isStrictCompatible);
+  const node = schema as Record<string, unknown>;
+  const props = node["properties"];
+  const isObject = node["type"] === "object" || (props !== undefined && typeof props === "object");
+  if (isObject) {
+    if (node["additionalProperties"] !== false) return false;
+  }
+  for (const key of ["properties", "$defs", "definitions"]) {
+    const child = node[key];
+    if (child && typeof child === "object" && !Object.values(child as object).every(isStrictCompatible)) return false;
+  }
+  for (const key of ["items", "prefixItems", "anyOf", "oneOf", "allOf", "not", "additionalProperties"]) {
+    if (key in node && !isStrictCompatible(node[key])) return false;
+  }
+  return true;
+}
+
 /** Turn a typed SDK error into a fixed label. The error text can echo the request, so it is dropped. */
 function describeError(error: unknown): { detail: string; message: string } {
   if (error instanceof Anthropic.AuthenticationError) {
@@ -127,7 +150,8 @@ export class AnthropicProvider implements ModelProvider {
       name: request.tool.name,
       description: request.tool.description,
       input_schema: { ...request.tool.inputSchema, type: "object" },
-      strict: true,
+      // Strict mode only for schemas that meet its rules; others go without it (the code checks the input anyway).
+      ...(isStrictCompatible(request.tool.inputSchema) ? { strict: true } : {}),
     };
     const params: CreateParams = {
       ...this.baseParams(
