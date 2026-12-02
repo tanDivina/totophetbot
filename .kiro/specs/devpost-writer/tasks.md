@@ -4,7 +4,7 @@
 - [x] 2. `apps/devpost-writer/schema.json` with `x-interview` hints (req 2). Validate it with the skeleton loader in a test.
 - [x] 3. GitHub repo reader (README, license, file list, manifest, `.kiro/`) with provenance, and error handling for private repos and rate limits (req 1). Tests use recorded fixtures, no network.
 - [x] 4. Rules reader: pasted text or Devpost URL to a list of checkable requirements; code-built checklist with met/missing/unknown and evidence (req 3). Property-based test: a requirement is `met` only if its evidence exists in the record or sources.
-- [ ] 5. Story draft after approval, plus the claim check that flags numbers, URLs and product names not found in the approved record (req 4). Test with a fake provider that inserts a made-up number.
-- [ ] 6. Markdown + JSON export in Devpost section order (req 5).
+- [x] 5. Story draft after approval, plus the claim check that flags numbers, URLs and product names not found in the approved record (req 4). Test with a fake provider that inserts a made-up number.
+- [x] 6. Markdown + JSON export in Devpost section order (req 5).
 - [ ] 7. Next.js app: sources, interview and review screens; session in localStorage; server routes for model and GitHub only (req 6).
 - [ ] 8. Sample session using this repo, end-to-end test with the fake provider, deploy to Vercel, and fill in `apps/devpost-writer/README.md`.
