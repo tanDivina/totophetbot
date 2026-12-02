@@ -1,0 +1,482 @@
+[
+  {
+    "reply": "My business is Sendero Verde Tours. Guests can book with WhatsApp +593 99 000 0000 or reservas@example.com. We speak Spanish and English on every tour.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/operator/businessName",
+          "value": "Sendero Verde Tours",
+          "quote": "Sendero Verde Tours",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/operator/contact",
+          "value": "WhatsApp +593 99 000 0000 or reservas@example.com",
+          "quote": "WhatsApp +593 99 000 0000 or reservas@example.com",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/operator/languagesSpoken",
+          "value": [
+            "Spanish",
+            "English"
+          ],
+          "quote": "Spanish and English",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "Guests pay cash on the day or by bank transfer. My first tour is the Sunrise walk to the waterfall. It is a guided walk through cloud forest to a 40 metre waterfall. We reach the viewpoint as the sun comes up and stop for a short breakfast by the water.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/operator/paymentMethods",
+          "value": [
+            "Cash on the day",
+            "Bank transfer"
+          ],
+          "quote": "cash on the day or by bank transfer",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/name",
+          "value": "Sunrise walk to the waterfall",
+          "quote": "Sunrise walk to the waterfall",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/description",
+          "value": "A guided walk through cloud forest to a 40 metre waterfall. We reach the viewpoint as the sun comes up and stop for a short breakfast by the water.",
+          "quote": "guided walk through cloud forest to a 40 metre waterfall. We reach the viewpoint as the sun comes up and stop for a short breakfast by the water",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "It lasts 3 hours. It runs on Monday, Wednesday and Saturday. We start at 6:30 am.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/0/durationMinutes",
+          "value": 180,
+          "quote": "3 hours",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/days",
+          "value": [
+            "monday",
+            "wednesday",
+            "saturday"
+          ],
+          "quote": "Monday, Wednesday and Saturday",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/startTimes",
+          "value": [
+            "06:30"
+          ],
+          "quote": "6:30 am",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "We meet in front of the church in the main square. The map link is https://maps.app.goo.gl/example. An adult pays 25 US dollars.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/0/meetingPoint/place",
+          "value": "In front of the church in the main square",
+          "quote": "in front of the church in the main square",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/meetingPoint/directions",
+          "value": "https://maps.app.goo.gl/example",
+          "quote": "https://maps.app.goo.gl/example",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/pricePerPerson",
+          "value": 25,
+          "quote": "25 US dollars",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/currency",
+          "value": "USD",
+          "quote": "US dollars",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "The smallest group is 2 people and the largest is 8 people. The price includes the guide, breakfast and the entrance fee.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/0/minGroup",
+          "value": 2,
+          "quote": "2 people",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/maxGroup",
+          "value": 8,
+          "quote": "8 people",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/included",
+          "value": [
+            "Guide",
+            "Breakfast",
+            "Entrance fee"
+          ],
+          "quote": "the guide, breakfast and the entrance fee",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "The tour runs in light rain. We cancel for storms and offer another day. Guests can cancel for free up to 24 hours before the start.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/0/weatherPolicy",
+          "value": "The tour runs in light rain. We cancel for storms and offer another day.",
+          "quote": "The tour runs in light rain. We cancel for storms and offer another day.",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/cancellationPolicy",
+          "value": "Free cancellation up to 24 hours before the start.",
+          "quote": "cancel for free up to 24 hours before the start",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "We offer free pickup from hotels in the town centre. Under 5 free, ages 5 to 12 pay half, minimum age 5. Tips are not included.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/0/pickupOptions",
+          "value": [
+            "Free pickup from hotels in the town centre"
+          ],
+          "quote": "free pickup from hotels in the town centre",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/childrenPolicy",
+          "value": "Under 5 free, ages 5 to 12 pay half, minimum age 5",
+          "quote": "Under 5 free, ages 5 to 12 pay half, minimum age 5",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/notIncluded",
+          "value": [
+            "Tips"
+          ],
+          "quote": "Tips are not included",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "Bring sturdy shoes, a rain jacket and water. It is an easy to moderate walk, about 4 km with some steep steps.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/0/whatToBring",
+          "value": [
+            "Sturdy shoes",
+            "Rain jacket",
+            "Water"
+          ],
+          "quote": "sturdy shoes, a rain jacket and water",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/0/fitnessNotes",
+          "value": "Easy to moderate walk, about 4 km with some steep steps.",
+          "quote": "easy to moderate walk, about 4 km with some steep steps",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "El tour se llama Tarde de café en la finca. Es una visita a una finca familiar de café. Se recorre el cafetal, se ve el secado y el tostado, y se termina con una degustación. Dura 2 horas y media.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/1/name",
+          "value": "Tarde de café en la finca",
+          "quote": "Tarde de café en la finca",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/description",
+          "value": "Visita a una finca familiar de café. Se recorre el cafetal, se ve el secado y el tostado, y se termina con una degustación.",
+          "quote": "visita a una finca familiar de café. Se recorre el cafetal, se ve el secado y el tostado, y se termina con una degustación",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/durationMinutes",
+          "value": 150,
+          "quote": "2 horas y media",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "Sale los martes, jueves y viernes. Hay salidas a las 9:00 y a las 14:00. Nos encontramos frente a la terminal de buses.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/1/days",
+          "value": [
+            "tuesday",
+            "thursday",
+            "friday"
+          ],
+          "quote": "los martes, jueves y viernes",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/startTimes",
+          "value": [
+            "09:00",
+            "14:00"
+          ],
+          "quote": "9:00 y a las 14:00",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/meetingPoint/place",
+          "value": "Frente a la terminal de buses",
+          "quote": "frente a la terminal de buses",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "Está dos cuadras arriba de la terminal, puerta azul. Un adulto paga 18.5 dólares.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/1/meetingPoint/directions",
+          "value": "Dos cuadras arriba de la terminal, puerta azul",
+          "quote": "dos cuadras arriba de la terminal, puerta azul",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/pricePerPerson",
+          "value": 18.5,
+          "quote": "18.5 dólares",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/currency",
+          "value": "USD",
+          "quote": "dólares",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "Hacemos el tour desde 1 persona, hasta 10 personas. El precio incluye guía y degustación de café.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/1/minGroup",
+          "value": 1,
+          "quote": "desde 1 persona",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/maxGroup",
+          "value": 10,
+          "quote": "10 personas",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/included",
+          "value": [
+            "Guía",
+            "Degustación de café"
+          ],
+          "quote": "guía y degustación de café",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "Con lluvia ligera el tour sale. Si hay tormenta, se cambia de día. Se puede cancelar gratis hasta 24 horas antes de la salida.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/1/weatherPolicy",
+          "value": "El tour sale con lluvia ligera. Si hay tormenta, se cambia de día.",
+          "quote": "Con lluvia ligera el tour sale. Si hay tormenta, se cambia de día",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/cancellationPolicy",
+          "value": "Cancelación gratis hasta 24 horas antes de la salida.",
+          "quote": "cancelar gratis hasta 24 horas antes de la salida",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "No hay recogida. Menores de 6 años gratis, no hay edad mínima. El almuerzo no está incluido.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/1/pickupOptions",
+          "value": [
+            "No hay recogida"
+          ],
+          "quote": "No hay recogida",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/childrenPolicy",
+          "value": "Menores de 6 años gratis, no hay edad mínima",
+          "quote": "Menores de 6 años gratis, no hay edad mínima",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/tours/1/notIncluded",
+          "value": [
+            "Almuerzo"
+          ],
+          "quote": "El almuerzo no está incluido",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "Traigan ropa cómoda y protector solar. No tengo nada que decir sobre la condición física, sáltela.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/tours/1/whatToBring",
+          "value": [
+            "Ropa cómoda",
+            "Protector solar"
+          ],
+          "quote": "ropa cómoda y protector solar",
+          "origin": "reply",
+          "certainty": "stated"
+        }
+      ],
+      "skips": [
+        "/tours/1/fitnessNotes"
+      ],
+      "unclear": [],
+      "confirms": []
+    }
+  }
+]
