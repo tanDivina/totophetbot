@@ -4,6 +4,7 @@ import {
   FakeProvider,
   buildSummary,
   createSession,
+  requireApproved,
   resume,
   serialize,
   type FakeScriptEntry,
@@ -250,10 +251,13 @@ describe("devpost-writer sample: interview and approval", () => {
   it("matches the committed session file, or rewrites it with WRITE_SAMPLE=1", () => {
     const target = new URL("totophetbot.session.json", samples);
     if (process.env["WRITE_SAMPLE"] === "1") writeFileSync(target, `${serialize(session)}\n`);
-    if (!existsSync(target)) return;
+    expect(existsSync(target)).toBe(true);
     expect(readSample("totophetbot.session.json").trim()).toBe(serialize(session));
     const loaded = resume(readSample("totophetbot.session.json"), schema);
     expect(loaded.step).toBe("approved");
+    const { approval, summary } = requireApproved(loaded, schema);
+    expect(approval.hash).toBe(summary.hash);
+    expect(readSample("totophetbot.session.json")).not.toContain("\u2014");
   });
 });
 
