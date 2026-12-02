@@ -1,0 +1,64 @@
+{
+  "name": "rainy-day",
+  "summary": "An English report spoken the day after: 'yesterday' stored as a full date, heavy rain, one plot with no harvest, two workers, no pests and no inputs (skipped), one problem and one next action.",
+  "language": "en",
+  "interviewDate": "2026-11-20",
+  "approvedAt": "2026-11-20T07:45:00.000Z",
+  "counts": {
+    "/workers": 2
+  },
+  "turns": [
+    {
+      "asked": ["/reportDate", "/plots/0/name", "/plots/0/work"],
+      "reply": "This report is for yesterday. I was at the low plot, we did weeding and some planting."
+    },
+    {
+      "asked": ["/plots/0/workNotes", "/plots/0/harvest/0/crop", "/weather/summary"],
+      "reply": "We planted 40 cacao seedlings along the new fence. There was no harvest. It rained hard all day."
+    },
+    {
+      "asked": ["/weather/notes", "/pests/0/plot", "/pests/0/kind"],
+      "reply": "Skip the weather notes. I saw nothing wrong with pests or disease."
+    },
+    {
+      "asked": ["/workers/0/name", "/workers/0/hours", "/workers/1/name"],
+      "reply": "Rosalba worked 5 hours. Ismael came too."
+    },
+    {
+      "asked": ["/workers/1/hours", "/inputs/0/name", "/problems"],
+      "reply": "Ismael worked 3 hours and a half. We used no inputs today. The path to the low plot was flooded."
+    },
+    {
+      "asked": ["/nextActions"],
+      "reply": "Next week we need to clear the drain by the path."
+    }
+  ],
+  "answers": {
+    "/reportDate": { "value": "2026-11-19", "turn": 0, "quote": "yesterday" },
+    "/plots/0/name": { "value": "low plot", "turn": 0, "quote": "low plot" },
+    "/plots/0/work": { "value": ["weeding", "planting"], "turn": 0, "quote": "weeding and some planting" },
+    "/plots/0/workNotes": { "value": "Planted 40 cacao seedlings along the new fence.", "turn": 1, "quote": "planted 40 cacao seedlings along the new fence" },
+    "/weather/summary": { "value": "heavy-rain", "turn": 1, "quote": "rained hard all day" },
+    "/workers/0/name": { "value": "Rosalba", "turn": 3, "quote": "Rosalba" },
+    "/workers/0/hours": { "value": 5, "turn": 3, "quote": "5 hours" },
+    "/workers/1/name": { "value": "Ismael", "turn": 3, "quote": "Ismael" },
+    "/workers/1/hours": { "value": 3.5, "turn": 4, "quote": "3 hours and a half" },
+    "/problems": { "value": ["The path to the low plot was flooded"], "turn": 4, "quote": "The path to the low plot was flooded" },
+    "/nextActions": { "value": ["Clear the drain by the path"], "turn": 5, "quote": "clear the drain by the path" }
+  },
+  "skipped": [
+    "/plots/0/harvest/0/crop",
+    "/plots/0/harvest/0/amount",
+    "/plots/0/harvest/0/unit",
+    "/weather/notes",
+    "/pests/0/plot",
+    "/pests/0/kind",
+    "/pests/0/name",
+    "/pests/0/severity",
+    "/pests/0/notes",
+    "/inputs/0/name",
+    "/inputs/0/amount",
+    "/inputs/0/unit",
+    "/inputs/0/plot"
+  ]
+}

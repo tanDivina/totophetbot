@@ -1,0 +1,105 @@
+{
+  "name": "dia-de-cosecha",
+  "summary": "A Spanish harvest day on two plots: two crops on the first plot, pruning on the second, one disease, three workers, one input, one problem and two next actions.",
+  "language": "es",
+  "interviewDate": "2026-11-18",
+  "approvedAt": "2026-11-18T21:30:00.000Z",
+  "counts": {
+    "/plots": 2,
+    "/plots/0/harvest": 2,
+    "/workers": 3
+  },
+  "turns": [
+    {
+      "asked": ["/reportDate", "/plots/0/name", "/plots/0/work"],
+      "reply": "Es el informe de hoy, 18 de noviembre. Fui al lote del arroyo y hicimos cosecha y deshierbe."
+    },
+    {
+      "asked": ["/plots/0/harvest/0/crop", "/plots/0/harvest/0/amount", "/plots/0/harvest/0/unit"],
+      "reply": "Cosechamos cacao, 45 kilos en total."
+    },
+    {
+      "asked": ["/plots/0/harvest/1/crop", "/plots/0/harvest/1/amount", "/plots/0/harvest/1/unit"],
+      "reply": "Y sacamos 3 cajas de banano."
+    },
+    {
+      "asked": ["/plots/0/workNotes", "/plots/1/name", "/plots/1/work"],
+      "reply": "Todo el cacao estaba maduro y limpio. Después pasamos al lote de la loma a podar."
+    },
+    {
+      "asked": ["/plots/1/workNotes", "/plots/1/harvest/0/crop", "/plots/1/harvest/0/amount"],
+      "reply": "Ahí no hubo cosecha y no tengo nada más que decir."
+    },
+    {
+      "asked": ["/pests/0/plot", "/pests/0/kind", "/pests/0/name"],
+      "reply": "Vi monilia en el lote del arroyo."
+    },
+    {
+      "asked": ["/pests/0/severity", "/pests/0/notes", "/weather/summary"],
+      "reply": "Es de gravedad media. Afecta unas diez mazorcas. El clima estuvo mezclado."
+    },
+    {
+      "asked": ["/weather/notes", "/workers/0/name", "/workers/0/hours"],
+      "reply": "Sol en la mañana y lluvia a las tres. Teodoro trabajó 8 horas."
+    },
+    {
+      "asked": ["/workers/1/name", "/workers/1/hours", "/workers/2/name"],
+      "reply": "Rosalba trabajó 6 horas y media. Ismael también vino."
+    },
+    {
+      "asked": ["/workers/2/hours", "/inputs/0/name", "/inputs/0/amount"],
+      "reply": "Ismael trabajó 4 horas. Echamos abono orgánico, 2 sacos."
+    },
+    {
+      "asked": ["/inputs/0/unit", "/inputs/0/plot", "/problems"],
+      "reply": "Fueron sacos, en el lote de la loma. Se rompió una tijera de podar."
+    },
+    {
+      "asked": ["/nextActions"],
+      "reply": "Hay que comprar una tijera nueva y llevar la pasta de cacao 100% al mercado el sábado."
+    }
+  ],
+  "answers": {
+    "/reportDate": { "value": "2026-11-18", "turn": 0, "quote": "18 de noviembre" },
+    "/plots/0/name": { "value": "lote del arroyo", "turn": 0, "quote": "lote del arroyo" },
+    "/plots/0/work": { "value": ["harvest", "weeding"], "turn": 0, "quote": "cosecha y deshierbe" },
+    "/plots/0/workNotes": { "value": "El cacao estaba maduro y limpio.", "turn": 3, "quote": "Todo el cacao estaba maduro y limpio" },
+    "/plots/0/harvest/0/crop": { "value": "cacao", "turn": 1, "quote": "cacao" },
+    "/plots/0/harvest/0/amount": { "value": 45, "turn": 1, "quote": "45 kilos" },
+    "/plots/0/harvest/0/unit": { "value": "kg", "turn": 1, "quote": "kilos" },
+    "/plots/0/harvest/1/crop": { "value": "banano", "turn": 2, "quote": "banano" },
+    "/plots/0/harvest/1/amount": { "value": 3, "turn": 2, "quote": "3 cajas" },
+    "/plots/0/harvest/1/unit": { "value": "box", "turn": 2, "quote": "cajas" },
+    "/plots/1/name": { "value": "lote de la loma", "turn": 3, "quote": "lote de la loma" },
+    "/plots/1/work": { "value": ["pruning"], "turn": 3, "quote": "podar" },
+    "/pests/0/plot": { "value": "lote del arroyo", "turn": 5, "quote": "lote del arroyo" },
+    "/pests/0/kind": { "value": "disease", "turn": 5, "quote": "monilia" },
+    "/pests/0/name": { "value": "monilia", "turn": 5, "quote": "monilia" },
+    "/pests/0/severity": { "value": "medium", "turn": 6, "quote": "media" },
+    "/pests/0/notes": { "value": "Afecta unas diez mazorcas", "turn": 6, "quote": "Afecta unas diez mazorcas" },
+    "/weather/summary": { "value": "mixed", "turn": 6, "quote": "mezclado" },
+    "/weather/notes": { "value": "Sol en la mañana y lluvia a las tres", "turn": 7, "quote": "Sol en la mañana y lluvia a las tres" },
+    "/workers/0/name": { "value": "Teodoro", "turn": 7, "quote": "Teodoro" },
+    "/workers/0/hours": { "value": 8, "turn": 7, "quote": "8 horas" },
+    "/workers/1/name": { "value": "Rosalba", "turn": 8, "quote": "Rosalba" },
+    "/workers/1/hours": { "value": 6.5, "turn": 8, "quote": "6 horas y media" },
+    "/workers/2/name": { "value": "Ismael", "turn": 8, "quote": "Ismael" },
+    "/workers/2/hours": { "value": 4, "turn": 9, "quote": "4 horas" },
+    "/inputs/0/name": { "value": "abono orgánico", "turn": 9, "quote": "abono orgánico" },
+    "/inputs/0/amount": { "value": 2, "turn": 9, "quote": "2 sacos" },
+    "/inputs/0/unit": { "value": "sack", "turn": 10, "quote": "sacos" },
+    "/inputs/0/plot": { "value": "lote de la loma", "turn": 10, "quote": "lote de la loma" },
+    "/problems": { "value": ["Se rompió una tijera de podar"], "turn": 10, "quote": "Se rompió una tijera de podar" },
+    "/nextActions": {
+      "value": ["Comprar una tijera nueva", "Llevar la pasta de cacao 100% al mercado el sábado"],
+      "turn": 11,
+      "quote": "comprar una tijera nueva y llevar la pasta de cacao 100% al mercado el sábado"
+    }
+  },
+  "skipped": [
+    "/plots/1/workNotes",
+    "/plots/1/harvest/0/crop",
+    "/plots/1/harvest/0/amount",
+    "/plots/1/harvest/0/unit"
+  ]
+}
