@@ -30,15 +30,25 @@ function knownFields(session: Session, path: FieldPath): FieldPath[] {
  * Fields to ask again for one issue. Skipped fields are never flagged, because skipping is the
  * person's decision (R2.2); an issue that names only skipped fields is ignored. An issue that names
  * no field falls back to the confirmed direct children of the object it sits on.
+ *
+ * A "required" issue never flags an empty field that is required (`requiredPaths`): that field is
+ * simply not asked yet, and `readyForApproval` already holds the session back until it is. Empty
+ * fields named by other keywords (dependentRequired, if/then rules) are still flagged, and so are
+ * empty "required" targets that are not required themselves (inside an optional object).
  */
-function targetsOf(session: Session, issue: ValidationIssue): FieldPath[] {
+function targetsOf(session: Session, issue: ValidationIssue, requiredPaths: ReadonlySet<FieldPath>): FieldPath[] {
   const candidates =
     issue.fields.length > 0
       ? issue.fields.flatMap((f) => knownFields(session, f))
       : Object.keys(session.fields).filter(
           (p) => parentOf(p) === issue.at && session.fields[p]?.status === "confirmed",
         );
-  return candidates.filter((p) => session.fields[p]?.status !== "skipped");
+  return candidates.filter((p) => {
+    const status = session.fields[p]?.status;
+    if (status === "skipped") return false;
+    if (issue.keyword === "required" && status === "empty" && requiredPaths.has(p)) return false;
+    return true;
+  });
 }
 
 /** Every required field is confirmed or skipped, and nothing is proposed or in conflict. */
@@ -72,8 +82,14 @@ export function checkRecord(session: Session, schema: LoadedSchema): Session {
 
   const result = schema.validate(buildRecord(session));
   if (!result.ok) {
+    const requiredPaths = new Set<FieldPath>(
+      schema
+        .fields(session)
+        .filter((info) => info.required)
+        .map((info) => info.path),
+    );
     for (const issue of result.issues) {
-      for (const path of targetsOf(session, issue)) {
+      for (const path of targetsOf(session, issue, requiredPaths)) {
         if (!Object.hasOwn(invalid, path)) invalid[path] = "rule";
       }
     }
