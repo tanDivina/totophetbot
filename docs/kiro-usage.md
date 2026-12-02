@@ -2,7 +2,7 @@
 
 Tot op het Bot is a skeleton for AI interviewers, plus two apps that use it (devpost-writer and tour-onboarding). A separate Kiro Crew app, in its own repo, runs the same interviews inside Crew chat. Almost all of the code was written by Kiro agents. This page says which Kiro tools did what, and where a human or another tool had to step in.
 
-We used three Kiro surfaces: the IDE, the CLI and Kiro Crew. They did different jobs, and the differences are the useful part.
+We built with two Kiro surfaces, the Kiro CLI and Kiro Crew, and shipped a third piece on Kiro Crew as a platform: a Crew app. They did different jobs, and the differences are the useful part.
 
 ## Spec-driven development
 
@@ -20,7 +20,7 @@ Both apps are live, with samples and READMEs. finca-report is outside the Decemb
 
 The format is the same everywhere. Requirements are user stories with `WHEN ... THEN ... SHALL` lines, numbered so they can be cited. The design cites them as `R4.3`. Tasks cite them too. Tests then carry the number in their title, for example `any change to an approved session invalidates the approval (R2.3)` and `a cross-field rule failure is flagged on maxGroup and clears when the answer is fixed (R3.4)`. You can follow one requirement from the sentence to the test.
 
-The spec work started in the Kiro IDE on November 10. The repo was opened there, and the steering files and the `skeleton-core` spec were written spec-first. On December 1 the `devpost-writer` and `tour-onboarding` specs were added (commit `a0020e9`). Claude Code drafted those two, and Kiro refined and implemented them. See the disclosure at the end.
+The scaffold dates from November 10: the steering files and the `skeleton-core` requirements and task list were drafted by Claude Code in Kiro's spec format and committed (`bd20fd6`). Kiro's first job was task 1 of that spec on December 1, which included writing `skeleton-core/design.md` (`cc06f24`). From there on Kiro wrote the design documents and the code. On December 1 the `devpost-writer` and `tour-onboarding` specs were added (commit `a0020e9`). Claude Code drafted those two, and Kiro refined and implemented them. See the disclosure at the end.
 
 ### How tasks were split so agents never collided
 
@@ -68,7 +68,7 @@ The hooks came from task 7 of `skeleton-core`, in the `979c9fb` batch. We kept n
 
 ## Kiro CLI, Kiro Crew Task Runner and Kiro IDE
 
-**Kiro IDE.** Used on November 10, for the scaffold: the steering files and the `skeleton-core` spec (requirements, design, tasks), written spec-first. The hook files are in the IDE's hook format. The IDE was the smallest part of the build. After that day the work moved to the CLI and Crew.
+**Kiro IDE.** Installed and opened on November 10, but it did not write any of the files in this repo. The steering and the first spec were drafted outside Kiro (see the disclosure), and all building happened in the CLI and in Crew. The hook files in `.kiro/hooks/` are in the IDE's hook format, so they fire for anyone who opens the repo in the IDE.
 
 **Kiro CLI.** The main builder. Agents ran as `kiro-cli chat --no-interactive` with the model `claude-sonnet-5.5`, and tools limited to reading and writing files. Up to five ran at the same time, each on one spec task with a list of allowed paths. They had no shell. So a reviewer ran the tests, the typecheck and `next build` between tasks, then committed. Commits from this work say Kiro in the message, such as `Kiro CLI batch: ...`.
 
@@ -161,7 +161,7 @@ Needed help:
 
 ## Disclosure: the reviewer role
 
-Claude Code (Anthropic) acted as reviewer and integrator. It wrote the task briefs, ran the tests and builds, reviewed the diffs, made small fixes, merged and committed, and deployed to Vercel. The app code was written by Kiro agents. The two app specs (devpost-writer and tour-onboarding) were drafted by Claude Code on December 1, then refined and implemented by Kiro.
+Claude Code (Anthropic) acted as reviewer and integrator. It wrote the task briefs, ran the tests and builds, reviewed the diffs, made small fixes, merged and committed, and deployed to Vercel. The app code was written by Kiro agents. Claude Code also drafted the steering files and the `skeleton-core` requirements and task list on November 10 (`bd20fd6`), and the two app specs (devpost-writer and tour-onboarding) on December 1 (`a0020e9`). Kiro then wrote the design documents and implemented every task.
 
 In the git log, commits that say Kiro or `step N` are agent work. The merges of Crew branches and small fixes that do not say Kiro CLI are the reviewer's.
 
