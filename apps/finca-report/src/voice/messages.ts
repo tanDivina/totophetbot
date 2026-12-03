@@ -6,13 +6,13 @@ import type { VoiceErrorCode } from "./recognizer.js";
 
 export const VOICE_NOTICES: Record<Lang, Record<VoiceErrorCode, string>> = {
   es: {
-    unsupported: "Este navegador no puede escucharte. Escribe tu respuesta en el cuadro de texto.",
-    denied: "No tengo permiso para usar el micrófono. Escribe tu respuesta, o permite el micrófono en el navegador.",
-    "no-mic": "No encuentro un micrófono. Escribe tu respuesta en el cuadro de texto.",
-    network: "Se cortó la conexión y no pude escucharte. Escribe tu respuesta, o intenta de nuevo más tarde.",
-    language: "Este navegador no entiende español hablado. Escribe tu respuesta en el cuadro de texto.",
-    "no-speech": "No te escuché. Toca el micrófono y habla otra vez, o escribe tu respuesta.",
-    failed: "No pude escucharte. Escribe tu respuesta en el cuadro de texto.",
+    unsupported: "Este navegador no puede escuchar su voz. Escriba su respuesta en el cuadro de texto.",
+    denied: "No tengo permiso para usar el micrófono. Escriba su respuesta, o permita el micrófono en el navegador.",
+    "no-mic": "No encuentro un micrófono. Escriba su respuesta en el cuadro de texto.",
+    network: "Se cortó la conexión y no pude escuchar su voz. Escriba su respuesta, o inténtelo de nuevo más tarde.",
+    language: "Este navegador no entiende español hablado. Escriba su respuesta en el cuadro de texto.",
+    "no-speech": "No escuché nada. Toque el micrófono y hable otra vez, o escriba su respuesta.",
+    failed: "No pude escuchar su voz. Escriba su respuesta en el cuadro de texto.",
   },
   en: {
     unsupported: "This browser cannot listen to you. Type your answer in the text box.",
@@ -30,13 +30,13 @@ export const VOICE_NOTICES: Record<Lang, Record<VoiceErrorCode, string>> = {
  * converts speech to text with its own service, which the app does not control.
  */
 export const VOICE_PRIVACY_NOTE: Record<Lang, string> = {
-  es: "El navegador convierte tu voz en texto. La app no guarda ni envía audio. Solo se envía el texto que tú revises y mandes.",
+  es: "El navegador convierte su voz en texto. La app no guarda ni envía audio. Solo se envía el texto que usted revise y mande.",
   en: "The browser turns your voice into text. The app does not keep or send audio. Only the text you review and send is sent.",
 };
 
 /** Shown above the transcript box while it holds spoken text. */
 export const VOICE_REVIEW_HINT: Record<Lang, string> = {
-  es: "Revisa lo que dijiste y corrígelo si hace falta. No se envía nada hasta que toques Enviar.",
+  es: "Revise lo que dijo y corríjalo si hace falta. No se envía nada hasta que toque Enviar.",
   en: "Check what you said and fix it if needed. Nothing is sent until you tap Send.",
 };
 

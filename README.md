@@ -66,9 +66,9 @@ A bilingual (English and Spanish) interview on a phone-sized screen. It turns a 
 - Exports, all built by code: JSON, Markdown, WhatsApp text and schema.org JSON-LD (`TouristTrip`).
 - Its [README](apps/tour-onboarding/README.md) lists exactly what was written for the app and shows the reuse proof: a test runs the skeleton's own command line interview on its schema with no web skin.
 
-### finca-report (in progress)
+### finca-report
 
-[`apps/finca-report`](apps/finca-report). A Spanish voice field report: a farmer answers after a day in the field and gets a dated report. There is no web app and no live link yet.
+[`apps/finca-report`](apps/finca-report). A Spanish voice field report: a farmer answers by voice or typing after a day in the field and gets a dated report, a WhatsApp text, Markdown and JSON. Built task by task by Kiro CLI agents. Runs locally; no live link yet.
 
 What exists today, all with tests:
 
