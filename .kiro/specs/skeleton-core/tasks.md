@@ -7,3 +7,4 @@
 - [x] 5. Code-built summary with content hash, approval, JSON and Markdown export (req 5), with property-based tests.
 - [x] 6. Bedrock provider behind the interface; a small CLI (`npx totophetbot interview <schema.json>`) to run any schema in the terminal. Smoke-test it against `apps/tour-onboarding/schema.json` once that exists.
 - [x] 7. Add Kiro agent hooks: run the tests on save in `skeleton/src`, and validate every `apps/*/schema.json` when it is saved.
+- [x] 8. Extractor adds array items named in one reply (design section 5, "Array items named in one reply"): a contiguous run of items, parent item required for nested arrays, at most 10 new items per array per turn, and `unknown-path` for a valid proposal the session still does not hold. Tests in `skeleton/test/extract-items.test.ts`.

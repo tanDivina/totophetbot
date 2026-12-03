@@ -264,6 +264,8 @@ Deciding when a stated value is `confirmed` rather than `proposed` is an assumpt
 
 Conflict handling (R4.3) happens in code, by comparing the proposed value to the stored one with deep equality, so the model does not need to notice contradictions itself. Equality is on the schema-validated value, so `"10"` and `10` count as different only if the schema allows both.
 
+Array items named in one reply: a person may list several items at once ("una taza de arroz, un litro de leche y un puñito de sal"), so the model proposes `/recipe/ingredients/0/...`, `/1/...` and `/2/...` while the session holds only item 0. Before the proposals are applied, `extract/` calls `addItem` for the missing items, so every check (valid value, quote found, vague, conflict) still runs on the new fields. An item is added only when a proposal for it passes the checks that do not depend on field state, and only as a contiguous run: index `k` is added only when items 0 to `k - 1` exist or are added in the same turn, so the model writing index 7 never creates item 7. Arrays are handled from the outermost to the innermost, and the parent item of a nested array must exist or be added in the same turn: a proposal for a harvest line under a plot that does not exist adds nothing. At most `MAX_NEW_ITEMS_PER_ARRAY` (10) items are added to one array per turn. A valid proposal for an item the session still does not hold (a gap, or past the cap) is reported as a rejection with reason `unknown-path`, never as an accepted proposal. The planner and `addItem` are unchanged, and the "another item?" question still follows the array count.
+
 ## 6. Planner (R3)
 
 `next(session, schema): Plan` is pure.

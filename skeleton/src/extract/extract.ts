@@ -17,6 +17,7 @@ import {
   type Source,
 } from "../session/index.js";
 import { checkProposal, isExtraction } from "./checks.js";
+import { addProposedItems } from "./items.js";
 import { recordExtractionTool } from "./tool.js";
 import type { AcceptedProposal, ExtractionResult, Proposal, Rejection } from "./types.js";
 
@@ -62,18 +63,24 @@ function emptyResult(malformed: boolean): ExtractionResult {
   return { accepted: [], rejections: [], confirms: [], skips: [], unclear: [], malformed };
 }
 
+/**
+ * Apply one proposal that passed every check. Returns undefined when the session does not hold the
+ * field (an array item that is still missing after `addProposedItems`, for example a gap in the
+ * indexes). The caller reports that as a rejection, because nothing was stored.
+ */
 function apply(
   session: Session,
   proposal: Proposal,
   turn: number,
-): { session: Session; outcome: AcceptedProposal["outcome"] } {
-  const state = session.fields[proposal.path];
+): { session: Session; outcome: AcceptedProposal["outcome"] } | undefined {
+  const state = Object.hasOwn(session.fields, proposal.path) ? session.fields[proposal.path] : undefined;
+  if (state === undefined) return undefined;
   const source: Source = {
     kind: proposal.origin,
     turn: proposal.origin === "document" ? (proposal.documentIndex ?? 0) : turn,
     quote: proposal.quote,
   };
-  if (state === undefined || state.status === "conflict") return { session, outcome: "conflict" };
+  if (state.status === "conflict") return { session, outcome: "conflict" };
   if (state.status === "confirmed") {
     const next = answer(session, proposal.path, proposal.value, source);
     if (next === session) return { session, outcome: "unchanged" };
@@ -105,7 +112,9 @@ export async function extract(options: ExtractOptions): Promise<ExtractOutcome> 
   const result = emptyResult(false);
   const rejections: Rejection[] = [];
   const invalidPaths: FieldPath[] = [];
-  let session = original;
+  // Several items named in one reply: add the array items the proposals need (see items.ts), so
+  // the proposals below land on fields the session holds and still go through every check.
+  let session = addProposedItems(original, schema, extraction.proposals, reply);
 
   // A path the schema knows may not be in the session yet (an array item that was never added).
   // `skip()` and `flagInvalid()` throw for it, and a model remark about such a path must not fail
@@ -123,6 +132,11 @@ export async function extract(options: ExtractOptions): Promise<ExtractOutcome> 
       continue;
     }
     const applied = apply(session, proposal, turn);
+    if (applied === undefined) {
+      // A valid proposal for an item the session does not hold: a gap, or past the cap.
+      rejections.push({ path: proposal.path, reason: "unknown-path", proposal });
+      continue;
+    }
     session = applied.session;
     result.accepted.push({ proposal, outcome: applied.outcome });
   }
