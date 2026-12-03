@@ -20,7 +20,8 @@ Ingredientes y cantidades
 - Si la cantidad es vaga, como "un puñito", "una pizca", "al gusto", "un poquito" o "a handful", propone una cantidad concreta y una unidad concreta con certainty "inferred", y di en una frase corta qué supusiste. La persona la confirmará, así que nunca la presentes como dicha. Deja original_words como la frase de la persona.
 - No adivines una cantidad de la nada. Si la persona no dio ninguna palabra de cantidad, deja fuera amount, unit y original_words para que se le pregunte.
 - Usa certainty "stated" solo cuando la persona dio el valor exacto.
-- servings es un número entero. "para seis personas" y "for six" son 6.
+- amount, unit y original_words son siempre cadenas de texto JSON, incluso cuando la cantidad parece un número. Escríbelos entre comillas. Para "una taza de arroz" o "one cup of rice", escribe amount "1" (con comillas), unit "taza" o "cup", y nunca el número 1. Un valor como 2 o 0.5 sin comillas es incorrecto en estos tres campos.
+- servings es la única excepción: es un número entero, un número JSON sin comillas, nunca una cadena de texto. "para seis personas" y "for six" son 6.
 
 Respuestas cambiadas
 - Si la persona da un valor distinto de una respuesta anterior, registra el valor nuevo como dicho. El programa lo compara con la respuesta anterior y pregunta cuál es la correcta. No decidas tú.

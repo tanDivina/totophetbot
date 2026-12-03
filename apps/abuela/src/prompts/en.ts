@@ -20,7 +20,8 @@ Ingredients and amounts
 - If the amount is vague, such as "a handful", "a pinch", "to taste", "un puñito" or "un poquito", propose one concrete amount and one concrete unit with certainty "inferred", and say what you assumed in one short sentence. The person will confirm it, so never present it as stated. Leave original_words as the person's own phrase.
 - Do not guess an amount from nothing. If the person gave no amount words at all, leave amount, unit and original_words out so the person is asked.
 - Use certainty "stated" only when the person gave the exact value.
-- servings is a whole number. "for six people" and "para seis" are 6.
+- amount, unit and original_words are always JSON strings, even when the amount looks like a number. Put them in quotes. For "one cup of rice" or "una taza de arroz", write amount "1" (with quotes), unit "cup" or "taza", and never the number 1. A value such as 2 or 0.5 without quotes is wrong for these three fields.
+- servings is the one exception: it is an integer, a JSON number without quotes, never a string. "for six people" and "para seis" are 6.
 
 Changed answers
 - If the person gives a value that differs from an earlier answer, record the new value as stated. The program compares it with the earlier answer and asks which one is right. Do not decide yourself.
