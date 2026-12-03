@@ -10,13 +10,25 @@ It is one of the apps built on the Tot op het Bot skeleton. English, text only.
 
 ## What it does
 
-1. **Sources.** You paste a public GitHub repo link and the hackathon rules. The rules can be pasted text or a link to a page on devpost.com. Both are optional. If a source cannot be read (private repo, GitHub rate limit, bad link), the app says so in plain words and carries on as a normal interview.
+1. **Sources.** You paste a public GitHub repo link and the hackathon rules. The rules can be pasted text (recommended) or a link to a page on devpost.com. Both are optional. If a source cannot be read (private repo, GitHub rate limit, bad link), the app says so in plain words and carries on as a normal interview. See "Rules: paste or link" below.
 2. **Pre-fill.** It reads the README, the license, the manifest (`package.json` or similar) and the `.kiro/` folder. It proposes answers from those repo files only, never from the rules. Each proposed answer shows the file it came from, and you confirm it before it counts.
 3. **Interview.** It asks a few questions at a time about what is still missing. You can skip a question and change an answer later.
 4. **Rules checklist.** Every rule becomes a line with a status: Met, Missing or Unknown. Met always points to evidence.
 5. **Approve.** You see a summary built by code from your confirmed answers, and you approve it.
 6. **Story draft.** The model writes the story from the approved answers only. A claim check flags anything in it that is not in your answers.
 7. **Export.** Markdown in Devpost section order, the checklist as a Markdown table, and the approved record as JSON.
+
+## Rules: paste or link
+
+Pasting the rules text always works, so it is the recommended way and the first option on the sources screen.
+
+The link mode has a known limit. Measured on Dec 2 2026, devpost.com answers 403 to every request that is not a full browser: `curl` without a browser User-Agent, Node `fetch`, and the live Vercel server. The app does not pretend to be a browser, so in that case the link mode fails and the app says "I could not open that page. Please paste the rules text instead." Nothing else is lost. You paste the text and the interview goes on.
+
+The link mode stays because it still works when Devpost allows the request. Its safety rules are the same either way:
+
+- https only
+- devpost.com and its subdomains only, with no credentials and no port
+- every redirect is followed by hand, and every hop must pass the same checks
 
 ## Try the sample
 

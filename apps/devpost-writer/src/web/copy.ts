@@ -31,9 +31,10 @@ export const COPY = {
   rulesPaste: "Paste text",
   rulesUrl: "Devpost link",
   rulesTextLabel: "Rules text",
-  rulesTextHint: "Paste the rules page. Headings help me split it into sections.",
+  rulesTextHint: "Pasting the rules page always works, so this is the best way. Headings help me split it into sections.",
   rulesUrlLabel: "Link to the rules",
-  rulesUrlHint: "A page on devpost.com. Other sites cannot be read, so paste their text instead.",
+  rulesUrlHint:
+    "A page on devpost.com. Devpost often blocks automatic reading. If it does, paste the text instead. Other sites cannot be read.",
   readSources: "Read my sources",
   startWithout: "Start without sources",
   reading: "Reading",
