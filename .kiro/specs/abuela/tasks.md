@@ -106,13 +106,13 @@ Abuela is a schema, prompts, labels and code-built exporters on top of the skele
 - [x] 8.1 Fix the typecheck in `apps/abuela`: in `test/json-roundtrip.test.ts`, import `ExportError` from `@totophetbot/skeleton` instead of `../src/export/json.js` (json.ts does not export it), and fix the `buildRecord(session, schema)` call, since `buildRecord` takes one argument. Add `apps/abuela/tsconfig.json` modeled on the other apps' tsconfig files, and a `"typecheck": "tsc --noEmit"` script to `apps/abuela/package.json`. Run the typecheck and the full test suite, and fix any further type errors in abuela files only. No engine code in `skeleton/`, no web skin. _Requirements: 8.1, 8.2, 9.1_
 
 - [ ] 9. Web skin (optional, only after requirements 1 to 9 are met)
-  - [ ]* 9.1 Copy the Next.js App Router app from `apps/tour-onboarding/` into `apps/abuela/app/`
+  - [x]* 9.1 Copy the Next.js App Router app from `apps/tour-onboarding/` into `apps/abuela/app/`
     - Re-point it at the abuela schema, prompts, labels and `src/export`
     - Three screens: language pick, interview, review with Markdown and JSON export
     - Mobile-first from 320 px to 480 px with no horizontal scroll, touch targets of at least 44 by 44 CSS pixels, no stock icon sets and no emoji icons
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.9, 10.10_
 
-  - [ ]* 9.2 Add browser session storage and the storage error path
+  - [x]* 9.2 Add browser session storage and the storage error path
     - Save the session after each answer and restore it on reload, with no server-side persistence or answer logging
     - When storage is unavailable or full, show an error, keep answers in memory and still allow both exports
     - _Requirements: 10.6, 10.7, 10.8_
