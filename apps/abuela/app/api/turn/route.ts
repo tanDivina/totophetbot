@@ -1,4 +1,5 @@
 import {
+  SessionError,
   ProviderConfigError,
   createProviderFromEnv,
   createTurnGuard,
@@ -113,8 +114,13 @@ export async function POST(request: Request): Promise<Response> {
     if (!outcome.ok) return fail(outcome.error);
     return Response.json(outcome.response, { headers: NO_STORE });
   } catch (error) {
-    // Log the error class only. The message could echo a request.
-    console.error("turn failed:", error instanceof Error ? error.name : "unknown error");
+    // Log the error class only. The message could echo a request. A SessionError message names
+    // paths and statuses, never values, so it is logged too.
+    console.error(
+      "turn failed:",
+      error instanceof Error ? error.name : "unknown error",
+      error instanceof SessionError ? error.message : "",
+    );
     return fail({ code: "internal", message: "The turn failed." });
   }
 }
