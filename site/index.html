@@ -24,20 +24,33 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="hero">
-    <div class="wrap">
-      <ul class="badges" aria-label="Categories">
-        <li class="badge">Kiroween 2026</li>
-        <li class="badge">Skeleton Crew</li>
-        <li class="badge badge-bonus">Bonus: Best Kiro Crew App</li>
-      </ul>
-      <h1>Tot op het Bot</h1>
-      <p class="tagline">The bones of every AI interview.</p>
-      <p class="lead">The model proposes, code checks every answer, the person approves, and the export is built by code.</p>
-      <p class="aside">Tot op het bot is Dutch for "to the bone": digging into something until you know all of it. And yes, bot.</p>
-      <div class="buttons">
-        <a class="btn btn-primary" href="https://github.com/tanDivina/totophetbot" rel="noopener">GitHub repo</a>
-        <a class="btn" href="#video">Watch the demo</a>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <ul class="badges" aria-label="Categories">
+          <li class="badge">Kiroween 2026</li>
+          <li class="badge">Skeleton Crew</li>
+          <li class="badge badge-bonus">Bonus: Best Kiro Crew App</li>
+        </ul>
+        <h1>Tot op het Bot</h1>
+        <p class="tagline">The bones of every AI interview.</p>
+        <p class="lead">The model proposes, code checks every answer, the person approves, and the export is built by code.</p>
+        <p class="aside">Tot op het bot is Dutch for "to the bone": digging into something until you know all of it. And yes, bot.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="https://github.com/tanDivina/totophetbot" rel="noopener">GitHub repo</a>
+          <a class="btn" href="#video">Watch the demo</a>
+        </div>
       </div>
+
+      <figure class="hero-art">
+        <div class="art">
+          <div class="art-media">
+            <img src="img/skeleton.webp" alt="Paper collage: a bone-coloured paper-cut skeleton holds a clipboard with a checklist, two boxes ticked, on charcoal paper." width="1600" height="900" decoding="async" fetchpriority="high">
+            <video data-src="img/skeleton.mp4" poster="img/skeleton.webp" width="1280" height="720" autoplay muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+          </div>
+          <i class="washi w1" aria-hidden="true"></i><i class="washi w2" aria-hidden="true"></i>
+        </div>
+        <figcaption>Illustrations are AI-generated paper collage.</figcaption>
+      </figure>
     </div>
   </header>
 
@@ -129,6 +142,11 @@
           <article class="card card-tour">
             <div class="card-top">
               <span class="card-count">App 1 of 4</span>
+              <span class="card-for">For a tour operator</span>
+              <div class="art">
+                <div class="art-media"><img src="img/tour.webp" alt="Paper collage: a tour guide with a backpack types on a phone while a group watches the sun rise over a cloud forest." width="1600" height="900" loading="lazy" decoding="async"></div>
+                <i class="washi w1" aria-hidden="true"></i><i class="washi w2" aria-hidden="true"></i>
+              </div>
             </div>
             <div class="card-body">
               <h3>tour-onboarding</h3>
@@ -149,6 +167,11 @@
           <article class="card card-devpost">
             <div class="card-top">
               <span class="card-count">App 2 of 4</span>
+              <span class="card-for">For a hackathon builder</span>
+              <div class="art">
+                <div class="art-media"><img src="img/builder.webp" alt="Paper collage: a hackathon builder types on a laptop at night under a desk lamp, with a checklist pinned on the wall." width="1600" height="900" loading="lazy" decoding="async"></div>
+                <i class="washi w1" aria-hidden="true"></i><i class="washi w2" aria-hidden="true"></i>
+              </div>
             </div>
             <div class="card-body">
               <h3>devpost-writer</h3>
@@ -169,6 +192,11 @@
           <article class="card card-finca">
             <div class="card-top">
               <span class="card-count">App 3 of 4</span>
+              <span class="card-for">For a farmer</span>
+              <div class="art">
+                <div class="art-media"><img src="img/finca.webp" alt="Paper collage: a cacao farmer in a straw hat holds up a phone among cacao trees, with sacks of beans and a machete beside him." width="1600" height="900" loading="lazy" decoding="async"></div>
+                <i class="washi w1" aria-hidden="true"></i><i class="washi w2" aria-hidden="true"></i>
+              </div>
             </div>
             <div class="card-body">
               <h3>finca-report</h3>
@@ -189,6 +217,11 @@
           <article class="card card-abuela">
             <div class="card-top">
               <span class="card-count">App 4 of 4</span>
+              <span class="card-for">For a family</span>
+              <div class="art">
+                <div class="art-media"><img src="img/abuela.webp" alt="Paper collage: a grandmother sprinkles salt into a pot on the stove while her grandchild records her on a phone." width="1600" height="900" loading="lazy" decoding="async"></div>
+                <i class="washi w1" aria-hidden="true"></i><i class="washi w2" aria-hidden="true"></i>
+              </div>
             </div>
             <div class="card-body">
               <h3>abuela</h3>
@@ -327,5 +360,34 @@
       <p>Built for Kiroween 2026.</p>
     </div>
   </footer>
+
+  <script>
+    /* Plays the hero loop only when motion is welcome, the tab is shown and the hero is on screen.
+       Without this script, or with reduced motion on, the still image is all that shows. */
+    (function () {
+      var v = document.querySelector("video[data-src]");
+      if (!v) return;
+      var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var loaded = false, visible = !("IntersectionObserver" in window);
+      function sync() {
+        if (mq.matches) {
+          v.pause();
+          v.classList.remove("is-playing");
+          return;
+        }
+        if (document.hidden || !visible) { v.pause(); return; }
+        if (!loaded) { v.src = v.getAttribute("data-src"); loaded = true; }
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      v.addEventListener("playing", function () { if (!mq.matches) v.classList.add("is-playing"); });
+      if (!visible) {
+        new IntersectionObserver(function (e) { visible = e[0].isIntersecting; sync(); }).observe(v);
+      }
+      document.addEventListener("visibilitychange", sync);
+      if (mq.addEventListener) mq.addEventListener("change", sync);
+      sync();
+    })();
+  </script>
 </body>
 </html>
