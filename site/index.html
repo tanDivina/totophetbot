@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tot op het Bot: the bones of every AI interview</title>
+  <meta name="description" content="Tot op het Bot is an open-source skeleton for AI interviewers. The model proposes, code checks every answer, the person approves, and the export is built by code. Four apps and a Kiro Crew app, built with Kiro for Kiroween 2026.">
+  <meta name="theme-color" content="#15171a">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tot op het Bot">
+  <meta property="og:title" content="Tot op het Bot: the bones of every AI interview">
+  <meta property="og:description" content="The model proposes, code checks every answer, the person approves, and the export is built by code. Four apps and a Kiro Crew app from one open-source skeleton.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Tot op het Bot: the bones of every AI interview">
+  <meta name="twitter:description" content="The model proposes, code checks every answer, the person approves, and the export is built by code.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315171a'/%3E%3Cpath d='M14 14h36v9H37v27H27V23H14z' fill='%23e6d9b8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <ul class="badges" aria-label="Categories">
+        <li class="badge">Kiroween 2026</li>
+        <li class="badge">Skeleton Crew</li>
+        <li class="badge badge-bonus">Bonus: Best Kiro Crew App</li>
+      </ul>
+      <h1>Tot op het Bot</h1>
+      <p class="tagline">The bones of every AI interview.</p>
+      <p class="lead">The model proposes, code checks every answer, the person approves, and the export is built by code.</p>
+      <p class="aside">Tot op het bot is Dutch for "to the bone": digging into something until you know all of it. And yes, bot.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="https://github.com/tanDivina/totophetbot" rel="noopener">GitHub repo</a>
+        <a class="btn" href="#video">Watch the demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 2. How the skeleton works -->
+    <section id="how" class="section">
+      <div class="wrap">
+        <p class="eyebrow">How the skeleton works</p>
+        <h2>You give it a schema. It asks until every field is known.</h2>
+        <p class="section-lead">Change the schema and you have a different app. The engine stays the same.</p>
+
+        <ul class="legend" aria-label="Who does what">
+          <li><span class="who who-model">Model</span> proposes</li>
+          <li><span class="who who-code">Code</span> decides</li>
+          <li><span class="who who-person">Person</span> approves</li>
+        </ul>
+
+        <ol class="flow">
+          <li class="step">
+            <span class="step-n" aria-hidden="true">1</span>
+            <span class="who who-code">Code</span>
+            <h3>Schema</h3>
+            <p>A JSON Schema says what must be known. Each field can carry a question, examples and a language.</p>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">2</span>
+            <span class="who who-model">Model</span>
+            <h3>Ask and propose</h3>
+            <p>The model asks a few questions at a time. It proposes values, each with the person's own words.</p>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">3</span>
+            <span class="who who-code">Code</span>
+            <h3>Check</h3>
+            <p>Code checks every proposal. Nothing is written to the record until it passes.</p>
+            <ul class="chips">
+              <li>Valid</li>
+              <li>No contradiction</li>
+              <li>Not vague</li>
+              <li>Quote really said</li>
+            </ul>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">4</span>
+            <span class="who who-person">Person</span>
+            <h3>Approve or pick</h3>
+            <p>If two answers clash, the person picks one. At the end they read a summary built by code and approve it.</p>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">5</span>
+            <span class="who who-code">Code</span>
+            <h3>Export</h3>
+            <p>Files are built by code from approved answers only. If anything changed after approval, the export is refused.</p>
+          </li>
+        </ol>
+
+        <p class="note">Approval is bound to a sha-256 hash of the summary. Skipped fields are part of the hash. A field is never filled from a guess: if the person did not say it, it stays empty and becomes a question.</p>
+      </div>
+    </section>
+
+    <!-- 3. Video -->
+    <section id="video" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Demo</p>
+        <h2>Watch it work</h2>
+        <div class="video-box">
+          <div class="video-placeholder">
+            <span class="play" aria-hidden="true"></span>
+            <p>Demo video coming soon</p>
+          </div>
+          <!-- VIDEO: paste the YouTube embed here -->
+          <!--
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Tot op het Bot demo video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Four apps -->
+    <section id="apps" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Four apps, one skeleton</p>
+        <h2>Same engine. Four different interviews.</h2>
+        <p class="section-lead">Skeleton Crew asks for at least two apps. This one has four. A new app is a schema, a few prompts, export templates and an optional skin. No engine code.</p>
+
+        <div class="cards">
+
+          <article class="card card-tour">
+            <div class="card-top">
+              <span class="card-count">App 1 of 4</span>
+            </div>
+            <div class="card-body">
+              <h3>tour-onboarding</h3>
+              <p class="purpose">Turns a small tour operator's answers into a booking-ready listing.</p>
+              <ul class="features">
+                <li>English and Spanish, on a phone-sized screen.</li>
+                <li>Several tours per operator, each with its own questions.</li>
+                <li>Four exports: JSON, Markdown, WhatsApp text and schema.org JSON-LD.</li>
+              </ul>
+              <p class="built"><span>Built with</span> Kiro CLI agents and the Crew Task Runner</p>
+              <div class="links">
+                <a class="btn btn-small btn-primary" href="https://totophetbot-tour.vercel.app" rel="noopener" aria-label="Try tour-onboarding live">Try it live</a>
+                <a class="btn btn-small" href="https://github.com/tanDivina/totophetbot/tree/main/apps/tour-onboarding" rel="noopener" aria-label="tour-onboarding code on GitHub">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-devpost">
+            <div class="card-top">
+              <span class="card-count">App 2 of 4</span>
+            </div>
+            <div class="card-body">
+              <h3>devpost-writer</h3>
+              <p class="purpose">Writes your Devpost submission without an empty form.</p>
+              <ul class="features">
+                <li>Reads your public GitHub repo and the hackathon rules first, then asks only about what is missing.</li>
+                <li>A rules checklist built by code: Met, Missing or Unknown, with evidence.</li>
+                <li>A story draft with a claim check that flags any number, link or product name not in your answers.</li>
+              </ul>
+              <p class="built"><span>Built with</span> Kiro CLI agents and the Crew Task Runner</p>
+              <div class="links">
+                <a class="btn btn-small btn-primary" href="https://totophetbot-devpost.vercel.app" rel="noopener" aria-label="Try devpost-writer live">Try it live</a>
+                <a class="btn btn-small" href="https://github.com/tanDivina/totophetbot/tree/main/apps/devpost-writer" rel="noopener" aria-label="devpost-writer code on GitHub">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-finca">
+            <div class="card-top">
+              <span class="card-count">App 3 of 4</span>
+            </div>
+            <div class="card-body">
+              <h3>finca-report</h3>
+              <p class="purpose">A Spanish voice field report for a farmer after a day of work.</p>
+              <ul class="features">
+                <li>Answer by voice or by typing. The transcript can be edited before it is sent.</li>
+                <li>Rules in the schema: hours above 0 and at most 14, and an amount always comes with a unit.</li>
+                <li>A dated report as WhatsApp text, Markdown and JSON.</li>
+              </ul>
+              <p class="built"><span>Built with</span> Kiro CLI agents and the Crew Task Runner</p>
+              <div class="links">
+                <a class="btn btn-small btn-primary" href="https://totophetbot-finca.vercel.app" rel="noopener" aria-label="Try finca-report live">Try it live</a>
+                <a class="btn btn-small" href="https://github.com/tanDivina/totophetbot/tree/main/apps/finca-report" rel="noopener" aria-label="finca-report code on GitHub">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-abuela">
+            <div class="card-top">
+              <span class="card-count">App 4 of 4</span>
+            </div>
+            <div class="card-body">
+              <h3>abuela</h3>
+              <p class="purpose">Interviews a grandparent about one family recipe and the story behind it.</p>
+              <ul class="features">
+                <li>English and Spanish. Keeps the person's own words for amounts, such as "un puñito".</li>
+                <li>Proposes a concrete value for a vague amount and lets the person confirm it.</li>
+                <li>A recipe card as Markdown, and the approved record as JSON.</li>
+              </ul>
+              <p class="built"><span>Built with</span> Kiro IDE, spec mode</p>
+              <div class="links">
+                <a class="btn btn-small btn-primary" href="https://totophetbot-abuela.vercel.app" rel="noopener" aria-label="Try abuela live">Try it live</a>
+                <a class="btn btn-small" href="https://github.com/tanDivina/totophetbot/tree/main/apps/abuela" rel="noopener" aria-label="abuela code on GitHub">Code</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Kiro Crew app -->
+    <section id="crew" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Bonus category: Best Kiro Crew App</p>
+        <h2>The same interview, inside Kiro Crew chat</h2>
+        <div class="crew">
+          <div class="crew-text">
+            <p>A separate repo runs the same skeleton as a Kiro Crew app. An <code>interviewer</code> agent runs the interview in chat, a few questions at a time. It works in dashboard chat, Slack, WhatsApp or any channel your Crew is connected to.</p>
+            <ul class="features">
+              <li>The agent cannot write a value. It calls MCP tools, <code>interview_*</code>, and code checks each value.</li>
+              <li>A rejected value comes back with a reason the agent must act on.</li>
+              <li>An Interviews page in the dashboard shows the answers, conflicts and the summary.</li>
+              <li>There is no approve tool. Only the person approves, on that page.</li>
+              <li>It runs on the Kiro model your Crew already uses, so it needs no API key.</li>
+            </ul>
+            <div class="links">
+              <a class="btn btn-primary" href="https://github.com/tanDivina/totophetbot-crew-app" rel="noopener">Crew app on GitHub</a>
+            </div>
+          </div>
+          <div class="crew-diagram" aria-label="How the Crew app is split">
+            <div class="crew-row"><span class="who who-model">Model</span><span>Interviewer agent in chat</span></div>
+            <div class="crew-arrow" aria-hidden="true"></div>
+            <div class="crew-row"><span class="who who-code">Code</span><span>MCP tools check every value</span></div>
+            <div class="crew-arrow" aria-hidden="true"></div>
+            <div class="crew-row"><span class="who who-person">Person</span><span>Approves on the Interviews page</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How Kiro built it -->
+    <section id="kiro" class="section">
+      <div class="wrap">
+        <p class="eyebrow">How Kiro built it</p>
+        <h2>Spec first, agents in parallel, a human reviewer</h2>
+        <p class="section-lead">Almost all of the code was written by Kiro agents. We used three Kiro surfaces and they did different jobs.</p>
+
+        <div class="kiro-grid">
+          <div class="kiro-item kiro-wide">
+            <h3>Specs and steering</h3>
+            <p>Every piece of work started as a spec with requirements, design and tasks. Requirement numbers carry into the tests, so you can follow one requirement from the sentence to the test.</p>
+            <ul class="spec-list">
+              <li>skeleton-core</li>
+              <li>tour-onboarding</li>
+              <li>devpost-writer</li>
+              <li>finca-report</li>
+              <li>abuela</li>
+            </ul>
+            <p>Three steering files set the product rules, the tech choices and the folder layout.</p>
+          </div>
+          <div class="kiro-item">
+            <h3>Kiro CLI</h3>
+            <p>Parallel agents, one task each, with a list of paths each may write. Up to five ran at the same time.</p>
+          </div>
+          <div class="kiro-item">
+            <h3>Crew Task Runner</h3>
+            <p>Plans its own steps, runs independent steps in parallel, and reviews each step itself before it commits.</p>
+          </div>
+          <div class="kiro-item">
+            <h3>Kiro IDE</h3>
+            <p>Built abuela. Requirements, design and tasks were approved on paper before code. It flagged its own invented requirements for review.</p>
+          </div>
+          <div class="kiro-item">
+            <h3>Hooks</h3>
+            <p>On save, one hook runs the skeleton tests and another validates an app's <code>schema.json</code>.</p>
+          </div>
+          <div class="kiro-item">
+            <h3>Property-based tests</h3>
+            <p>fast-check tests cover the state machine, the summary hash and the exports. For example: any edit to an approved session drops the approval.</p>
+          </div>
+        </div>
+
+        <p class="disclosure"><strong>Disclosure.</strong> Claude Code (Anthropic) acted as reviewer and integrator. It wrote the task briefs, ran the tests and builds, reviewed the diffs, made small fixes, merged and committed, and deployed to Vercel. The app code was written by Kiro agents. Claude Code also drafted the steering files and the first requirements on November 10, and two app specs on December 1. Kiro then wrote the design documents and implemented every task.</p>
+
+        <div class="links">
+          <a class="btn" href="https://github.com/tanDivina/totophetbot/blob/main/docs/kiro-usage.md" rel="noopener">Read how we used Kiro</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Numbers -->
+    <section id="numbers" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Numbers</p>
+        <h2>Measured, not guessed</h2>
+        <dl class="numbers">
+          <div class="num">
+            <dt>Tests, all passing</dt>
+            <dd>1,367</dd>
+          </div>
+          <div class="num">
+            <dt>Kiro specs</dt>
+            <dd>5</dd>
+          </div>
+          <div class="num">
+            <dt>Property-based test files</dt>
+            <dd>20</dd>
+          </div>
+          <div class="num">
+            <dt>Apps, plus 1 Kiro Crew app</dt>
+            <dd>4</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer-title">Tot op het Bot</p>
+      <p>MIT license. Open source at <a href="https://github.com/tanDivina/totophetbot" rel="noopener">github.com/tanDivina/totophetbot</a>.</p>
+      <p>Dorien Van den Abbeele, Divina Endeavors LLC / Hero Apps.</p>
+      <p>Bocas del Toro, Panama.</p>
+      <p>Built for Kiroween 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>
