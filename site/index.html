@@ -279,6 +279,17 @@
         <h2>Spec first, agents in parallel, a human reviewer</h2>
         <p class="section-lead">Almost all of the code was written by Kiro agents. We used three Kiro surfaces and they did different jobs.</p>
 
+        <figure class="kiro-art">
+          <div class="art">
+            <div class="art-media">
+              <img src="img/ghosts.webp" alt="Paper collage: little white ghosts with a violet glow assemble a paper skeleton on a workbench." width="1600" height="900" loading="lazy" decoding="async">
+              <video data-src="img/ghosts-loop.mp4" poster="img/ghosts.webp" width="1280" height="720" autoplay muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+            </div>
+            <span class="washi w1" aria-hidden="true"></span>
+            <span class="washi w2" aria-hidden="true"></span>
+          </div>
+        </figure>
+
         <div class="kiro-grid">
           <div class="kiro-item kiro-wide">
             <h3>Specs and steering</h3>
@@ -361,11 +372,9 @@
   </footer>
 
   <script>
-    /* Plays the hero loop only when motion is welcome, the tab is shown and the hero is on screen.
+    /* Plays each art loop only when motion is welcome, the tab is shown and the loop is on screen.
        Without this script, or with reduced motion on, the still image is all that shows. */
-    (function () {
-      var v = document.querySelector("video[data-src]");
-      if (!v) return;
+    document.querySelectorAll("video[data-src]").forEach(function (v) {
       var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
       var loaded = false, visible = !("IntersectionObserver" in window);
       function sync() {
@@ -386,7 +395,7 @@
       document.addEventListener("visibilitychange", sync);
       if (mq.addEventListener) mq.addEventListener("change", sync);
       sync();
-    })();
+    });
   </script>
 </body>
 </html>
