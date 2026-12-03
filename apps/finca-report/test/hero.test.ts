@@ -13,14 +13,14 @@ const read = (...parts: string[]): string => readFileSync(join(ROOT, ...parts), 
 describe("first screen picture", () => {
   it("ships the still and the loop", () => {
     expect(existsSync(join(ROOT, "public", "art", "finca.webp"))).toBe(true);
-    expect(existsSync(join(ROOT, "public", "art", "finca.mp4"))).toBe(true);
+    expect(existsSync(join(ROOT, "public", "art", "finca-loop.mp4"))).toBe(true);
   });
 
   it("uses the still as the poster and as the fallback, and the loop is silent and plays inline", () => {
     const hero = read("app", "_components", "Hero.tsx");
     expect(hero).toContain('poster="/art/finca.webp"');
     expect(hero).toContain('src="/art/finca.webp"');
-    expect(hero).toContain('src="/art/finca.mp4"');
+    expect(hero).toContain('src="/art/finca-loop.mp4"');
     for (const attribute of ["autoPlay", "muted", "loop", "playsInline"]) {
       expect(hero, attribute).toMatch(new RegExp(`\\n\\s+${attribute}\\n`));
     }

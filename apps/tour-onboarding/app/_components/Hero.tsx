@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 export const HERO_STILL = "/art/tour.webp";
-export const HERO_VIDEO = "/art/tour.mp4";
+export const HERO_VIDEO = "/art/tour-loop.mp4";
 
 /**
  * A decorative paper-collage picture for the first screen only: a quiet looping video, with the

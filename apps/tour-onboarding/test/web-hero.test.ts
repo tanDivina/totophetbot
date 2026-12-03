@@ -12,7 +12,7 @@ function read(...parts: string[]): string {
 describe("first-screen picture", () => {
   it("ships the still and the loop, and keeps the video small", () => {
     const still = join(APP_ROOT, "public/art/tour.webp");
-    const loop = join(APP_ROOT, "public/art/tour.mp4");
+    const loop = join(APP_ROOT, "public/art/tour-loop.mp4");
     expect(existsSync(still)).toBe(true);
     expect(existsSync(loop)).toBe(true);
     expect(statSync(loop).size).toBeLessThan(1_000_000);
@@ -21,7 +21,7 @@ describe("first-screen picture", () => {
   it("uses the still as the video poster and as the fallback image", () => {
     const hero = read("app/_components/Hero.tsx");
     expect(hero).toContain('HERO_STILL = "/art/tour.webp"');
-    expect(hero).toContain('HERO_VIDEO = "/art/tour.mp4"');
+    expect(hero).toContain('HERO_VIDEO = "/art/tour-loop.mp4"');
     expect(hero).toMatch(/poster=\{HERO_STILL\}/);
     expect(hero).toMatch(/<img[\s\S]*src=\{HERO_STILL\}/);
   });

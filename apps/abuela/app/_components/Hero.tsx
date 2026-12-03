@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const STILL = "/art/abuela.webp";
-const LOOP = "/art/abuela.mp4";
+const LOOP = "/art/abuela-loop.mp4";
 
 /**
  * The paper-collage illustration on the first screen. It is decoration only, so the whole frame

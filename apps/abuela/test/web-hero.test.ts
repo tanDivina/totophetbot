@@ -18,11 +18,11 @@ const others = components.filter((name) => name !== "Hero.tsx" && name !== "Lang
 describe("the art files", () => {
   it("ships the still and the loop inside the app", () => {
     expect(existsSync(join(APP_ROOT, "public/art/abuela.webp"))).toBe(true);
-    expect(existsSync(join(APP_ROOT, "public/art/abuela.mp4"))).toBe(true);
+    expect(existsSync(join(APP_ROOT, "public/art/abuela-loop.mp4"))).toBe(true);
   });
 
   it("keeps the loop small enough for a phone on a slow connection", () => {
-    expect(statSync(join(APP_ROOT, "public/art/abuela.mp4")).size).toBeLessThan(1024 * 1024);
+    expect(statSync(join(APP_ROOT, "public/art/abuela-loop.mp4")).size).toBeLessThan(1024 * 1024);
   });
 });
 
@@ -40,7 +40,7 @@ describe("the first screen (language pick)", () => {
     expect(hero).toContain('const STILL = "/art/abuela.webp"');
     expect(hero).toContain("poster={STILL}");
     expect(hero).toContain("src={STILL}");
-    expect(hero).toContain('const LOOP = "/art/abuela.mp4"');
+    expect(hero).toContain('const LOOP = "/art/abuela-loop.mp4"');
   });
 
   it("makes the video a silent, looping, inline autoplay clip", () => {

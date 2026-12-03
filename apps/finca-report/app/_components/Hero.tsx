@@ -45,7 +45,7 @@ export function Hero() {
           <video
             ref={video}
             className="hero-video"
-            src="/art/finca.mp4"
+            src="/art/finca-loop.mp4"
             poster="/art/finca.webp"
             width={1280}
             height={720}

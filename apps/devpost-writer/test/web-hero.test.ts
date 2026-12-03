@@ -14,7 +14,7 @@ const component = (name: string): string => read(new URL(name, components));
 describe("first screen illustration", () => {
   it("has both files in public/art", () => {
     expect(HERO_STILL).toBe("/art/builder.webp");
-    expect(HERO_VIDEO).toBe("/art/builder.mp4");
+    expect(HERO_VIDEO).toBe("/art/builder-loop.mp4");
     for (const path of [HERO_STILL, HERO_VIDEO]) {
       const file = new URL(`../public${path}`, import.meta.url);
       expect(existsSync(file), path).toBe(true);
