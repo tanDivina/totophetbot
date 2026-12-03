@@ -795,3 +795,7 @@ h3 {
   .hero-art .washi.w1 { left: -10px; }
   .hero-art .washi.w2 { right: -10px; }
 }
+
+/* In the app cards the top corners carry the labels ("App 1 of 4", "For a ..."), so the tape goes on the bottom corners. */
+.card .washi.w1 { top: auto; bottom: -8px; left: -14px; transform: rotate(36deg); }
+.card .washi.w2 { bottom: -8px; right: -14px; transform: rotate(-38deg); }
