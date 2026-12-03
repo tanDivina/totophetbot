@@ -138,12 +138,17 @@ export async function extract(options: ExtractOptions): Promise<ExtractOutcome> 
     }
   }
 
+  // A path the schema knows may not be in the session yet (an array item that was never added).
+  // `skip()` throws for it, and a model remark about a skip must not fail the turn, so ignore it.
+  // `skip()` allows every status of a field the session holds, so no status check is needed.
+  const held = (path: FieldPath): boolean => schema.hasField(path) && Object.hasOwn(session.fields, path);
+
   for (const path of extraction.skips) {
-    if (!schema.hasField(path)) continue;
+    if (!held(path)) continue;
     session = skip(session, path);
     result.skips.push(path);
   }
-  result.unclear = extraction.unclear.filter((p) => schema.hasField(p));
+  result.unclear = extraction.unclear.filter(held);
   result.rejections = rejections;
   return { session, result };
 }

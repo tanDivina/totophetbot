@@ -252,6 +252,53 @@ describe("extract", () => {
     expect(result.unclear).toEqual(["/name"]);
   });
 
+  describe("skips and unclear for paths the session does not hold", () => {
+    it("ignores a skip for an array item that was never added and applies the other proposals", async () => {
+      const before = base();
+      // /tours/1/title is in the schema but only item 0 exists in the session.
+      expect(schema.hasField("/tours/1/title")).toBe(true);
+      expect(Object.hasOwn(before.fields, "/tours/1/title")).toBe(false);
+      const { session, result } = await run(
+        before,
+        "We are Casa del Sol",
+        extraction({
+          proposals: [prop({ path: "/name", value: "Casa del Sol", quote: "Casa del Sol" })],
+          skips: ["/tours/1/title", "/contactPhone"],
+          unclear: ["/tours/1/title", "/name"],
+        }),
+      );
+      expect(Object.hasOwn(session.fields, "/tours/1/title")).toBe(false);
+      expect(session.fields["/name"]).toMatchObject({ status: "confirmed", value: "Casa del Sol" });
+      expect(session.fields["/contactPhone"]?.status).toBe("skipped");
+      expect(result.skips).toEqual(["/contactPhone"]);
+      expect(result.unclear).toEqual(["/name"]);
+      expect(result.malformed).toBe(false);
+    });
+
+    it("does not throw when the only skip is for a path the session does not hold", async () => {
+      const before = base();
+      const { session, result } = await run(before, "skip that", extraction({ skips: ["/tours/1/title"] }));
+      expect(session).toBe(before);
+      expect(result.skips).toEqual([]);
+    });
+
+    // skip() refuses no status of a field the session holds, so these only pin that the turn
+    // does not throw for the statuses an interview can reach.
+    it.each([
+      ["proposed", () => propose(base(), "/name", "Casa del Sol", src("Casa del Sol"), "inferred")],
+      ["confirmed", () => answer(base(), "/name", "Casa del Sol", src("Casa del Sol"))],
+      [
+        "conflict",
+        () => answer(answer(base(), "/name", "Casa del Sol", src("Casa del Sol")), "/name", "Luna", src("Luna")),
+      ],
+      ["skipped", () => skip(base(), "/name")],
+    ])("does not throw for a skip on a field that is %s", async (_status, make) => {
+      const { result } = await run(make(), "skip the name", extraction({ skips: ["/name"] }));
+      expect(result.malformed).toBe(false);
+      expect(result.skips).toEqual(["/name"]);
+    });
+  });
+
   describe("systemPrompt option", () => {
     const systemOf = async (systemPrompt?: string): Promise<string> => {
       const provider = new FakeProvider([{ toolInput: extraction() }]);
