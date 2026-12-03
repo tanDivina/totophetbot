@@ -105,7 +105,7 @@ Abuela is a schema, prompts, labels and code-built exporters on top of the skele
 
 - [x] 8.1 Fix the typecheck in `apps/abuela`: in `test/json-roundtrip.test.ts`, import `ExportError` from `@totophetbot/skeleton` instead of `../src/export/json.js` (json.ts does not export it), and fix the `buildRecord(session, schema)` call, since `buildRecord` takes one argument. Add `apps/abuela/tsconfig.json` modeled on the other apps' tsconfig files, and a `"typecheck": "tsc --noEmit"` script to `apps/abuela/package.json`. Run the typecheck and the full test suite, and fix any further type errors in abuela files only. No engine code in `skeleton/`, no web skin. _Requirements: 8.1, 8.2, 9.1_
 
-- [ ] 9. Web skin (optional, only after requirements 1 to 9 are met)
+- [x] 9. Web skin (optional, only after requirements 1 to 9 are met)
   - [x]* 9.1 Copy the Next.js App Router app from `apps/tour-onboarding/` into `apps/abuela/app/`
     - Re-point it at the abuela schema, prompts, labels and `src/export`
     - Three screens: language pick, interview, review with Markdown and JSON export
