@@ -1,0 +1,85 @@
+[
+  {
+    "reply": "Se llama arroz con leche. Me lo enseñó mi abuela Lola. Para seis personas.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/recipe/dishName",
+          "value": "arroz con leche",
+          "quote": "arroz con leche",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/recipe/taughtBy",
+          "value": "mi abuela Lola",
+          "quote": "mi abuela Lola",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/recipe/servings",
+          "value": 6,
+          "quote": "seis personas",
+          "origin": "reply",
+          "certainty": "inferred",
+          "assumption": "Seis personas son seis porciones."
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "Le echo arroz, un puñito de sal, y una ramita de canela.",
+    "toolInput": {
+      "proposals": [
+        {
+          "path": "/recipe/ingredients/0/name",
+          "value": "sal",
+          "quote": "sal",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/recipe/ingredients/0/original_words",
+          "value": "un puñito",
+          "quote": "un puñito",
+          "origin": "reply",
+          "certainty": "stated"
+        },
+        {
+          "path": "/recipe/ingredients/0/amount",
+          "value": "1",
+          "quote": "un puñito",
+          "origin": "reply",
+          "certainty": "inferred",
+          "assumption": "Un puñito es más o menos una pizca grande."
+        },
+        {
+          "path": "/recipe/ingredients/0/unit",
+          "value": "pizca",
+          "quote": "un puñito",
+          "origin": "reply",
+          "certainty": "inferred"
+        }
+      ],
+      "skips": [],
+      "unclear": [],
+      "confirms": []
+    }
+  },
+  {
+    "reply": "Sí, una pizca está bien.",
+    "toolInput": {
+      "proposals": [],
+      "skips": [],
+      "unclear": [],
+      "confirms": [
+        "/recipe/ingredients/0/amount",
+        "/recipe/ingredients/0/unit"
+      ]
+    }
+  }
+]

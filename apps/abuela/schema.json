@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://totophetbot.dev/schemas/abuela.json",
+  "title": "Family recipe",
+  "type": "object",
+  "required": ["recipe"],
+  "properties": {
+    "recipe": {
+      "title": "Recipe",
+      "type": "object",
+      "required": ["dishName", "taughtBy", "servings", "ingredients", "steps"],
+      "properties": {
+        "dishName": {
+          "title": "Dish name",
+          "type": "string",
+          "minLength": 1,
+          "x-interview": {
+            "order": 1,
+            "question": {
+              "en": "What is the name of the dish?",
+              "es": "¿Cómo se llama el plato?"
+            },
+            "examples": {
+              "en": ["Chicken with rice"],
+              "es": ["Arroz con pollo"]
+            }
+          }
+        },
+        "taughtBy": {
+          "title": "Who taught the dish",
+          "type": "string",
+          "minLength": 1,
+          "x-interview": {
+            "order": 2,
+            "sensitive": true,
+            "question": {
+              "en": "Who taught you this dish?",
+              "es": "¿Quién le enseñó este plato?"
+            },
+            "examples": {
+              "en": ["My mother", "My neighbour Rosa"],
+              "es": ["Mi madre", "Mi vecina Rosa"]
+            }
+          }
+        },
+        "taughtWhen": {
+          "title": "When it was taught",
+          "type": "string",
+          "minLength": 1,
+          "x-interview": {
+            "order": 3,
+            "question": {
+              "en": "When did you learn it?",
+              "es": "¿Cuándo lo aprendió?"
+            },
+            "examples": {
+              "en": ["When I was a girl", "in the nineties"],
+              "es": ["Cuando era niña", "en los noventa"]
+            }
+          }
+        },
+        "servings": {
+          "title": "Servings",
+          "type": "integer",
+          "minimum": 1,
+          "x-interview": {
+            "order": 4,
+            "question": {
+              "en": "How many people does the recipe feed?",
+              "es": "¿Para cuántas personas alcanza la receta?"
+            },
+            "examples": {
+              "en": ["6 people"],
+              "es": ["6 personas"]
+            }
+          }
+        },
+        "ingredients": {
+          "title": "Ingredients",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": {
+                "title": "Ingredient name",
+                "type": "string",
+                "minLength": 1,
+                "x-interview": {
+                  "order": 1,
+                  "question": {
+                    "en": "What is the ingredient?",
+                    "es": "¿Cuál es el ingrediente?"
+                  },
+                  "examples": {
+                    "en": ["Cumin"],
+                    "es": ["Comino"]
+                  }
+                }
+              },
+              "amount": {
+                "title": "Amount",
+                "type": "string",
+                "x-interview": {
+                  "order": 2,
+                  "question": {
+                    "en": "How much of it do you use? Say it in your own words.",
+                    "es": "¿Cuánto usa? Dígalo con sus propias palabras."
+                  },
+                  "examples": {
+                    "en": ["a handful", "2 cups"],
+                    "es": ["un puñito", "2 tazas"]
+                  }
+                }
+              },
+              "unit": {
+                "title": "Unit",
+                "type": "string",
+                "x-interview": {
+                  "order": 3,
+                  "question": {
+                    "en": "In what unit is that amount?",
+                    "es": "¿En qué unidad está esa cantidad?"
+                  },
+                  "examples": {
+                    "en": ["cups", "tablespoons", "pinch"],
+                    "es": ["tazas", "cucharadas", "pizca"]
+                  }
+                }
+              },
+              "original_words": {
+                "title": "Original words for the amount",
+                "type": "string",
+                "x-interview": {
+                  "order": 4,
+                  "question": {
+                    "en": "What exact words do you use for this amount?",
+                    "es": "¿Qué palabras usa exactamente para esta cantidad?"
+                  },
+                  "examples": {
+                    "en": ["a handful", "a splash"],
+                    "es": ["un puñito", "un chorrito"]
+                  }
+                }
+              }
+            }
+          },
+          "x-interview": {
+            "order": 5,
+            "question": {
+              "en": "What goes into the dish? Name each ingredient and how much you use.",
+              "es": "¿Qué lleva el plato? Diga cada ingrediente y cuánto usa."
+            },
+            "examples": {
+              "en": ["a handful of rice, 2 onions"],
+              "es": ["un puñito de arroz, 2 cebollas"]
+            }
+          }
+        },
+        "steps": {
+          "title": "Steps",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "x-interview": {
+            "order": 6,
+            "question": {
+              "en": "How do you make it? Tell me the steps in order.",
+              "es": "¿Cómo se prepara? Cuénteme los pasos en orden."
+            },
+            "examples": {
+              "en": ["First fry the onion, then add the rice"],
+              "es": ["Primero se fríe la cebolla, luego se agrega el arroz"]
+            }
+          }
+        },
+        "story": {
+          "title": "The memory or story behind the dish",
+          "type": "string",
+          "minLength": 1,
+          "x-interview": {
+            "order": 7,
+            "sensitive": true,
+            "question": {
+              "en": "Is there a memory or story that goes with this dish? Share only what you wish.",
+              "es": "¿Hay un recuerdo o una historia que acompañe este plato? Cuente solo lo que desee."
+            }
+          }
+        },
+        "madeWhen": {
+          "title": "When the dish is made",
+          "type": "string",
+          "minLength": 1,
+          "x-interview": {
+            "order": 8,
+            "question": {
+              "en": "When do you usually make it? An occasion, a season, a day.",
+              "es": "¿Cuándo lo prepara normalmente? Una ocasión, una temporada, un día."
+            },
+            "examples": {
+              "en": ["Every Christmas Eve", "Sunday lunch"],
+              "es": ["Cada Nochebuena", "El almuerzo del domingo"]
+            }
+          }
+        },
+        "tips": {
+          "title": "Tips",
+          "type": "string",
+          "minLength": 1,
+          "x-interview": {
+            "order": 9,
+            "question": {
+              "en": "Do you have any tips or tricks for this dish?",
+              "es": "¿Tiene algún consejo o truco para este plato?"
+            },
+            "examples": {
+              "en": ["Let the rice rest for ten minutes"],
+              "es": ["Deje reposar el arroz diez minutos"]
+            }
+          }
+        },
+        "photoCaption": {
+          "title": "Photo caption",
+          "type": "string",
+          "minLength": 1,
+          "x-interview": {
+            "order": 10,
+            "question": {
+              "en": "If there is a photo for the card, what should its caption say?",
+              "es": "Si hay una foto para la tarjeta, ¿qué debe decir su pie de foto?"
+            },
+            "examples": {
+              "en": ["Sunday lunch at the old house"],
+              "es": ["Almuerzo de domingo en la casa vieja"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

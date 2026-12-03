@@ -1,0 +1,404 @@
+{
+  "pbtResults": {
+    "5.1 Write `test/export.property.test.ts` with the single fast-check property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796264147993
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `apps/abuela/package.json` and `apps/abuela/schema.json`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250964907
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250971423
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256613106
+      }
+    ],
+    "1.2 Write `test/schema.test.ts`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250964997
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256616360
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256846391
+      }
+    ],
+    "2.1 Write the English and Spanish extraction prompts in `apps/abuela/src/prompts/`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965133
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256617604
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256844224
+      }
+    ],
+    "2.2 Write `apps/abuela/src/labels.ts` and its test": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965250
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256618280
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256844886
+      }
+    ],
+    "2.3 Write the provider and language wiring in `apps/abuela/src/`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965348
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256853821
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796257059403
+      }
+    ],
+    "3.1 Write `test/extract.test.ts` case for \"un puñito\"": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965416
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256853888
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796257059269
+      }
+    ],
+    "3.2 Add the vague-amount case to `test/extract.test.ts`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965529
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796257063833
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796262358677
+      }
+    ],
+    "4.1 Create `apps/abuela/src/export/guard.ts`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965560
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256618745
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256845652
+      }
+    ],
+    "4.2 Create the card builder in `apps/abuela/src/export/card.ts`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965588
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256854793
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796257061154
+      }
+    ],
+    "4.3 Create the JSON exporter in `apps/abuela/src/export/json.ts`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965608
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256855324
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796257060483
+      }
+    ],
+    "4.4 Write `test/export.test.ts` and `test/json-roundtrip.test.ts` with a shared approved-session helper in `test/helpers/`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965631
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796257064654
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796262359622
+      }
+    ],
+    "5.1 Write `test/export.property.test.ts` with the single fast-check property": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965658
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796262363105
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796263870793
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264158484
+      }
+    ],
+    "6.1 Create fictional sample data in `apps/abuela/samples/`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965686
+      },
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796262363590
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796263876313
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264158921
+      }
+    ],
+    "6.2 Write `apps/abuela/README.md`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965721
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264164039
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264214954
+      }
+    ],
+    "6.3 Add abuela to the built apps list in the root `README.md`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965776
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264219881
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264359204
+      }
+    ],
+    "7.1 Write `test/reuse.test.ts` import scan": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965810
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264221169
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264358852
+      }
+    ],
+    "7.2 Add the `skeleton/` diff check to `test/reuse.test.ts`": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965843
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264363895
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264366860
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965871
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264367488
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796265227561
+      }
+    ],
+    "10. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796250965902
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796265233173
+      },
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796265235754
+      }
+    ],
+    "1. Schema and its load test": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796256846613
+      }
+    ],
+    "2. Prompts and labels": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796257059478
+      }
+    ],
+    "3. Fake-provider tests": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796262359176
+      }
+    ],
+    "4. Card builder, JSON exporter and export guard": [
+      {
+        "executionId": "4a3f231d-5b58-403d-9fa3-e1b4891ce20e",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796262359773
+      }
+    ],
+    "5. Property test": [
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264158819
+      }
+    ],
+    "6. Sample data, README and root README entry": [
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264359291
+      }
+    ],
+    "7. Reuse scan and skeleton diff check": [
+      {
+        "executionId": "b82d27d7-9a4a-463e-9562-5be5ee7fe2a2",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796264366922
+      }
+    ],
+    "8.1 Fix the typecheck in `apps/abuela`: in `test/json-roundtrip.test.ts`, import `ExportError` from `@totophetbot/skeleton` instead of `../src/export/json.js` (json.ts does not export it), and fix the `buildRecord(session, schema)` call, since `buildRecord` takes one argument. Add `apps/abuela/tsconfig.json` modeled on the other apps' tsconfig files, and a `\"typecheck\": \"tsc --noEmit\"` script to `apps/abuela/package.json`. Run the typecheck and the full test suite, and fix any further type errors in abuela files only. No engine code in `skeleton/`, no web skin. _Requirements: 8.1, 8.2, 9.1_": [
+      {
+        "executionId": "fb0fea4c-2843-4c1b-8b7a-c77045a6bd74",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796307802059
+      },
+      {
+        "executionId": "fb0fea4c-2843-4c1b-8b7a-c77045a6bd74",
+        "chatSessionId": "sess_f0ae10d3-d68e-4efb-8c0c-9b2a2a429343",
+        "timestamp": 1796308211819
+      }
+    ]
+  }
+}

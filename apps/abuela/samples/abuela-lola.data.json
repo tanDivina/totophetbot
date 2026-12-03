@@ -1,0 +1,18 @@
+{
+  "recipe": {
+    "dishName": "Arroz con leche de la Abuela Lola",
+    "taughtBy": "Abuela Lola",
+    "taughtWhen": "in the nineties",
+    "servings": 6,
+    "ingredients": [
+      { "name": "sal", "amount": "1", "unit": "pizca", "original_words": "un puñito" },
+      { "name": "canela", "amount": "1", "unit": "rama", "original_words": "una ramita" },
+      { "name": "arroz", "amount": "1", "unit": "cup", "original_words": "1 cup" }
+    ],
+    "steps": ["Wash the rice.", "Simmer with the cinnamon.", "Add milk slowly."],
+    "story": "She made it every Sunday after church.",
+    "madeWhen": "Sundays",
+    "tips": "Stir all the time.",
+    "photoCaption": "Lola at the stove"
+  }
+}

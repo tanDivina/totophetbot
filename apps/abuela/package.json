@@ -1,0 +1,24 @@
+{
+  "name": "@totophetbot/abuela",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Abuela: interviews a grandparent or relative about a family recipe and produces a printable recipe card.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@totophetbot/skeleton": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "fast-check": "^4.11.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

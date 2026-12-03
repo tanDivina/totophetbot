@@ -79,13 +79,17 @@ What exists today, all with tests:
 
 Not built yet: the mobile web app with the microphone button, and the sample farm.
 
+### abuela
+
+[`apps/abuela`](apps/abuela). A bilingual (English and Spanish) interview of a grandparent or relative about one family recipe and the story behind it. It keeps the person's own words for amounts ("un puñito"), proposes a concrete value when an amount is vague, and lets the person confirm it. Built in the Kiro IDE. Runs locally; no live link yet.
+
+- A recipe card as Markdown and the approved record as JSON, both built by code after approval.
+- No engine code: a test scans its imports and checks that `skeleton/` is unchanged.
+- The optional web skin is not built yet.
+
 ### Kiro Crew version
 
 A separate repo, [totophetbot-crew-app](https://github.com/tanDivina/totophetbot-crew-app), runs the same skeleton inside Kiro Crew chat. Same schema in, same checked interview out, in a different place.
-
-### abuela
-
-[`apps/abuela`](apps/abuela) is only a placeholder for a family story and recipe interview. It is not built.
 
 ## How a new app is made
 
