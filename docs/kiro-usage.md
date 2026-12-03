@@ -68,7 +68,16 @@ The hooks came from task 7 of `skeleton-core`, in the `979c9fb` batch. We kept n
 
 ## Kiro CLI, Kiro Crew Task Runner and Kiro IDE
 
-**Kiro IDE.** Installed and opened on November 10, but it did not write any of the files in this repo. The steering and the first spec were drafted outside Kiro (see the disclosure), and all building happened in the CLI and in Crew. The hook files in `.kiro/hooks/` are in the IDE's hook format, so they fire for anyone who opens the repo in the IDE.
+**Kiro IDE.** Installed on November 10 but unused until December 2. The steering and the first spec were drafted outside Kiro (see the disclosure). On December 2 the IDE built the third app, [`apps/abuela`](../apps/abuela), from start to finish, so we could compare it with the other two surfaces. The hook files in `.kiro/hooks/` are in the IDE's hook format, so they fire for anyone who opens the repo in the IDE.
+
+How the abuela session went (`.kiro/specs/abuela/`, commit `23106af`):
+
+- **Spec mode, Build a Feature, Requirements first.** Before writing anything, Kiro read the steering and the tour spec. Without being asked, it noticed two mismatches: `tech.md` defaults to the Anthropic provider while the tour design still named Bedrock, and `product.md` still listed abuela as deferred.
+- **Requirements (10, EARS style).** Kiro's summary flagged three things for review: the provider mismatch, skeleton requirement numbers it had cited without checking (4.3, 4.5 and 5.2, which turned out to be right), and wording its own detailing step had added (response times of 2 s and 1 s, at most 3 proposals per ingredient).
+- **The correction.** We asked it to drop the timing requirements (model latency, so untestable) and the 3-proposal cap (new engine behaviour). Kiro widened the fix on its own, and rightly: it also rewrote 4.8 ("repeat a proposal once, then give up"), which was engine behaviour too, and listed every criterion it changed.
+- **Design (223 lines).** It ended with a list of decisions to check: amounts stored as text, the person's original words set once and never overwritten, vague amounts handled by the skeleton's normal loop, both exports behind `requireApproved`, one property test. Every import was a public export of `@totophetbot/skeleton`. Approved as is.
+- **Tasks (10).** Kiro added a task the prompt had not listed (language choice and provider wiring, for requirement 1). The tasks ran one by one in the IDE: 45 tests in 8 files, one fast-check property recorded with its PBT status, and the reuse test passing. Nothing under `skeleton/` changed.
+- **What review caught.** All tests passed, but a type check found two errors that vitest hides. One test imported `ExportError` from a module that does not export it, so the value was `undefined` and `toThrow(ExportError)` could never fail. The same test called `buildRecord` with an extra argument. abuela also had no `tsconfig.json`. We sent this back to the IDE, which added it as task 8.1 and fixed it. Since then the typecheck is clean.
 
 **Kiro CLI.** The main builder. Agents ran as `kiro-cli chat --no-interactive` with the model `claude-sonnet-5.5`, and tools limited to reading and writing files. Up to five ran at the same time, each on one spec task with a list of allowed paths. They had no shell. So a reviewer ran the tests, the typecheck and `next build` between tasks, then committed. Commits from this work say Kiro in the message, such as `Kiro CLI batch: ...`.
 
@@ -78,20 +87,22 @@ What Crew ran: the planner and extractor (`e8e33eb`), the devpost story draft, c
 
 How they differed:
 
-| | Kiro CLI | Kiro Crew Task Runner |
-|---|---|---|
-| Unit of work | One spec task | A whole task, planned into steps |
-| Parallelism | Several agents, paths set by us | Several steps, each in a git worktree |
-| Review | The human reviewer | Self-review per step, then our merge |
-| History | One commit per batch, made by the reviewer | One commit per step, one merge per run |
-| Best at | Small, well-bounded tasks with exact files | Multi-step tasks that include tests |
+| | Kiro CLI | Kiro Crew Task Runner | Kiro IDE |
+|---|---|---|---|
+| Unit of work | One spec task | A whole task, planned into steps | A whole feature: requirements, design, tasks |
+| Parallelism | Several agents, paths set by us | Several steps, each in a git worktree | One task at a time |
+| Review | The human reviewer, after the files exist | Self-review per step, then our merge | The human approves each phase on paper, before code |
+| History | One commit per batch, made by the reviewer | One commit per step, one merge per run | No commits; the reviewer commits the app |
+| Best at | Small, well-bounded tasks with exact files | Multi-step tasks that include tests | New features where the requirements are still open |
 
-Lessons from running both:
+Lessons from running all three:
 
 - **Crew is strongest on multi-step tasks with tests.** The tests give each step something to check.
 - **A pure research step fails Crew's self-review.** A step like "study X" leaves no diff, so it fails, and the planner then re-plans the whole spec.
 - **Set the workspace folder and Auto-approve in the dashboard.** The plain `kirocrew run` command ran in a default folder with no tool approval. It produced runs that passed without doing the work.
 - **Stagger the starts.** Starting five Crew runs at once hit the 90 second agent start timeout. Starting them one after another fixed it.
+- **The IDE says what it is unsure of.** It marked unchecked references and wording it had invented. The CLI agents returned finished files without such notes. That made the IDE slower, but corrections were cheap, because they happened on paper.
+- **"All tests pass" is not "the tests can fail".** The IDE's checkpoint passed with a test that could never fail. A type check in review caught it. abuela now has a `typecheck` script, like the skeleton and devpost-writer.
 
 ## MCP and the Crew app
 
