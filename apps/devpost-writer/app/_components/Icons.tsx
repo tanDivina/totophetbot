@@ -75,16 +75,14 @@ export function DownloadIcon() {
   );
 }
 
-/** The brand mark: a bone, for "tot op het bot". */
+/** The brand mark of the devpost app: a page with a ticked checklist. */
 export function BoneMark() {
   return (
     <svg width={28} height={28} viewBox="0 0 28 28" fill="none" aria-hidden focusable={false}>
       <rect width="28" height="28" rx="8" fill="var(--accent)" />
-      <path d="M9.5 18.5l9-9" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="8.6" cy="17" r="2" fill="#fff" />
-      <circle cx="11" cy="19.4" r="2" fill="#fff" />
-      <circle cx="17" cy="8.6" r="2" fill="#fff" />
-      <circle cx="19.4" cy="11" r="2" fill="#fff" />
+      <rect x="7.5" y="5.5" width="13" height="17" rx="2" fill="#fff" />
+      <path d="M10 10.6l1.3 1.3 2.3-2.5M10 15.6l1.3 1.3 2.3-2.5" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M15.4 11h2.8M15.4 16h2.8" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
