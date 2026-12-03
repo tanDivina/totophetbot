@@ -275,6 +275,45 @@ describe("extract", () => {
       expect(result.malformed).toBe(false);
     });
 
+    it("rejects an invalid value for an array item the session does not hold without throwing or flagging it", async () => {
+      const before = base();
+      expect(schema.hasField("/tours/1/title")).toBe(true);
+      expect(Object.hasOwn(before.fields, "/tours/1/title")).toBe(false);
+      const { session, result } = await run(
+        before,
+        "We are Casa del Sol and the second tour costs 42",
+        extraction({
+          proposals: [
+            // wrong type: the title is a string
+            prop({ path: "/tours/1/title", value: 42, quote: "42" }),
+            prop({ path: "/name", value: "Casa del Sol", quote: "Casa del Sol" }),
+          ],
+        }),
+      );
+      expect(result.malformed).toBe(false);
+      expect(result.rejections.map((r) => [r.path, r.reason])).toEqual([["/tours/1/title", "invalid-value"]]);
+      expect(result.accepted.map((a) => a.proposal.path)).toEqual(["/name"]);
+      expect(session.fields["/name"]).toMatchObject({ status: "confirmed", value: "Casa del Sol" });
+      expect(Object.hasOwn(session.fields, "/tours/1/title")).toBe(false);
+      expect(Object.hasOwn(session.invalid, "/tours/1/title")).toBe(false);
+    });
+
+    it("still flags an invalid value for a path the session holds, next to one it does not hold", async () => {
+      const { session, result } = await run(
+        base(),
+        "my email is nope and 42",
+        extraction({
+          proposals: [
+            prop({ path: "/tours/1/title", value: 42, quote: "42" }),
+            prop({ path: "/contactEmail", value: "nope", quote: "nope" }),
+          ],
+        }),
+      );
+      expect(result.rejections.map((r) => r.reason)).toEqual(["invalid-value", "invalid-value"]);
+      expect(session.invalid["/contactEmail"]).toBe("value");
+      expect(Object.hasOwn(session.invalid, "/tours/1/title")).toBe(false);
+    });
+
     it("does not throw when the only skip is for a path the session does not hold", async () => {
       const before = base();
       const { session, result } = await run(before, "skip that", extraction({ skips: ["/tours/1/title"] }));

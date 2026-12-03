@@ -107,11 +107,17 @@ export async function extract(options: ExtractOptions): Promise<ExtractOutcome> 
   const invalidPaths: FieldPath[] = [];
   let session = original;
 
+  // A path the schema knows may not be in the session yet (an array item that was never added).
+  // `skip()` and `flagInvalid()` throw for it, and a model remark about such a path must not fail
+  // the turn. Fields are never removed from a session, so this stays true once it is true.
+  const held = (path: FieldPath): boolean => schema.hasField(path) && Object.hasOwn(session.fields, path);
+
   for (const proposal of extraction.proposals) {
     const checked = checkProposal(proposal, session, schema, reply);
     if (!checked.ok) {
       rejections.push(checked.rejection);
-      if (checked.rejection.reason === "invalid-value" && !invalidPaths.includes(proposal.path)) {
+      // Only flag a path the session holds. The rejection above is kept either way.
+      if (checked.rejection.reason === "invalid-value" && held(proposal.path) && !invalidPaths.includes(proposal.path)) {
         invalidPaths.push(proposal.path);
       }
       continue;
@@ -138,11 +144,7 @@ export async function extract(options: ExtractOptions): Promise<ExtractOutcome> 
     }
   }
 
-  // A path the schema knows may not be in the session yet (an array item that was never added).
-  // `skip()` throws for it, and a model remark about a skip must not fail the turn, so ignore it.
   // `skip()` allows every status of a field the session holds, so no status check is needed.
-  const held = (path: FieldPath): boolean => schema.hasField(path) && Object.hasOwn(session.fields, path);
-
   for (const path of extraction.skips) {
     if (!held(path)) continue;
     session = skip(session, path);
