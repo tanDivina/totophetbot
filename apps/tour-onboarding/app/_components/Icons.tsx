@@ -43,16 +43,14 @@ export function DownloadIcon() {
   );
 }
 
-/** The brand mark: a bone, for "tot op het bot". */
+/** The brand mark of the tour app. */
 export function BoneMark() {
+  // The tour mark: a sun rising behind a mountain ridge, as in the start-screen illustration.
   return (
     <svg width={28} height={28} viewBox="0 0 28 28" fill="none" aria-hidden focusable={false}>
       <rect width="28" height="28" rx="8" fill="var(--accent)" />
-      <path d="M9.5 18.5l9-9" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="8.6" cy="17" r="2" fill="#fff" />
-      <circle cx="11" cy="19.4" r="2" fill="#fff" />
-      <circle cx="17" cy="8.6" r="2" fill="#fff" />
-      <circle cx="19.4" cy="11" r="2" fill="#fff" />
+      <circle cx="17.5" cy="12" r="3.6" fill="#f4d9a6" />
+      <path d="M4 21l6.2-7.4 3.6 4.1 3.4-3.3L24 21z" fill="#fff" />
     </svg>
   );
 }
