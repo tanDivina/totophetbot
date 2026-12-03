@@ -1,5 +1,6 @@
 import type { Lang } from "../../src/labels.js";
 import { STRINGS } from "../../src/web/strings.js";
+import { Hero } from "./Hero";
 
 interface Props {
   onPick: (lang: Lang) => void;
@@ -9,6 +10,7 @@ interface Props {
 export function LanguagePick({ onPick }: Props) {
   return (
     <section className="pick" aria-labelledby="pick-title">
+      <Hero />
       <h1 className="page-title" id="pick-title">
         {STRINGS.en.pickTitle}
         <span className="page-title-alt" lang="es">

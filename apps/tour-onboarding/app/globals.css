@@ -313,6 +313,84 @@ textarea {
   margin-block: var(--s-2);
 }
 
+/* ---- first-screen picture: a torn paper frame held with tape, drawn in CSS only ---- */
+
+.hero-art {
+  position: relative;
+  padding: 0 var(--s-1);
+}
+
+.hero-frame {
+  position: relative;
+  padding: 6px;
+  transform: rotate(-0.6deg);
+  filter: drop-shadow(0 6px 10px rgba(29, 38, 35, 0.2));
+}
+
+.hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #efe8d6;
+  clip-path: polygon(0 4px, 6% 1px, 14% 5px, 23% 2px, 33% 5px, 44% 1px, 55% 4px, 66% 1px, 77% 5px, 88% 2px, 100% 4px, calc(100% - 3px) 22%, 100% 40%, calc(100% - 4px) 58%, 100% 76%, calc(100% - 2px) 100%, 91% calc(100% - 4px), 80% calc(100% - 1px), 68% calc(100% - 5px), 56% calc(100% - 2px), 44% calc(100% - 5px), 32% calc(100% - 1px), 20% calc(100% - 4px), 9% calc(100% - 1px), 0 calc(100% - 3px), 3px 78%, 0 58%, 4px 38%, 1px 20%);
+}
+
+.hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 30vh;
+  max-height: 30svh;
+  overflow: hidden;
+  background: var(--line);
+  clip-path: polygon(0 2px, 8% 0, 17% 3px, 28% 1px, 40% 3px, 52% 0, 64% 3px, 76% 1px, 88% 3px, 100% 1px, calc(100% - 2px) 30%, 100% 55%, calc(100% - 2px) 80%, 100% calc(100% - 1px), 90% calc(100% - 3px), 78% 100%, 64% calc(100% - 3px), 50% calc(100% - 1px), 36% calc(100% - 3px), 22% 100%, 10% calc(100% - 2px), 0 calc(100% - 1px), 2px 70%, 0 45%, 2px 22%);
+}
+
+.hero-still,
+.hero-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-tape {
+  position: absolute;
+  width: 56px;
+  height: 20px;
+  background: rgba(226, 238, 232, 0.9);
+  border: 1px solid rgba(14, 90, 74, 0.18);
+  box-shadow: 0 1px 3px rgba(29, 38, 35, 0.25);
+  pointer-events: none;
+}
+
+.hero-tape.tape-a {
+  top: -6px;
+  left: -8px;
+  transform: rotate(-34deg);
+}
+
+.hero-tape.tape-b {
+  bottom: -6px;
+  right: -8px;
+  transform: rotate(-36deg);
+}
+
+@media (min-width: 41rem) {
+  .hero-media {
+    max-height: min(40vh, 22rem);
+    max-height: min(40svh, 22rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}
+
 .segmented {
   display: inline-flex;
   border: 1px solid var(--line-strong);

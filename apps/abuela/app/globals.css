@@ -327,6 +327,90 @@ textarea {
   margin-block: var(--s-2);
 }
 
+/* ---- the illustration on the first screen ----
+   A paper-collage picture in a torn-paper frame with two strips of tape, drawn with CSS only.
+   The still holds the space (16:9) and the silent loop sits on top of it, so nothing shifts.
+   On phones the height is capped so the language buttons stay close to the top. */
+
+.art {
+  --art-in: polygon(0 3px, 6% 0, 13% 3px, 21% 1px, 29% 4px, 37% 1px, 46% 3px, 54% 0, 63% 3px, 71% 1px, 80% 4px, 88% 1px, 95% 3px, 100% 1px, calc(100% - 2px) 12%, 100% 25%, calc(100% - 3px) 38%, calc(100% - 1px) 52%, 100% 66%, calc(100% - 2px) 80%, 100% 92%, calc(100% - 1px) 100%, 94% calc(100% - 3px), 87% 100%, 79% calc(100% - 2px), 70% calc(100% - 4px), 61% calc(100% - 1px), 52% 100%, 43% calc(100% - 3px), 34% calc(100% - 1px), 25% calc(100% - 4px), 16% calc(100% - 1px), 8% calc(100% - 3px), 0 calc(100% - 1px), 2px 88%, 0 74%, 3px 60%, 1px 46%, 0 32%, 2px 18%);
+  --art-out: polygon(0 5px, 5% 1px, 11% 6px, 18% 2px, 26% 6px, 33% 1px, 41% 5px, 49% 0, 58% 5px, 66% 2px, 75% 6px, 83% 1px, 91% 5px, 100% 2px, calc(100% - 4px) 14%, calc(100% - 1px) 28%, calc(100% - 5px) 44%, calc(100% - 2px) 58%, calc(100% - 4px) 74%, calc(100% - 1px) 88%, 100% calc(100% - 4px), 92% calc(100% - 1px), 85% calc(100% - 6px), 76% calc(100% - 2px), 68% calc(100% - 5px), 59% calc(100% - 1px), 48% calc(100% - 6px), 39% calc(100% - 2px), 30% calc(100% - 5px), 21% calc(100% - 1px), 12% calc(100% - 6px), 5% calc(100% - 2px), 0 calc(100% - 5px), 4px 90%, 1px 76%, 5px 60%, 2px 44%, 0 28%, 4px 14%);
+  position: relative;
+  width: 100%;
+  filter: drop-shadow(0 2px 3px rgba(58, 36, 21, 0.22));
+}
+
+.art-paper {
+  padding: 6px;
+  background: var(--surface);
+  clip-path: var(--art-out);
+}
+
+.art-picture {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 30vh;
+  max-height: 30svh;
+  overflow: hidden;
+  background: var(--bg);
+  clip-path: var(--art-in);
+}
+
+.art-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.art::before,
+.art::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 3.25rem;
+  height: 1.1rem;
+  background: rgba(214, 190, 140, 0.7);
+  border-left: 1px dashed rgba(168, 140, 98, 0.6);
+  border-right: 1px dashed rgba(168, 140, 98, 0.6);
+  pointer-events: none;
+}
+
+.art::before {
+  top: -0.35rem;
+  left: 0.5rem;
+  transform: rotate(-33deg);
+}
+
+.art::after {
+  right: 0.5rem;
+  bottom: -0.35rem;
+  transform: rotate(-33deg);
+}
+
+@media (max-height: 640px) {
+  .art-picture {
+    max-height: 22vh;
+    max-height: 22svh;
+  }
+}
+
+@media (min-width: 41rem) {
+  .art-picture {
+    max-height: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-video {
+    display: none;
+  }
+}
+
 .segmented {
   display: inline-flex;
   flex: none;

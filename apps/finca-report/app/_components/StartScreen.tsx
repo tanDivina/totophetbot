@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import type { Lang } from "../../src/labels.js";
 import { isReportableDate, localIsoDate } from "../../src/web/dates.js";
 import { STRINGS } from "../../src/web/strings.js";
+import { Hero } from "./Hero";
 
 interface Props {
   onStart: (lang: Lang, date: string) => void;
@@ -36,6 +37,7 @@ export function StartScreen({ onStart }: Props) {
 
   return (
     <form className="start" onSubmit={submit} aria-labelledby="start-title">
+      <Hero />
       <h1 className="page-title" id="start-title" lang={lang}>
         {t.startTitle}
       </h1>

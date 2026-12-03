@@ -1048,6 +1048,107 @@ main section {
   }
 }
 
+/* ---- first screen picture: a torn paper frame with tape, in the app's own colours ---- */
+
+:root {
+  --paper: #fbf8f0;
+  --art-in: polygon(0 3px, 6% 0, 13% 3px, 21% 1px, 29% 4px, 37% 1px, 46% 3px, 54% 0, 63% 3px, 71% 1px, 80% 4px, 88% 1px, 95% 3px, 100% 1px, calc(100% - 2px) 12%, 100% 25%, calc(100% - 3px) 38%, calc(100% - 1px) 52%, 100% 66%, calc(100% - 2px) 80%, 100% 92%, calc(100% - 1px) 100%, 94% calc(100% - 3px), 87% 100%, 79% calc(100% - 2px), 70% calc(100% - 4px), 61% calc(100% - 1px), 52% 100%, 43% calc(100% - 3px), 34% calc(100% - 1px), 25% calc(100% - 4px), 16% calc(100% - 1px), 8% calc(100% - 3px), 0 calc(100% - 1px), 2px 88%, 0 74%, 3px 60%, 1px 46%, 0 32%, 2px 18%);
+  --art-out: polygon(0 5px, 5% 1px, 11% 6px, 18% 2px, 26% 6px, 33% 1px, 41% 5px, 49% 0, 58% 5px, 66% 2px, 75% 6px, 83% 1px, 91% 5px, 100% 2px, calc(100% - 4px) 14%, calc(100% - 1px) 28%, calc(100% - 5px) 44%, calc(100% - 2px) 58%, calc(100% - 4px) 74%, calc(100% - 1px) 88%, 100% calc(100% - 4px), 92% calc(100% - 1px), 85% calc(100% - 6px), 76% calc(100% - 2px), 68% calc(100% - 5px), 59% calc(100% - 1px), 48% calc(100% - 6px), 39% calc(100% - 2px), 30% calc(100% - 5px), 21% calc(100% - 1px), 12% calc(100% - 6px), 5% calc(100% - 2px), 0 calc(100% - 5px), 4px 90%, 1px 76%, 5px 60%, 2px 44%, 0 28%, 4px 14%);
+}
+
+.hero-art {
+  margin: 0;
+}
+
+.art {
+  position: relative;
+  padding: 6px;
+  transform: rotate(-0.6deg);
+  filter: drop-shadow(0 6px 10px rgba(29, 38, 35, 0.22));
+}
+
+.art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  clip-path: var(--art-out);
+}
+
+/* The height is the width at 16:9, so the box is reserved before the picture loads. On a phone
+   it is capped at 30vh, so the form below stays in view; the picture is cropped, not squeezed. */
+.art-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 30vh;
+  max-height: 30svh;
+  background: var(--neutral-soft);
+  clip-path: var(--art-in);
+  overflow: hidden;
+}
+
+.art-media img,
+.art-media video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 64px;
+  height: 22px;
+  background: linear-gradient(180deg, rgba(239, 230, 247, 0.92), rgba(214, 196, 235, 0.92));
+  box-shadow: 0 2px 4px rgba(29, 38, 35, 0.25);
+  clip-path: polygon(0 12%, 4% 0, 8% 14%, 12% 2%, 16% 12%, 100% 0, 97% 30%, 100% 52%, 96% 78%, 100% 100%, 12% 100%, 8% 88%, 4% 100%, 0 86%, 3% 60%, 0 40%);
+  pointer-events: none;
+}
+
+.tape-a {
+  top: -6px;
+  left: -8px;
+  transform: rotate(-36deg);
+}
+
+.tape-b {
+  bottom: -6px;
+  right: -8px;
+  transform: rotate(-38deg);
+}
+
+@media (min-width: 41rem) {
+  .art-media {
+    max-height: 38vh;
+    max-height: 38svh;
+  }
+
+  .tape {
+    width: 84px;
+    height: 26px;
+  }
+
+  .tape-a {
+    top: -10px;
+    left: -14px;
+  }
+
+  .tape-b {
+    bottom: -10px;
+    right: -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-media video {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { COPY } from "../../src/web/copy.js";
 import type { ReadSourcesInput } from "../../src/web/read-sources.js";
 import type { SourcesState } from "../../src/web/sources.js";
+import { Hero } from "./Hero";
 import { CheckIcon, CrossIcon } from "./Icons";
 
 interface Props {
@@ -36,6 +37,7 @@ export function Sources({ sources, hasSession, busy, onRead, onContinue }: Props
 
   return (
     <>
+      <Hero />
       <h1 className="page-title">{COPY.sourcesTitle}</h1>
       <p className="lead">{COPY.sourcesIntro}</p>
 

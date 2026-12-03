@@ -25,6 +25,7 @@ export const COPY = {
   sourcesTitle: "Start with your sources",
   sourcesIntro:
     "Give me your public GitHub repo and the hackathon rules. I read them first, so I only ask about what is still missing. You can leave either one blank.",
+  heroAlt: "Paper collage of a builder at a laptop late at night, with a paper checklist beside them.",
   repoLabel: "GitHub repo link",
   repoHint: "A public repo, for example https://github.com/owner/repo",
   rulesLabel: "Hackathon rules",
