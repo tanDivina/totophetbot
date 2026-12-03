@@ -1,8 +1,10 @@
 # finca-report
 
-A voice-first interview that turns a farmer's day in the field into a dated field report.
+**App 3 of 4.** A voice-first interview that turns a farmer's day in the field into a dated field report.
 
-This is one of the apps built on the [Tot op het Bot](../../README.md) skeleton. It is a schema, prompts, voice input, export templates and a small web skin. The interview engine is the skeleton's. There is no live link yet.
+Live demo: https://totophetbot-finca.vercel.app
+
+This is one of the apps built on the [Tot op het Bot](../../README.md) skeleton. It is a schema, prompts, voice input, export templates and a small web skin. The interview engine is the skeleton's.
 
 ## What it does
 
@@ -122,6 +124,6 @@ The tests use a scripted fake model and a fake speech recognizer. They need no n
 
 ## Built with Kiro
 
-This app was built with [Kiro](https://kiro.dev), spec first. The requirements, design and task list are in [`.kiro/specs/finca-report`](../../.kiro/specs/finca-report).
+This app was built with [Kiro](https://kiro.dev), spec first. All 7 tasks of the spec are done, and Kiro CLI agents built the whole app, task by task. The requirements, design and task list are in [`.kiro/specs/finca-report`](../../.kiro/specs/finca-report).
 
-Built for Kiroween 2026, Skeleton Crew category. MIT license.
+Built for Kiroween 2026. Categories: Skeleton Crew, and the bonus category Best Kiro Crew App. MIT license.

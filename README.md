@@ -2,20 +2,26 @@
 
 **The bones of every AI interview.**
 
+**Live: https://totophetbot.vercel.app** (landing page, with a link to each of the four apps)
+
 *Tot op het bot* is Dutch for "to the bone": digging into something until you know all of it. And yes, *bot*.
 
 Tot op het Bot is an open-source skeleton for AI interviewers. You give it a schema. It interviews a person until every field is filled, checks each answer, flags gaps and conflicts, shows a summary the person approves, and exports the result. Change the schema and you have a different app.
 
-Built for **Kiroween 2026**, Skeleton Crew category, with [Kiro](https://kiro.dev). MIT license.
+Built for **Kiroween 2026**, with [Kiro](https://kiro.dev). Categories: Skeleton Crew, and the bonus category Best Kiro Crew App. MIT license.
 
 ## Try it
 
+Start at the landing page: https://totophetbot.vercel.app
+
 | App | Who it interviews | What comes out | Live |
 |---|---|---|---|
-| [`apps/devpost-writer`](apps/devpost-writer) | A hackathon builder | A Devpost story and a rules checklist | https://totophetbot-devpost.vercel.app |
-| [`apps/tour-onboarding`](apps/tour-onboarding) | A small tour operator | A booking-ready tour listing | https://totophetbot-tour.vercel.app |
+| App 1 of 4: [`apps/tour-onboarding`](apps/tour-onboarding) | A small tour operator | A booking-ready tour listing | https://totophetbot-tour.vercel.app |
+| App 2 of 4: [`apps/devpost-writer`](apps/devpost-writer) | A hackathon builder | A Devpost story and a rules checklist | https://totophetbot-devpost.vercel.app |
+| App 3 of 4: [`apps/finca-report`](apps/finca-report) | A farmer, after a day in the field | A dated field report, in Spanish or English | https://totophetbot-finca.vercel.app |
+| App 4 of 4: [`apps/abuela`](apps/abuela) | A grandparent or relative | A family recipe card and its story | https://totophetbot-abuela.vercel.app |
 
-Both are text apps. Both run the same skeleton. Neither stores answers on a server.
+All four run the same skeleton. None stores answers on a server.
 
 ## The idea
 
@@ -47,7 +53,16 @@ Then the person stays in control:
 
 ## The apps
 
-### devpost-writer
+### App 1 of 4: tour-onboarding
+
+[`apps/tour-onboarding`](apps/tour-onboarding). Live: https://totophetbot-tour.vercel.app
+
+A bilingual (English and Spanish) interview on a phone-sized screen. It turns a small tour operator's answers into a listing, with several tours per operator.
+
+- Exports, all built by code: JSON, Markdown, WhatsApp text and schema.org JSON-LD (`TouristTrip`).
+- Its [README](apps/tour-onboarding/README.md) lists exactly what was written for the app and shows the reuse proof: a test runs the skeleton's own command line interview on its schema with no web skin.
+
+### App 2 of 4: devpost-writer
 
 [`apps/devpost-writer`](apps/devpost-writer). Live: https://totophetbot-devpost.vercel.app
 
@@ -57,35 +72,27 @@ It first reads two sources: a public GitHub repo (README, license, file list, ma
 - After approval, a story draft. A claim check flags any number, URL or product name in the draft that is not in the approved record. The person sees the flags before export.
 - Exports: Devpost-ordered Markdown, the checklist as Markdown, and the approved record as JSON.
 
-### tour-onboarding
+### App 3 of 4: finca-report
 
-[`apps/tour-onboarding`](apps/tour-onboarding). Live: https://totophetbot-tour.vercel.app
+[`apps/finca-report`](apps/finca-report). Live: https://totophetbot-finca.vercel.app
 
-A bilingual (English and Spanish) interview on a phone-sized screen. It turns a small tour operator's answers into a listing, with several tours per operator.
-
-- Exports, all built by code: JSON, Markdown, WhatsApp text and schema.org JSON-LD (`TouristTrip`).
-- Its [README](apps/tour-onboarding/README.md) lists exactly what was written for the app and shows the reuse proof: a test runs the skeleton's own command line interview on its schema with no web skin.
-
-### finca-report
-
-[`apps/finca-report`](apps/finca-report). A Spanish voice field report: a farmer answers by voice or typing after a day in the field and gets a dated report, a WhatsApp text, Markdown and JSON. Built task by task by Kiro CLI agents. Runs locally; no live link yet.
-
-What exists today, all with tests:
+A Spanish voice field report: a farmer answers by voice or typing after a day in the field and gets a dated report, a WhatsApp text, Markdown and JSON. All 7 spec tasks are done, and the whole app was built task by task by Kiro CLI agents. It is a Next.js app with voice input.
 
 - `schema.json`, with Spanish and English hints on every field. The schema checks that a worker's hours are above 0 and at most 14, that a harvest or input amount always comes with a unit (and the other way round), and that the report date is a real date. Worker names are marked sensitive.
 - Spanish and English prompts and labels. The prompts tell the model to read "ayer" as a full date, never to store a future date, and to use the plots already named. Those last two are prompt rules, not schema rules.
-- Voice input logic. It tries `es-PA`, then `es-419`, then `es`, and falls back to typing. The transcript can be edited before it is sent. It is tested with a fake speech recognizer.
+- Voice input. It tries `es-PA`, then `es-419`, then `es`, and falls back to typing. The transcript can be edited before it is sent. The logic is tested with a fake speech recognizer.
 - Exports built by code from the approved record: JSON, Markdown and WhatsApp text, with the report date in the file name.
+- A fictional sample farm, in two sample interviews.
 
-Not built yet: the mobile web app with the microphone button, and the sample farm.
+### App 4 of 4: abuela
 
-### abuela
+[`apps/abuela`](apps/abuela). Live: https://totophetbot-abuela.vercel.app
 
-[`apps/abuela`](apps/abuela). A bilingual (English and Spanish) interview of a grandparent or relative about one family recipe and the story behind it. It keeps the person's own words for amounts ("un puñito"), proposes a concrete value when an amount is vague, and lets the person confirm it. Built in the Kiro IDE. Runs locally; no live link yet.
+A bilingual (English and Spanish) interview of a grandparent or relative about one family recipe and the story behind it. It keeps the person's own words for amounts ("un puñito"), proposes a concrete value when an amount is vague, and lets the person confirm it. The core (spec tasks 1 to 8) was built in the Kiro IDE. The web skin (spec tasks 9.1 and 9.2) was written afterwards by a Kiro CLI agent.
 
 - A recipe card as Markdown and the approved record as JSON, both built by code after approval.
-- No engine code: a test scans its imports and checks that `skeleton/` is unchanged.
-- The optional web skin is not built yet.
+- No engine code: a test scans its imports and checks that `skeleton/` was not changed for this app.
+- Testing the live app found two crashes in the skeleton's `extract()`, one on a model skip and one on an invalid value, both for an array item the session did not hold yet. Kiro CLI agents fixed both, with regression tests.
 
 ### Kiro Crew version
 

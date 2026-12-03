@@ -1,14 +1,14 @@
 # abuela
 
-Abuela interviews a grandparent or relative, in English or Spanish, about one family recipe and the story behind it. It keeps the person's own words for amounts ("un puñito"), proposes a concrete value when an amount is vague, and lets the person confirm it. A printable recipe card is then built by code from the approved answers.
+**App 4 of 4.** Abuela interviews a grandparent or relative, in English or Spanish, about one family recipe and the story behind it. It keeps the person's own words for amounts ("un puñito"), proposes a concrete value when an amount is vague, and lets the person confirm it. A printable recipe card is then built by code from the approved answers.
 
-Live demo: TO ADD
+Live demo: https://totophetbot-abuela.vercel.app
 
-It is built on `skeleton/` and uses only its public exports.
+It is built on `skeleton/` and uses only its public exports. The core (spec tasks 1 to 8) was built in the Kiro IDE. The web skin (spec tasks 9.1 and 9.2) was written afterwards by a Kiro CLI agent.
 
 ## No engine code in `skeleton/`
 
-No engine code was added to `skeleton/`. This app adds a schema, prompts, labels, start and extraction wiring, exporters, a web skin, samples and tests. Nothing under `skeleton/` was created or edited for it.
+No engine code was added to `skeleton/`. This app adds a schema, prompts, labels, start and extraction wiring, exporters, a web skin, samples and tests. Nothing under `skeleton/` was created or edited to build the app. The only later changes to `skeleton/` are the two bug fixes in `extract()` described under "Bugs found by testing the live app" below.
 
 ## Files and directories written for this app
 
@@ -104,8 +104,18 @@ To deploy on Vercel, make a project for `apps/abuela` the same way as for the to
 ## Reuse proof
 
 - Every import of skeleton code uses the package name `@totophetbot/skeleton`. No file in `src/`, `app/` or `test/` imports from a path inside `skeleton/`.
-- To check that `skeleton/` is unchanged, run `git diff --name-only <commit before the abuela work> -- skeleton/` from the repository root. The output is empty. Untracked files are checked with `git status --short skeleton/`, which is also empty.
+- To see what changed in `skeleton/` since the abuela work began, run `git diff --name-only <commit before the abuela work> -- skeleton/` from the repository root. Only the two `extract()` bug fixes should show up, and no file that was added for abuela.
 
 ## Tests
 
 Run `npm test` in this directory. Every test uses the Fake_Provider and needs no network. To check the types, run `npm run typecheck`.
+
+## Bugs found by testing the live app
+
+Testing the live app found two crashes in the skeleton's `extract()`. One happened when the model skipped a field, the other when the model proposed an invalid value, both for an array item (an ingredient) that the session did not hold yet. The unit tests had not covered either case. Kiro CLI agents fixed both in `skeleton/`, with regression tests (commit `057aa47` and the one after it). These fixes belong to the skeleton and help every app. They are not abuela engine code.
+
+## Built with Kiro
+
+The requirements, design and task list are in [`.kiro/specs/abuela`](../../.kiro/specs/abuela). Spec tasks 1 to 8 (the core) were built in the Kiro IDE. Spec tasks 9.1 and 9.2 (the web skin) were written by a Kiro CLI agent. See [docs/kiro-usage.md](../../docs/kiro-usage.md).
+
+Built for Kiroween 2026. Categories: Skeleton Crew, and the bonus category Best Kiro Crew App. MIT license.

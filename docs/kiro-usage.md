@@ -1,8 +1,10 @@
 # How we used Kiro
 
-Tot op het Bot is a skeleton for AI interviewers, plus two apps that use it (devpost-writer and tour-onboarding). A separate Kiro Crew app, in its own repo, runs the same interviews inside Crew chat. Almost all of the code was written by Kiro agents. This page says which Kiro tools did what, and where a human or another tool had to step in.
+Tot op het Bot is a skeleton for AI interviewers, plus four apps that use it: tour-onboarding, devpost-writer, finca-report and abuela. All four are live (landing page: https://totophetbot.vercel.app). A separate Kiro Crew app, in its own repo, runs the same interviews inside Crew chat. Almost all of the code was written by Kiro agents. This page says which Kiro tools did what, and where a human or another tool had to step in.
 
-We built with two Kiro surfaces, the Kiro CLI and Kiro Crew, and shipped a third piece on Kiro Crew as a platform: a Crew app. They did different jobs, and the differences are the useful part.
+The project has 1,503 tests, all passing: skeleton 400, tour-onboarding 181, devpost-writer 400, finca-report 257, abuela 173 and the Crew app 92. 22 test files use fast-check for property-based tests.
+
+We built with three Kiro surfaces, the Kiro CLI, Kiro Crew and the Kiro IDE, and shipped a fourth piece on Kiro Crew as a platform: a Crew app. They did different jobs, and the differences are the useful part.
 
 ## Spec-driven development
 
@@ -13,10 +15,11 @@ Every piece of work started as a spec in `.kiro/specs/`. Each spec has `requirem
 | `skeleton-core` | The engine: schema, session state machine, planner, extractor, summary, export, providers, CLI, hooks | 7 of 7 |
 | `devpost-writer` | GitHub and rules readers, checklist, story draft with claim check, export, web app | 8 of 8 |
 | `tour-onboarding` | EN/ES prompts, four exports, mobile web app | 6 of 6 |
-| `finca-report` | Spanish field report with voice input (spec, schema, prompts, voice logic, exports; app screens not built) | 5 of 7 |
+| `finca-report` | Spanish field report with voice input (spec, schema, prompts, voice logic, exports, web app) | 7 of 7 |
+| `abuela` | Family recipe interview: core (tasks 1 to 8) in the Kiro IDE, web skin (tasks 9.1 and 9.2) by a Kiro CLI agent | All done |
 | `crew-app` (in the Crew app repo) | Library, MCP server, backend, dashboard page, agent | 4 of 4 |
 
-Both apps are live, with samples and READMEs. finca-report is outside the December 4 scope, as `product.md` says, and was built on after the two main apps were done.
+All four apps are live, with samples and READMEs. finca-report and abuela are the two stretch apps in `product.md`, and both were built on after the two main apps were done.
 
 The format is the same everywhere. Requirements are user stories with `WHEN ... THEN ... SHALL` lines, numbered so they can be cited. The design cites them as `R4.3`. Tasks cite them too. Tests then carry the number in their title, for example `any change to an approved session invalidates the approval (R2.3)` and `a cross-field rule failure is flagged on maxGroup and clears when the answer is fixed (R3.4)`. You can follow one requirement from the sentence to the test.
 
@@ -68,7 +71,7 @@ The hooks came from task 7 of `skeleton-core`, in the `979c9fb` batch. We kept n
 
 ## Kiro CLI, Kiro Crew Task Runner and Kiro IDE
 
-**Kiro IDE.** Installed on November 10 but unused until December 2. The steering and the first spec were drafted outside Kiro (see the disclosure). On December 2 the IDE built the third app, [`apps/abuela`](../apps/abuela), from start to finish, so we could compare it with the other two surfaces. The hook files in `.kiro/hooks/` are in the IDE's hook format, so they fire for anyone who opens the repo in the IDE.
+**Kiro IDE.** Installed on November 10 but unused until December 2. The steering and the first spec were drafted outside Kiro (see the disclosure). On December 2 the IDE built the core of the fourth app, [`apps/abuela`](../apps/abuela) (spec tasks 1 to 8), so we could compare it with the other two surfaces. The hook files in `.kiro/hooks/` are in the IDE's hook format, so they fire for anyone who opens the repo in the IDE.
 
 How the abuela session went (`.kiro/specs/abuela/`, commit `23106af`):
 
@@ -78,6 +81,8 @@ How the abuela session went (`.kiro/specs/abuela/`, commit `23106af`):
 - **Design (223 lines).** It ended with a list of decisions to check: amounts stored as text, the person's original words set once and never overwritten, vague amounts handled by the skeleton's normal loop, both exports behind `requireApproved`, one property test. Every import was a public export of `@totophetbot/skeleton`. Approved as is.
 - **Tasks (10).** Kiro added a task the prompt had not listed (language choice and provider wiring, for requirement 1). The tasks ran one by one in the IDE: 45 tests in 8 files, one fast-check property recorded with its PBT status, and the reuse test passing. Nothing under `skeleton/` changed.
 - **What review caught.** All tests passed, but a type check found two errors that vitest hides. One test imported `ExportError` from a module that does not export it, so the value was `undefined` and `toThrow(ExportError)` could never fail. The same test called `buildRecord` with an extra argument. abuela also had no `tsconfig.json`. We sent this back to the IDE, which added it as task 8.1 and fixed it. Since then the typecheck is clean.
+
+The web skin came afterwards. The IDE built the core (spec tasks 1 to 8), and a Kiro CLI agent wrote the skin (tasks 9.1 and 9.2) from the tour app's pattern, pointed at abuela's schema, prompts and exporters. The app then went live at https://totophetbot-abuela.vercel.app. Testing the live app found two crashes in the skeleton's `extract()` that the unit tests had missed. One was a model skip and one an invalid value, both for an array item (an ingredient) that the session did not hold yet. Kiro CLI agents fixed both in `skeleton/` with regression tests (`057aa47` and the commit after it). Every app gets the fixes. The abuela suite now has 173 tests and the skeleton 400.
 
 **Kiro CLI.** The main builder. Agents ran as `kiro-cli chat --no-interactive` with the model `claude-sonnet-5.5`, and tools limited to reading and writing files. Up to five ran at the same time, each on one spec task with a list of allowed paths. They had no shell. So a reviewer ran the tests, the typecheck and `next build` between tasks, then committed. Commits from this work say Kiro in the message, such as `Kiro CLI batch: ...`.
 
@@ -151,7 +156,7 @@ Apps:
 - devpost-writer checklist: a requirement is `met` only if its evidence exists in the confirmed record or the repo facts. A proposed, skipped, empty or conflicting value is never evidence. A manual rule is never `met` or `missing`.
 - devpost-writer claim check: a number or URL taken from the record or the sources is never flagged, and a number found in neither is always flagged.
 - devpost-writer export: section order stays in Devpost's order for any valid record.
-- Both web apps: the browser SHA-256 gives the same hex as Node for any string.
+- The tour-onboarding and devpost-writer web apps: the browser SHA-256 gives the same hex as Node for any string.
 
 ## What Kiro was best at, and where it needed help
 
@@ -178,4 +183,4 @@ In the git log, commits that say Kiro or `step N` are agent work. The merges of 
 
 At runtime the apps call Claude through one `ModelProvider` interface: the Anthropic API (default model Claude Opus 5.5) or Amazon Bedrock, picked with `MODEL_PROVIDER`. That is a product choice, separate from the tools used to build it.
 
-Live apps: https://totophetbot-tour.vercel.app and https://totophetbot-devpost.vercel.app
+Live apps: https://totophetbot.vercel.app (landing page), https://totophetbot-tour.vercel.app (App 1 of 4), https://totophetbot-devpost.vercel.app (App 2 of 4), https://totophetbot-finca.vercel.app (App 3 of 4) and https://totophetbot-abuela.vercel.app (App 4 of 4).
