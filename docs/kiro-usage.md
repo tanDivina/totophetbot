@@ -2,7 +2,7 @@
 
 Tot op het Bot is a skeleton for AI interviewers, plus four apps that use it: tour-onboarding, devpost-writer, finca-report and abuela. All four are live (landing page: https://totophetbot.vercel.app). A separate Kiro Crew app, in its own repo, runs the same interviews inside Crew chat. Almost all of the code was written by Kiro agents. This page says which Kiro tools did what, and where a human or another tool had to step in.
 
-The project has 1,523 tests, all passing: skeleton 420, tour-onboarding 181, devpost-writer 400, finca-report 257, abuela 173 and the Crew app 92. 23 test files use fast-check for property-based tests.
+The project has over 1,500 tests, all passing, across the skeleton, the four web apps and the Crew app. 23 test files use fast-check for property-based tests.
 
 We built with three Kiro surfaces, the Kiro CLI, Kiro Crew and the Kiro IDE, and shipped a fourth piece on Kiro Crew as a platform: a Crew app. They did different jobs, and the differences are the useful part.
 
