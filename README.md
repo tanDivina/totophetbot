@@ -45,7 +45,7 @@ The model reads a reply and proposes values. It never writes to the record. Code
 3. **Value valid.** The value must satisfy that field's rules in the schema, including rules across fields, such as a maximum group size that is not below the minimum.
 4. **Quote found.** The model must copy the exact words the value came from. If those words are not in the reply (or in the supplied document), the value is dropped.
 5. **Source.** A value read from a document, such as a README, never counts on its own. It stays proposed until the person confirms it.
-6. **Conflict.** If the person already confirmed a different value, nothing is overwritten. The interview shows both and asks which one is right.
+6. **Conflict or correction.** A clear correction ("make that 5, my sister is joining") replaces the old value. A different value with no sign of a change overwrites nothing: the interview shows both values and asks which one is right.
 7. **Vague answers.** "Early morning" becomes a concrete proposal with a stated assumption. It stays proposed until the person says yes.
 
 Then the person stays in control:
