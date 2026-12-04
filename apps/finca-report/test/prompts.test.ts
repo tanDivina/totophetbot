@@ -76,6 +76,7 @@ const proposal = (p: {
   quote: string;
   certainty?: "stated" | "inferred";
   assumption?: string;
+  correction?: boolean;
 }) => ({ origin: "reply" as const, certainty: "stated" as const, ...p });
 
 const extraction = (over: Record<string, unknown> = {}) => ({
@@ -430,7 +431,7 @@ describe("a conflicting harvest amount (R4.1)", () => {
     });
 
   it("turns a different second amount into a conflict and asks which one is right", async () => {
-    const reply = "Perdón, fueron 50 kilos";
+    const reply = "Cosechamos 50 kilos";
     const { session: after, result, provider } = await turn(
       harvested("es"),
       reply,
@@ -463,7 +464,7 @@ describe("a conflicting harvest amount (R4.1)", () => {
   it("asks the same question in English", async () => {
     const { session: after } = await turn(
       harvested("en"),
-      "Sorry, it was 50 kilos",
+      "We harvested 50 kilos",
       extraction({ proposals: [proposal({ path: AMOUNT, value: 50, quote: "50 kilos" })] }),
       { asked: [] },
     );
@@ -471,6 +472,26 @@ describe("a conflicting harvest amount (R4.1)", () => {
     expect(question?.text).toBe(
       "You gave me two different answers for the harvest amount: 40 kg and 50 kg. Which one is right?",
     );
+  });
+
+  it("replaces the amount at once when the person explicitly corrects it", async () => {
+    const { session: after, result, provider } = await turn(
+      harvested("es"),
+      "Perdón, fueron 50 kilos, no 40",
+      extraction({
+        proposals: [proposal({ path: AMOUNT, value: 50, quote: "fueron 50 kilos, no 40", correction: true })],
+      }),
+      { asked: [] },
+    );
+    expect(result.rejections).toEqual([]);
+    expect(result.accepted.map((a) => a.outcome)).toEqual(["confirmed"]);
+    expect(after.fields[AMOUNT]).toMatchObject({
+      status: "confirmed",
+      value: 50,
+      source: { quote: "fueron 50 kilos, no 40" },
+    });
+    expect(questionsOf(frameTurn(after, schema, 1)).some((q) => q.kind === "resolve-conflict")).toBe(false);
+    expect(systemOf(provider)).toContain("correction true");
   });
 
   it("changes nothing when the same amount is said again", async () => {

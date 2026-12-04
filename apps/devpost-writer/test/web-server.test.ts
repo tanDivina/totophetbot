@@ -303,6 +303,16 @@ describe("runExtract", () => {
     expect(EXTRACT_FRAMING).toContain("never propose an answer from the rules");
   });
 
+  it("tells the model the start date is YYYY-MM-DD and the links are full URLs", async () => {
+    const provider = new FakeProvider([{ toolInput: extraction() }]);
+    await runExtract({ schema, provider, session: pending(), reply: REPLY });
+    const request = provider.calls[0]?.request as { system: string; messages: { content: string }[] };
+    const message = request.messages[0]?.content ?? "";
+    expect(message).toContain("- /startDate: a date as YYYY-MM-DD");
+    expect(message).toContain("- /demoUrl: a full URL with its scheme");
+    expect(request.system).toContain("convert the person's words to that format");
+  });
+
   it("rejects a value whose quote is not in the reply, so the model cannot invent an answer", async () => {
     const invented = { ...nameProposal, value: "Invented", quote: "Invented" };
     const provider = new FakeProvider([{ toolInput: extraction({ proposals: [invented] }) }]);

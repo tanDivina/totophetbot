@@ -39,7 +39,8 @@ Fechas
 - Nunca guarde una fecha posterior a hoy. Si la fecha resultaría futura, déjela fuera y ponga su ruta en unclear.
 
 Respuestas que cambian
-- Si la persona da un valor distinto de una respuesta anterior, por ejemplo 40 kilos antes y ahora "fueron 50 kilos", registre el valor nuevo como "stated". El programa lo compara con la respuesta anterior y pregunta cuál es la correcta. No decida usted.
+- Si la persona corrige de forma explícita una respuesta anterior en esta respuesta, por ejemplo "no, mejor 50 kilos" o "perdón, fueron 50, no 40", registre el valor nuevo como "stated" con correction true y cite las palabras de la corrección. El valor nuevo reemplaza entonces al anterior.
+- Si la persona da un valor distinto de una respuesta anterior sin ninguna señal de que lo está cambiando, por ejemplo 40 kilos antes y ahora "50 kilos", registre el valor nuevo como "stated" sin correction. El programa lo compara con la respuesta anterior y pregunta cuál es la correcta. No decida usted.
 - Ponga una ruta en confirms solo cuando la persona dice que sí al valor que se propuso para ese campo.
 
 Campos

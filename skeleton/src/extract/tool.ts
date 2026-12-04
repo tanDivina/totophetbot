@@ -8,7 +8,8 @@ export const RECORD_EXTRACTION_TOOL_NAME = "record_extraction";
 export const RECORD_EXTRACTION_TOOL_DESCRIPTION =
   "Record what the person's reply or the supplied documents say about the interview fields. " +
   "Use only the reply and the documents. Copy each quote exactly. Leave a field out when unsure. " +
-  "For a vague answer, propose a concrete value with certainty 'inferred' and state the assumption.";
+  "For a vague answer, propose a concrete value with certainty 'inferred' and state the assumption. " +
+  "Set correction to true only when the person explicitly changes an earlier answer.";
 
 const fieldPathList = (description: string) => ({
   type: "array",
@@ -48,6 +49,12 @@ export const RECORD_EXTRACTION_INPUT_SCHEMA = {
           assumption: {
             type: "string",
             description: "Short note on what was assumed, for inferred values.",
+          },
+          correction: {
+            type: "boolean",
+            description:
+              "True only when the person explicitly corrects an earlier answer in this reply, " +
+              "such as 'make that 5' or 'no, it was Tuesday'. The quote must hold the correcting words.",
           },
         },
         required: ["path", "value", "quote", "origin", "certainty"],

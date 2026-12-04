@@ -39,7 +39,8 @@ Dates
 - Never store a date after today. If the date would be in the future, leave it out and list its path in unclear.
 
 Changed answers
-- If the person gives a value that differs from an earlier answer, for example 40 kilos earlier and now "it was 50 kilos", record the new value as stated. The program compares it with the earlier answer and asks which one is right. Do not decide yourself.
+- If the person explicitly corrects an earlier answer in this reply, for example "no, make that 50 kilos" or "sorry, it was 50, not 40", record the new value as stated with correction true, and quote the correcting words. The new value then replaces the old one.
+- If the person gives a value that differs from an earlier answer with no sign that they are changing it, for example 40 kilos earlier and now "50 kilos", record the new value as stated without correction. The program compares it with the earlier answer and asks which one is right. Do not decide yourself.
 - Put a path in confirms only when the person says yes to the value that was proposed for that field.
 
 Fields

@@ -22,6 +22,7 @@ function isProposal(v: unknown): v is Proposal {
   if (v["certainty"] !== "stated" && v["certainty"] !== "inferred") return false;
   if (v["documentIndex"] !== undefined && !Number.isInteger(v["documentIndex"])) return false;
   if (v["assumption"] !== undefined && typeof v["assumption"] !== "string") return false;
+  if (v["correction"] !== undefined && typeof v["correction"] !== "boolean") return false;
   return true;
 }
 
@@ -91,12 +92,17 @@ export function checkDocumentSource(
   return { ok: true, proposedOnly: true };
 }
 
+/** A stated value from the person's reply that the model marked as an explicit correction. */
+export function isExplicitCorrection(proposal: Proposal): boolean {
+  return proposal.correction === true && proposal.origin === "reply" && proposal.certainty === "stated";
+}
+
 export type ConflictKind = "none" | "unchanged" | "conflict" | "correction";
 
 /**
  * Check 6: compare with a confirmed answer by deep equality (R4.3). An equal value changes
- * nothing. A different value is a conflict, except a reply that replaces a confirmed value
- * flagged invalid: that is a correction.
+ * nothing. A different value is a conflict, except a correction: a reply that replaces a
+ * confirmed value flagged invalid, or a stated reply the model marked as an explicit correction.
  */
 export function checkConflict(
   proposal: Proposal,
@@ -106,6 +112,7 @@ export function checkConflict(
   if (state?.status !== "confirmed") return { ok: true, kind: "none" };
   if (canonicalJson(state.value) === canonicalJson(proposal.value)) return { ok: true, kind: "unchanged" };
   if (proposal.origin === "reply" && Object.hasOwn(invalid, proposal.path)) return { ok: true, kind: "correction" };
+  if (isExplicitCorrection(proposal)) return { ok: true, kind: "correction" };
   return { ok: true, kind: "conflict" };
 }
 

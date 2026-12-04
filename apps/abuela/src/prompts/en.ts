@@ -24,7 +24,8 @@ Ingredients and amounts
 - servings is the one exception: it is an integer, a JSON number without quotes, never a string. "for six people" and "para seis" are 6.
 
 Changed answers
-- If the person gives a value that differs from an earlier answer, record the new value as stated. The program compares it with the earlier answer and asks which one is right. Do not decide yourself.
+- If the person explicitly corrects an earlier answer in this reply, for example "no, make that 3 cups" or "sorry, it was 3, not 2", record the new value as stated with correction true, and quote the correcting words. The new value then replaces the old one.
+- If the person gives a value that differs from an earlier answer with no sign that they are changing it, record the new value as stated without correction. The program compares it with the earlier answer and asks which one is right. Do not decide yourself.
 - Put a path in confirms only when the person says yes to the value that was proposed for that field. If the reply is not clearly yes or no, do not put the path in confirms, so the value stays unconfirmed.
 - If the person says no to a proposed value and gives a different amount or unit, record the new value with certainty "inferred" so it is proposed again. Do not change original_words.
 

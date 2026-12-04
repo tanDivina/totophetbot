@@ -11,12 +11,14 @@ import {
   flagInvalid,
   propose,
   reopen,
+  resolveConflict,
   skip,
   type FieldPath,
   type Session,
   type Source,
 } from "../session/index.js";
-import { checkProposal, isExtraction } from "./checks.js";
+import { isNode, resolvePath } from "../schema/tree.js";
+import { checkProposal, isExplicitCorrection, isExtraction } from "./checks.js";
 import { addProposedItems } from "./items.js";
 import { recordExtractionTool } from "./tool.js";
 import type { AcceptedProposal, ExtractionResult, Proposal, Rejection } from "./types.js";
@@ -44,14 +46,48 @@ const SYSTEM =
   "You read one reply from a person in an interview and any supplied documents. " +
   "Call record_extraction once. Use only the reply and the documents, never outside knowledge. " +
   "Copy each quote exactly. Leave a field out when unsure. " +
-  "For a vague answer, propose a concrete value with certainty 'inferred' and state the assumption.";
+  "For a vague answer, propose a concrete value with certainty 'inferred' and state the assumption. " +
+  "When the person explicitly corrects an earlier answer in this reply, such as 'make that 5, my sister is joining', " +
+  "propose the new value with certainty 'stated' and correction true, and quote the correcting words. " +
+  "A different value with no sign of a change gets no correction flag. " +
+  "When a field has a value format, convert the person's words to that format and keep their own words as the quote. " +
+  "For example 'Saturday December 12, 2026' becomes 2026-12-12 for a date field.";
 
-function buildPrompt(session: Session, reply: string): string {
+/** What a value of each supported JSON Schema `format` looks like, in words the model can follow. */
+const FORMAT_HINTS = new Map<unknown, string>(Object.entries({
+  date: "a date as YYYY-MM-DD, for example 2026-12-12",
+  "date-time": "a date and time with a time zone as YYYY-MM-DDTHH:MM:SSZ or with an offset, for example 2026-12-12T09:30:00-05:00",
+  time: "a time with a time zone as HH:MM:SSZ or with an offset, for example 09:30:00-05:00",
+  email: "an email address, for example name@example.com",
+  uri: "a full URL with its scheme, for example https://example.com/page",
+}));
+
+/**
+ * One line per field (or list of values) whose schema has a `format` the model must follow, so a
+ * date said in words is converted instead of rejected. Field paths and formats only, never values.
+ */
+function formatLines(schema: LoadedSchema, session: Session): string {
+  const root = schema.schema as Record<string, unknown>;
+  const lines: string[] = [];
+  for (const info of schema.fields(session)) {
+    const node = resolvePath(root, info.path)?.node;
+    if (!node) continue;
+    const items = node["items"];
+    const own = FORMAT_HINTS.get(node["format"]);
+    const each = isNode(items) ? FORMAT_HINTS.get(items["format"]) : undefined;
+    if (own) lines.push(`- ${info.path}: ${own}`);
+    else if (each) lines.push(`- ${info.path}: each item is ${each}`);
+  }
+  return lines.length > 0 ? `Value formats:\n${lines.join("\n")}` : "";
+}
+
+function buildPrompt(schema: LoadedSchema, session: Session, reply: string): string {
   const asked = session.turns[session.turns.length - 1]?.asked ?? [];
   const docs = session.documents.map((d, i) => `Document ${i} (${d.name}):\n${d.text}`).join("\n\n");
   return [
     `Language: ${session.language}`,
     `Fields asked this turn: ${asked.join(", ") || "none"}`,
+    formatLines(schema, session),
     docs,
     `Reply:\n${reply}`,
   ]
@@ -85,6 +121,10 @@ function apply(
     const next = answer(session, proposal.path, proposal.value, source);
     if (next === session) return { session, outcome: "unchanged" };
     const now = next.fields[proposal.path];
+    // An explicit correction ("make that 5"): the same conflict, resolved at once to the new value.
+    if (now?.status === "conflict" && isExplicitCorrection(proposal)) {
+      return { session: resolveConflict(next, proposal.path, "incoming"), outcome: "confirmed" };
+    }
     return { session: next, outcome: now?.status === "conflict" ? "conflict" : "confirmed" };
   }
   if (proposal.origin === "reply" && proposal.certainty === "stated") {
@@ -101,7 +141,7 @@ export async function extract(options: ExtractOptions): Promise<ExtractOutcome> 
   const framing = options.systemPrompt?.trim();
   const called = await provider.callTool({
     system: framing ? `${framing}\n\n${SYSTEM}` : SYSTEM,
-    messages: [{ role: "user", content: buildPrompt(original, reply) }],
+    messages: [{ role: "user", content: buildPrompt(schema, original, reply) }],
     tool: recordExtractionTool,
     temperature: 0,
   });

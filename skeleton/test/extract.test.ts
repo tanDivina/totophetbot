@@ -150,6 +150,166 @@ describe("extract", () => {
     expect(result.accepted[0]?.outcome).toBe("conflict");
   });
 
+  describe("explicit corrections", () => {
+    const groupSchema = loadSchema({
+      type: "object",
+      properties: { adults: { type: "integer", minimum: 1 }, day: { type: "string", format: "date" } },
+    });
+    const groupStart = (): Session =>
+      answer(beginTurn(createSession(groupSchema, { language: "en" }), ["/adults"]), "/adults", 4, src("4 adults"));
+    const runGroup = async (session: Session, reply: string, input: unknown) =>
+      extract({ provider: new FakeProvider([{ toolInput: input }]), schema: groupSchema, session, reply });
+
+    it("replaces a confirmed value when the reply is marked as a correction", async () => {
+      const reply = "make that 5, my sister is joining";
+      const { session, result } = await runGroup(
+        groupStart(),
+        reply,
+        extraction({ proposals: [prop({ path: "/adults", value: 5, quote: "make that 5", correction: true })] }),
+      );
+      expect(session.fields["/adults"]).toEqual({
+        status: "confirmed",
+        value: 5,
+        source: { kind: "reply", turn: 0, quote: "make that 5" },
+      });
+      expect(result.accepted[0]?.outcome).toBe("confirmed");
+    });
+
+    it("still makes a conflict for a different value with no correction flag", async () => {
+      const { session, result } = await runGroup(
+        groupStart(),
+        "5 adults",
+        extraction({ proposals: [prop({ path: "/adults", value: 5, quote: "5 adults" })] }),
+      );
+      expect(session.fields["/adults"]?.status).toBe("conflict");
+      expect(result.accepted[0]?.outcome).toBe("conflict");
+    });
+
+    it("keeps the conflict for an inferred or document correction", async () => {
+      const inferred = await runGroup(
+        groupStart(),
+        "maybe 5 then",
+        extraction({
+          proposals: [
+            prop({ path: "/adults", value: 5, quote: "maybe 5", certainty: "inferred", assumption: "5", correction: true }),
+          ],
+        }),
+      );
+      expect(inferred.session.fields["/adults"]?.status).toBe("conflict");
+    });
+
+    it("keeps every other check for a correction", async () => {
+      const start = groupStart();
+      const notQuoted = await runGroup(
+        start,
+        "make that 5",
+        extraction({ proposals: [prop({ path: "/adults", value: 5, quote: "make that 6", correction: true })] }),
+      );
+      expect(notQuoted.result.rejections.map((r) => r.reason)).toEqual(["quote-not-found"]);
+      expect(notQuoted.session).toBe(start);
+
+      const invalid = await runGroup(
+        start,
+        "make that 0",
+        extraction({ proposals: [prop({ path: "/adults", value: 0, quote: "make that 0", correction: true })] }),
+      );
+      expect(invalid.result.rejections.map((r) => r.reason)).toEqual(["invalid-value"]);
+      expect(invalid.session.fields["/adults"]).toMatchObject({ status: "confirmed", value: 4 });
+
+      const unknown = await runGroup(
+        start,
+        "make that 5",
+        extraction({ proposals: [prop({ path: "/children", value: 5, quote: "make that 5", correction: true })] }),
+      );
+      expect(unknown.result.rejections.map((r) => r.reason)).toEqual(["unknown-path"]);
+    });
+
+    it("leaves an equal corrected value unchanged", async () => {
+      const start = groupStart();
+      const { session, result } = await runGroup(
+        start,
+        "no wait, 4 is right",
+        extraction({ proposals: [prop({ path: "/adults", value: 4, quote: "4 is right", correction: true })] }),
+      );
+      expect(session).toBe(start);
+      expect(result.accepted[0]?.outcome).toBe("unchanged");
+    });
+
+    it("drops the whole output when correction is not a boolean", async () => {
+      const start = groupStart();
+      const { session, result } = await runGroup(
+        start,
+        "make that 5",
+        extraction({ proposals: [{ ...prop({ path: "/adults", value: 5, quote: "make that 5" }), correction: "yes" }] }),
+      );
+      expect(result.malformed).toBe(true);
+      expect(session).toBe(start);
+    });
+
+    it("tells the model about corrections and offers the flag in the tool schema", async () => {
+      const provider = new FakeProvider([{ toolInput: extraction() }]);
+      await extract({ provider, schema: groupSchema, session: groupStart(), reply: "hi" });
+      const request = provider.calls[0]?.request as { system: string; tool: { inputSchema: unknown } };
+      expect(request.system).toContain("correction true");
+      expect(JSON.stringify(request.tool.inputSchema)).toContain('"correction":{"type":"boolean"');
+    });
+  });
+
+  describe("value formats", () => {
+    const formatSchema = loadSchema({
+      type: "object",
+      properties: {
+        day: { type: "string", format: "date" },
+        email: { type: "string", format: "email" },
+        links: { type: "array", items: { type: "string", format: "uri" } },
+        note: { type: "string" },
+      },
+    });
+    const start = (): Session => beginTurn(createSession(formatSchema, { language: "en" }), ["/day"]);
+
+    it("lists the expected format of each formatted field in the prompt", async () => {
+      const provider = new FakeProvider([{ toolInput: extraction() }]);
+      await extract({ provider, schema: formatSchema, session: start(), reply: "Saturday December 12, 2026" });
+      const request = provider.calls[0]?.request as { system: string; messages: { content: string }[] };
+      const message = request.messages[0]?.content ?? "";
+      expect(message).toContain("Value formats:");
+      expect(message).toContain("- /day: a date as YYYY-MM-DD");
+      expect(message).toContain("- /email: an email address");
+      expect(message).toContain("- /links: each item is a full URL");
+      expect(message).not.toContain("/note:");
+      expect(request.system).toContain("convert the person's words to that format and keep their own words as the quote");
+    });
+
+    it("leaves the format list out when no field has a format", async () => {
+      const provider = new FakeProvider([{ toolInput: extraction() }]);
+      const plain = loadSchema({ type: "object", properties: { note: { type: "string" } } });
+      await extract({ provider, schema: plain, session: beginTurn(createSession(plain, { language: "en" }), []), reply: "hi" });
+      const request = provider.calls[0]?.request as { messages: { content: string }[] };
+      expect(request.messages[0]?.content).not.toContain("Value formats:");
+    });
+
+    it("accepts a converted date quoted in the person's words, and still rejects the raw words", async () => {
+      const reply = "Saturday December 12, 2026";
+      const ok = await extract({
+        provider: new FakeProvider([
+          { toolInput: extraction({ proposals: [prop({ path: "/day", value: "2026-12-12", quote: reply })] }) },
+        ]),
+        schema: formatSchema,
+        session: start(),
+        reply,
+      });
+      expect(ok.session.fields["/day"]).toMatchObject({ status: "confirmed", value: "2026-12-12" });
+
+      const raw = await extract({
+        provider: new FakeProvider([{ toolInput: extraction({ proposals: [prop({ path: "/day", value: reply, quote: reply })] }) }]),
+        schema: formatSchema,
+        session: start(),
+        reply,
+      });
+      expect(raw.result.rejections.map((r) => r.reason)).toEqual(["invalid-value"]);
+    });
+  });
+
   it("leaves an equal value unchanged", async () => {
     const start = answer(base(), "/name", "Casa del Sol", src("Casa del Sol"));
     const { session, result } = await run(

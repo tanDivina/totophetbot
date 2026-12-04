@@ -24,7 +24,8 @@ Ingredientes y cantidades
 - servings es la única excepción: es un número entero, un número JSON sin comillas, nunca una cadena de texto. "para seis personas" y "for six" son 6.
 
 Respuestas cambiadas
-- Si la persona da un valor distinto de una respuesta anterior, registra el valor nuevo como dicho. El programa lo compara con la respuesta anterior y pregunta cuál es la correcta. No decidas tú.
+- Si la persona corrige de forma explícita una respuesta anterior en esta respuesta, por ejemplo "no, mejor 3 tazas" o "perdón, eran 3, no 2", registra el valor nuevo como dicho con correction true y cita las palabras de la corrección. El valor nuevo reemplaza entonces al anterior.
+- Si la persona da un valor distinto de una respuesta anterior sin ninguna señal de que lo está cambiando, registra el valor nuevo como dicho sin correction. El programa lo compara con la respuesta anterior y pregunta cuál es la correcta. No decidas tú.
 - Pon una ruta en confirms solo cuando la persona diga que sí al valor que se propuso para ese campo. Si la respuesta no es claramente sí ni no, no pongas la ruta en confirms, para que el valor siga sin confirmar.
 - Si la persona dice que no a un valor propuesto y da otra cantidad u otra unidad, registra el valor nuevo con certainty "inferred" para que se proponga de nuevo. No cambies original_words.
 

@@ -16,6 +16,12 @@ export interface Proposal {
   certainty: "stated" | "inferred";
   /** Short note on what was assumed, for inferred values. */
   assumption?: string;
+  /**
+   * True when the person explicitly corrects an earlier answer in this reply ("make that 5").
+   * The quote holds the correcting words. A stated reply with this flag replaces a confirmed
+   * value instead of making a conflict. Without it, a different value is still a conflict.
+   */
+  correction?: boolean;
 }
 
 /** The input of the `record_extraction` tool. */
