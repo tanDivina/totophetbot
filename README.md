@@ -2,7 +2,9 @@
 
 **The bones of every AI interview.**
 
-**Live: https://totophetbot.vercel.app** (landing page, with a link to each of the four apps)
+**Live: https://totophetbot.vercel.app** (landing page, with a link to each of the four web apps)
+
+**Demo video (2:58): https://youtu.be/OoK10rl1yUo**
 
 *Tot op het bot* is Dutch for "to the bone": digging into something until you know all of it. And yes, *bot*.
 
@@ -16,12 +18,15 @@ Start at the landing page: https://totophetbot.vercel.app
 
 | App | Who it interviews | What comes out | Live |
 |---|---|---|---|
-| App 1 of 4: [`apps/tour-onboarding`](apps/tour-onboarding) | A small tour operator | A booking-ready tour listing | https://totophetbot-tour.vercel.app |
-| App 2 of 4: [`apps/devpost-writer`](apps/devpost-writer) | A hackathon builder | A Devpost story and a rules checklist | https://totophetbot-devpost.vercel.app |
-| App 3 of 4: [`apps/finca-report`](apps/finca-report) | A farmer, after a day in the field | A dated field report, in Spanish or English | https://totophetbot-finca.vercel.app |
-| App 4 of 4: [`apps/abuela`](apps/abuela) | A grandparent or relative | A family recipe card and its story | https://totophetbot-abuela.vercel.app |
+| App 1 of 5: [`apps/tour-onboarding`](apps/tour-onboarding) | A small tour operator | A booking-ready tour listing | https://totophetbot-tour.vercel.app |
+| App 2 of 5: [`apps/devpost-writer`](apps/devpost-writer) | A hackathon builder | A Devpost story and a rules checklist | https://totophetbot-devpost.vercel.app |
+| App 3 of 5: [`apps/finca-report`](apps/finca-report) | A farmer, after a day in the field | A dated field report, in Spanish or English | https://totophetbot-finca.vercel.app |
+| App 4 of 5: [`apps/abuela`](apps/abuela) | A grandparent or relative | A family recipe card and its story | https://totophetbot-abuela.vercel.app |
+| App 5 of 5: [totophetbot-crew-app](https://github.com/tanDivina/totophetbot-crew-app) (own repo) | Anyone, in Kiro Crew chat | The same checked record, approved on the Crew dashboard | Installs into Kiro Crew |
 
-All four run the same skeleton. None stores answers on a server.
+All five run the same skeleton. The four web apps store no answers on a server; the Crew app keeps sessions as local files.
+
+![One skeleton, five apps](docs/img/five-apps.jpg)
 
 ## The idea
 
@@ -51,9 +56,11 @@ Then the person stays in control:
 - Exports come only from an approved, unchanged record. If anything changed after approval, or nothing was approved, the export is refused.
 - Nothing invented: a field is filled only from what the person said or from a source the app was given. Otherwise it stays empty and becomes a question.
 
+![The model proposes, code checks, the person approves](docs/img/rule.jpg)
+
 ## The apps
 
-### App 1 of 4: tour-onboarding
+### App 1 of 5: tour-onboarding
 
 [`apps/tour-onboarding`](apps/tour-onboarding). Live: https://totophetbot-tour.vercel.app
 
@@ -62,7 +69,9 @@ A bilingual (English and Spanish) interview on a phone-sized screen. It turns a 
 - Exports, all built by code: JSON, Markdown, WhatsApp text and schema.org JSON-LD (`TouristTrip`).
 - Its [README](apps/tour-onboarding/README.md) lists exactly what was written for the app and shows the reuse proof: a test runs the skeleton's own command line interview on its schema with no web skin.
 
-### App 2 of 4: devpost-writer
+![The JSON-LD export, built by code](docs/img/jsonld-export.jpg)
+
+### App 2 of 5: devpost-writer
 
 [`apps/devpost-writer`](apps/devpost-writer). Live: https://totophetbot-devpost.vercel.app
 
@@ -72,7 +81,7 @@ It first reads two sources: a public GitHub repo (README, license, file list, ma
 - After approval, a story draft. A claim check flags any number, URL or product name in the draft that is not in the approved record. The person sees the flags before export.
 - Exports: Devpost-ordered Markdown, the checklist as Markdown, and the approved record as JSON.
 
-### App 3 of 4: finca-report
+### App 3 of 5: finca-report
 
 [`apps/finca-report`](apps/finca-report). Live: https://totophetbot-finca.vercel.app
 
@@ -84,7 +93,7 @@ A Spanish voice field report: a farmer answers by voice or typing after a day in
 - Exports built by code from the approved record: JSON, Markdown and WhatsApp text, with the report date in the file name.
 - A fictional sample farm, in two sample interviews.
 
-### App 4 of 4: abuela
+### App 4 of 5: abuela
 
 [`apps/abuela`](apps/abuela). Live: https://totophetbot-abuela.vercel.app
 
@@ -94,9 +103,11 @@ A bilingual (English and Spanish) interview of a grandparent or relative about o
 - No engine code: a test scans its imports and checks that `skeleton/` was not changed for this app.
 - Testing the live app found two crashes in the skeleton's `extract()`, one on a model skip and one on an invalid value, both for an array item the session did not hold yet. Kiro CLI agents fixed both, with regression tests.
 
-### Kiro Crew version
+### App 5 of 5: the Kiro Crew app
 
-A separate repo, [totophetbot-crew-app](https://github.com/tanDivina/totophetbot-crew-app), runs the same skeleton inside Kiro Crew chat. Same schema in, same checked interview out, in a different place.
+A separate repo, [totophetbot-crew-app](https://github.com/tanDivina/totophetbot-crew-app), runs the same skeleton inside Kiro Crew chat. Same schema in, same checked interview out, in a different place. A custom interviewer agent gets its own MCP server with eleven `interview_*` tools and no approve tool: only the person approves, on the Interviews page.
+
+![The Crew app](docs/img/crew-app.jpg)
 
 ## How a new app is made
 
@@ -198,6 +209,10 @@ This runs the tests of the skeleton and of every app. They use the scripted fake
 ## Built with Kiro
 
 The whole project was built spec first with [Kiro](https://kiro.dev): steering files, specs for each part, and agent hooks. See [docs/kiro-usage.md](docs/kiro-usage.md) for how each Kiro feature was used.
+
+![Three Kiro tools at once](docs/img/kiro-tools.jpg)
+
+![One requirement, from the sentence to the test](docs/img/requirement-to-test.jpg)
 
 ## License
 

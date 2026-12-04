@@ -183,4 +183,4 @@ In the git log, commits that say Kiro or `step N` are agent work. The merges of 
 
 At runtime the apps call Claude through one `ModelProvider` interface: the Anthropic API (default model Claude Opus 5.5) or Amazon Bedrock, picked with `MODEL_PROVIDER`. That is a product choice, separate from the tools used to build it.
 
-Live apps: https://totophetbot.vercel.app (landing page), https://totophetbot-tour.vercel.app (App 1 of 4), https://totophetbot-devpost.vercel.app (App 2 of 4), https://totophetbot-finca.vercel.app (App 3 of 4) and https://totophetbot-abuela.vercel.app (App 4 of 4).
+Live apps: https://totophetbot.vercel.app (landing page), https://totophetbot-tour.vercel.app (App 1 of 5), https://totophetbot-devpost.vercel.app (App 2 of 5), https://totophetbot-finca.vercel.app (App 3 of 5) and https://totophetbot-abuela.vercel.app (App 4 of 5). App 5 of 5 is the Kiro Crew app: https://github.com/tanDivina/totophetbot-crew-app. Demo video: https://youtu.be/OoK10rl1yUo

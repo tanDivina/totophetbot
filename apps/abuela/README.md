@@ -1,6 +1,6 @@
 # abuela
 
-**App 4 of 4.** Abuela interviews a grandparent or relative, in English or Spanish, about one family recipe and the story behind it. It keeps the person's own words for amounts ("un puñito"), proposes a concrete value when an amount is vague, and lets the person confirm it. A printable recipe card is then built by code from the approved answers.
+**App 4 of 5.** Abuela interviews a grandparent or relative, in English or Spanish, about one family recipe and the story behind it. It keeps the person's own words for amounts ("un puñito"), proposes a concrete value when an amount is vague, and lets the person confirm it. A printable recipe card is then built by code from the approved answers.
 
 Live demo: https://totophetbot-abuela.vercel.app
 
