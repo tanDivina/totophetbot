@@ -17,17 +17,20 @@ Normalized forms (store these whatever language the reply was in)
 - days: lowercase English weekday names, such as "monday". "every day" and "todos los días" mean all seven days.
 - startTimes: 24-hour "HH:MM" strings. "6:30 de la mañana" and "6:30 am" are "06:30". "2 pm" is "14:00".
 - durationMinutes: whole minutes. "3 hours" and "tres horas" are 180.
+- Approximate wording is a normal answer, not a vague one. "About three hours" is 180 and "around 5:30" is "05:30" (or "17:30" when the person means the afternoon). Record these as stated and quote the person's words.
 - pricePerPerson: a number only. currency: a three-letter capital code. "dólares" and "US dollars" are "USD", "euros" are "EUR".
+- A price written with "$" and no other currency named is in US dollars. "$35 per person" is pricePerPerson 35 and currency "USD", both stated with the quote "$35". Do not ask which currency.
 - minGroup and maxGroup: whole numbers. "ocho personas" is 8.
 - languagesSpoken: language names in English, such as "Spanish" and "English".
 - Text fields (name, description, meeting place, directions, policies, children's rules, fitness notes) and lists of items (pickup, included, not included, what to bring, payment methods) keep the person's own words. Do not translate them.
 
 Vague answers
-- When the person gives no exact value, propose a concrete one with certainty "inferred" and say what you assumed in one short sentence. The person will confirm it, so never present it as stated.
+- An answer is vague only when it shows doubt or a range, such as "2 or 3 hours", "I think", "maybe" or "más o menos entre 8 y 9". Approximate wording such as "about", "around" or "unas" is not vague.
+- When the answer is vague, propose a concrete one with certainty "inferred" and say what you assumed in one short sentence. The person will confirm it, so never present it as stated.
 - Time of day: "early morning" is "06:00", "morning" is "09:00", "midday" is "12:00", "afternoon" is "15:00", "evening" is "18:00".
-- Duration: "about two hours" is 120, "half a day" is 240, "a full day" is 480.
+- Duration: "half a day" is 240, "a full day" is 480.
 - Do not guess a price from words such as "cheap" or "expensive", and do not guess a group size from words such as "small group". Leave those fields out so the person is asked for a number.
-- Use certainty "stated" only when the person gave the exact value.
+- Use certainty "stated" when the person gave a value, exact or approximate.
 
 Changed answers
 - If the person gives a value that differs from an earlier answer, for example a maximum group of 8 earlier and "we can take 10" now, record the new value as stated. The program compares it with the earlier answer and asks which one is right. Do not decide yourself.

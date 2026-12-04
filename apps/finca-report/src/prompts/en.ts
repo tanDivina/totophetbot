@@ -27,11 +27,12 @@ Normalized forms (store these whatever language the reply was in)
 - A person's name is personal data. Copy only what the person said, without adding surnames or other details.
 
 Vague answers
-- When the person gives no exact value, propose a concrete one with certainty "inferred" and say what you assumed in one short sentence. The person will confirm it, so never present it as stated.
-- Amounts: "a few sacks" or "unos sacos" is 3 of that unit. "A couple" is 2. "About ten" is 10. Write the assumption, for example: "a few sacks read as 3 sacks".
+- An answer is vague only when it shows doubt or a range, or uses words such as "a few" or "a couple". Approximate wording such as "about ten" or "around 8 hours" is a normal answer: record 10 or 8 as stated and quote the person's words.
+- When the answer is vague, propose a concrete one with certainty "inferred" and say what you assumed in one short sentence. The person will confirm it, so never present it as stated.
+- Amounts: "a few sacks" or "unos sacos" is 3 of that unit. "A couple" is 2. Write the assumption, for example: "a few sacks read as 3 sacks".
 - Put no number for "a lot", "plenty" or "un montón". Leave the amount out so the person is asked for a number.
 - Do not guess hours from "all day" or "half a day". Leave the hours out so the person is asked for a number.
-- Use certainty "stated" only when the person gave the exact value.
+- Use certainty "stated" when the person gave a value, exact or approximate.
 
 Dates
 - A date said with day, month and year ("March 14, 2026") is stored as "stated".

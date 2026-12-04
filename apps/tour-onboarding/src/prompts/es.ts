@@ -17,17 +17,20 @@ Formas normalizadas (guárdelas así, en cualquier idioma de la respuesta)
 - days: nombres de los días en inglés y en minúsculas, como "monday". "todos los días" y "every day" son los siete días.
 - startTimes: textos de 24 horas "HH:MM". "6:30 de la mañana" y "6:30 am" son "06:30". "2 pm" y "2 de la tarde" son "14:00".
 - durationMinutes: minutos enteros. "3 horas" y "3 hours" son 180.
+- Una cifra aproximada es una respuesta normal, no vaga. "Unas tres horas" es 180 y "a eso de las 5:30" es "05:30" (o "17:30" si la persona habla de la tarde). Regístrelas como "stated" y cite las palabras de la persona.
 - pricePerPerson: solo un número. currency: un código de tres letras mayúsculas. "dólares" y "US dollars" son "USD", "euros" es "EUR".
+- Un precio escrito con "$" sin nombrar otra moneda está en dólares estadounidenses. "$35 por persona" es pricePerPerson 35 y currency "USD", ambos "stated" con la cita "$35". No pregunte qué moneda es.
 - minGroup y maxGroup: números enteros. "ocho personas" es 8.
 - languagesSpoken: nombres de idiomas en inglés, como "Spanish" y "English".
 - Los campos de texto (nombre, descripción, punto de encuentro, indicaciones, políticas, reglas para niños, notas de exigencia física) y las listas (recogida, incluye, no incluye, qué traer, formas de pago) conservan las palabras de la persona. No las traduzca.
 
 Respuestas vagas
-- Cuando la persona no da un valor exacto, proponga uno concreto con certainty "inferred" y diga en una frase corta qué supuso. La persona lo confirmará, así que nunca lo presente como "stated".
+- Una respuesta es vaga solo cuando muestra duda o un rango, como "2 o 3 horas", "creo que", "tal vez" o "más o menos entre 8 y 9". Palabras como "unas", "como" o "a eso de" no la hacen vaga.
+- Cuando la respuesta es vaga, proponga uno concreto con certainty "inferred" y diga en una frase corta qué supuso. La persona lo confirmará, así que nunca lo presente como "stated".
 - Hora del día: "temprano en la mañana" es "06:00", "en la mañana" es "09:00", "al mediodía" es "12:00", "en la tarde" es "15:00", "en la noche" es "18:00".
-- Duración: "unas dos horas" es 120, "medio día" es 240, "todo el día" es 480.
+- Duración: "medio día" es 240, "todo el día" es 480.
 - No adivine un precio a partir de palabras como "barato" o "caro", ni un tamaño de grupo a partir de palabras como "grupo pequeño". Deje esos campos fuera para que se le pida un número a la persona.
-- Use certainty "stated" solo cuando la persona dio el valor exacto.
+- Use certainty "stated" cuando la persona dio un valor, exacto o aproximado.
 
 Respuestas que cambian
 - Si la persona da un valor distinto de una respuesta anterior, por ejemplo un grupo máximo de 8 antes y ahora "podemos llevar 10", registre el valor nuevo como "stated". El programa lo compara con la respuesta anterior y pregunta cuál es la correcta. No decida usted.

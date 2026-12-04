@@ -253,6 +253,16 @@ describe("extract", () => {
       expect(request.system).toContain("correction true");
       expect(JSON.stringify(request.tool.inputSchema)).toContain('"correction":{"type":"boolean"');
     });
+
+    it("tells the model approximate wording is stated and only doubt or a range is vague", async () => {
+      const provider = new FakeProvider([{ toolInput: extraction() }]);
+      await extract({ provider, schema: groupSchema, session: groupStart(), reply: "hi" });
+      const request = provider.calls[0]?.request as { system: string; tool: { description: string } };
+      for (const text of [request.system, request.tool.description]) {
+        expect(text).toContain("Approximate wording such as 'about three hours' or 'around 5:30' is a normal answer: record the value as stated.");
+        expect(text).toContain("Only an answer with doubt or a range, such as '2 or 3 hours', 'I think' or 'maybe', is vague.");
+      }
+    });
   });
 
   describe("value formats", () => {

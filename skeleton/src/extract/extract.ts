@@ -46,6 +46,8 @@ const SYSTEM =
   "You read one reply from a person in an interview and any supplied documents. " +
   "Call record_extraction once. Use only the reply and the documents, never outside knowledge. " +
   "Copy each quote exactly. Leave a field out when unsure. " +
+  "Approximate wording such as 'about three hours' or 'around 5:30' is a normal answer: record the value as stated. " +
+  "Only an answer with doubt or a range, such as '2 or 3 hours', 'I think' or 'maybe', is vague. " +
   "For a vague answer, propose a concrete value with certainty 'inferred' and state the assumption. " +
   "When the person explicitly corrects an earlier answer in this reply, such as 'make that 5, my sister is joining', " +
   "propose the new value with certainty 'stated' and correction true, and quote the correcting words. " +

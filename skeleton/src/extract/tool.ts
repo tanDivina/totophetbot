@@ -8,6 +8,8 @@ export const RECORD_EXTRACTION_TOOL_NAME = "record_extraction";
 export const RECORD_EXTRACTION_TOOL_DESCRIPTION =
   "Record what the person's reply or the supplied documents say about the interview fields. " +
   "Use only the reply and the documents. Copy each quote exactly. Leave a field out when unsure. " +
+  "Approximate wording such as 'about three hours' or 'around 5:30' is a normal answer: record the value as stated. " +
+  "Only an answer with doubt or a range, such as '2 or 3 hours', 'I think' or 'maybe', is vague. " +
   "For a vague answer, propose a concrete value with certainty 'inferred' and state the assumption. " +
   "Set correction to true only when the person explicitly changes an earlier answer.";
 

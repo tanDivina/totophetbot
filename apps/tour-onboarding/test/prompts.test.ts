@@ -188,6 +188,28 @@ describe("extraction prompt", () => {
     }
   });
 
+  it("records approximate wording as stated and keeps vague for doubt or a range", () => {
+    const en = extractionPrompt(createSession(schema, { language: "en" }), schema);
+    expect(en).toContain('"About three hours" is 180 and "around 5:30" is "05:30"');
+    expect(en).toContain("Record these as stated");
+    expect(en).toContain('An answer is vague only when it shows doubt or a range, such as "2 or 3 hours", "I think", "maybe"');
+    expect(en).toContain('Use certainty "stated" when the person gave a value, exact or approximate.');
+    expect(en).not.toContain('"about two hours" is 120');
+    const es = extractionPrompt(createSession(schema, { language: "es" }), schema);
+    expect(es).toContain('"Unas tres horas" es 180');
+    expect(es).toContain('Una respuesta es vaga solo cuando muestra duda o un rango, como "2 o 3 horas", "creo que", "tal vez"');
+    expect(es).not.toContain('"unas dos horas" es 120');
+  });
+
+  it("reads a $ price with no other currency named as US dollars, without asking", () => {
+    const en = extractionPrompt(createSession(schema, { language: "en" }), schema);
+    expect(en).toContain('A price written with "$" and no other currency named is in US dollars.');
+    expect(en).toContain('"$35 per person" is pricePerPerson 35 and currency "USD", both stated with the quote "$35". Do not ask which currency.');
+    const es = extractionPrompt(createSession(schema, { language: "es" }), schema);
+    expect(es).toContain('Un precio escrito con "$" sin nombrar otra moneda está en dólares estadounidenses.');
+    expect(es).toContain('currency "USD", ambos "stated" con la cita "$35". No pregunte qué moneda es.');
+  });
+
   it("lists the fields of every tour in the session", () => {
     const session = addItem(createSession(schema, { language: "en" }), schema, "/tours");
     const prompt = extractionPrompt(session, schema);

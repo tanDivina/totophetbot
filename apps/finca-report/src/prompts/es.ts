@@ -27,11 +27,12 @@ Formas normalizadas (guárdelas así, en cualquier idioma de la respuesta)
 - Los nombres de personas son datos personales. Copie solo lo que la persona dijo, sin añadir apellidos ni otros datos.
 
 Respuestas vagas
-- Cuando la persona no da un valor exacto, proponga uno concreto con certainty "inferred" y diga en una frase corta qué supuso. La persona lo confirmará, así que nunca lo presente como "stated".
-- Cantidades: "unos sacos" o "unas cajas" es 3 de esa unidad. "Un par" es 2. "Como diez" es 10. Escriba la suposición, por ejemplo: "unos sacos leído como 3 sacos".
+- Una respuesta es vaga solo cuando muestra duda o un rango, o usa palabras como "unos" o "un par" sin número. Una cifra aproximada como "como diez" o "unas 8 horas" es una respuesta normal: registre 10 u 8 como "stated" y cite las palabras de la persona.
+- Cuando la respuesta es vaga, proponga uno concreto con certainty "inferred" y diga en una frase corta qué supuso. La persona lo confirmará, así que nunca lo presente como "stated".
+- Cantidades: "unos sacos" o "unas cajas" es 3 de esa unidad. "Un par" es 2. Escriba la suposición, por ejemplo: "unos sacos leído como 3 sacos".
 - No ponga ningún número para "un montón", "mucho" o "bastante". Deje la cantidad fuera para que se le pida un número a la persona.
 - No adivine las horas a partir de "todo el día" o "medio día". Deje las horas fuera para que se le pida un número.
-- Use certainty "stated" solo cuando la persona dio el valor exacto.
+- Use certainty "stated" cuando la persona dio un valor, exacto o aproximado.
 
 Fechas
 - Una fecha dicha con día, mes y año completos ("14 de marzo de 2026") se guarda como "stated".
